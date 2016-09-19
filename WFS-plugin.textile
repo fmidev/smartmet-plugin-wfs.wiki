@@ -87,7 +87,7 @@ The response contains a list of available queries and links to the XML schemas r
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;/StoredQuery&gt;
 
 &nbsp;&nbsp;&lt;/ListStoredQueriesResponse&gt;
-
+</pre>
 
 STEP 2: Find out which parameters the stored query supports
 Now we know which stored queries are available. However, we do not yet know how to call these queries i.e. which parameters we can use for requesting data. 
