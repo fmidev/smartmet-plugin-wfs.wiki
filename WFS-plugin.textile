@@ -39,6 +39,7 @@ The basic steps needed to use the WFS interface are 1) find out the available st
 Using the "ListStoredQueries" request, we can  find out the available stored queries in the current WFS interface. <pre><code> http://data.fmi.fi/wfs?request=ListStoredQueries </code></pre>
 
 The response contains a list of available queries and links to the XML schemas related to these queries:
+<pre> 
 
 <?xml version="1.0" encoding="UTF-8"?>
 &lt;ListStoredQueriesResponse xmlns="http://www.opengis.net/wfs/2.0"
@@ -48,6 +49,7 @@ The response contains a list of available queries and links to the XML schemas r
 &nbsp;&nbsp;xsi:schemaLocation="http://www.opengis.net/wfs/2.0 http://schemas.opengis.net/wfs/2.0/wfs.xsd
 &nbsp;&nbsp;http://inspire.ec.europa.eu/schemas/common/1.0 http://inspire.ec.europa.eu/schemas/common/1.0/common.xsd
 &nbsp;&nbsp;http://inspire.ec.europa.eu/schemas/ef/3.0 http://inspire.ec.europa.eu/schemas/ef/3.0/EnvironmentalMonitoringFacilities.xsd"&gt;
+</pre>
 
 &nbsp;&nbsp;&lt;StoredQuery id="fmi::forecast::ecmwf::surface::coverage::temperature"&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Weather parameter coverage as GML-contours&lt;/Title&gt;  
