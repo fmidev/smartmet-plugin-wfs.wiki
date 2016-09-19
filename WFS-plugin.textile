@@ -49,21 +49,24 @@ The response contains a list of available queries and links to the XML schemas r
 &nbsp;&nbsp;xsi:schemaLocation="http://www.opengis.net/wfs/2.0 http://schemas.opengis.net/wfs/2.0/wfs.xsd
 &nbsp;&nbsp;http://inspire.ec.europa.eu/schemas/common/1.0 http://inspire.ec.europa.eu/schemas/common/1.0/common.xsd
 &nbsp;&nbsp;http://inspire.ec.europa.eu/schemas/ef/3.0 http://inspire.ec.europa.eu/schemas/ef/3.0/EnvironmentalMonitoringFacilities.xsd"&gt;
-</pre>
-
+<br></br>
 &nbsp;&nbsp;&lt;StoredQuery id="fmi::forecast::ecmwf::surface::coverage::temperature"&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Weather parameter coverage as GML-contours&lt;/Title&gt;  
-    			<ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
-</ReturnFeatureType>
-  		</StoredQuery>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xhttp://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/ReturnFeatureType&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/StoredQuery&gt;
 
-  		<StoredQuery id="fmi::forecast::ecmwf::surface::coverage::wind">
-    			<Title>Weather parameter coverage as GML-contours</Title>
-    				<ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  								xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
-				</ReturnFeatureType>
-  		</StoredQuery>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;StoredQuery id="fmi::forecast::ecmwf::surface::coverage::wind"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Weather parameter coverage as GML-contours&lt;/Title&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  								&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd"&gt;wfstype:GridSeriesObservation
 
-  		<StoredQuery id="fmi::forecast::ecmwf::surface::isoline::pressure">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/ReturnFeatureTypeg&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/StoredQuery&gt;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;StoredQuery id="fmi::forecast::ecmwf::surface::isoline::pressure">
     			<Title>Pressure isolines as GML-contours</Title>
     			<ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
 			</ReturnFeatureType>
