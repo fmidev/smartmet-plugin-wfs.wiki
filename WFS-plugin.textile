@@ -35,12 +35,11 @@ FMI WFS is specially designed for the stored queries so that  large data sets ca
 
 The basic steps needed to use the WFS interface are 1) find out the available stored queries 2) find out the parameters the stored query supports and 3) request the query data. We will elaborate these steps below.
 
-<h4> Step 1: Find out which stored queries are available:
+<h4> Step 1: Find out which stored queries are available:</h4>
 Using the "ListStoredQueries" request, we can  find out the available stored queries in the current WFS interface. <pre><code> http://data.fmi.fi/wfs?request=ListStoredQueries </code></pre>
 
 The response contains a list of available queries and links to the XML schemas related to these queries:
 <pre> 
-
 <?xml version="1.0" encoding="UTF-8"?>
 &lt;ListStoredQueriesResponse xmlns="http://www.opengis.net/wfs/2.0"
 &nbsp;&nbsp;xmlns:inspire_common="http://inspire.ec.europa.eu/schemas/common/1.0"
@@ -67,24 +66,27 @@ The response contains a list of available queries and links to the XML schemas r
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/StoredQuery&gt;
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;StoredQuery id="fmi::forecast::ecmwf::surface::isoline::pressure">
-    			<Title>Pressure isolines as GML-contours</Title>
-    			<ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
-			</ReturnFeatureType>
-  		</StoredQuery>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Pressure isolines as GML-contours&lt;/Title&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd"&gt;wfstype:GridSeriesObservation
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/ReturnFeatureType&lt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/StoredQuery&gt;
 
-  		<StoredQuery id="fmi::forecast::ecmwf::surface::point::multipointcoverage">
-    			<Title>ECMWF Point Weather Forecast</Title>
-    			<ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
-			</ReturnFeatureType>
-  			</StoredQuery>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;StoredQuery id="fmi::forecast::ecmwf::surface::point::multipointcoverage"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;ECMWF Point Weather Forecast&lt;/Title&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd"&gt;wfstype:GridSeriesObservation
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/ReturnFeatureType&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/StoredQuery&gt;
 
-  		<StoredQuery id="fmi::forecast::ecmwf::surface::point::timevaluepair">
-    			<Title>ECMWF Point Weather Forecast</Title>
-    			<ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:PointTimeSeriesObservation
-			</ReturnFeatureType>
-  		</StoredQuery>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;StoredQuery id="fmi::forecast::ecmwf::surface::point::timevaluepair"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;ECMWF Point Weather Forecast&lt;/Title&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:PointTimeSeriesObservation
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/ReturnFeatureType&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/StoredQuery&gt;
 
-	</ListStoredQueriesResponse>
+&nbsp;&nbsp;&lt;/ListStoredQueriesResponse&gt;
 
 
 STEP 2: Find out which parameters the stored query supports
