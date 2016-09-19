@@ -25,6 +25,119 @@ The WFS interface can support the following requests:
 * CreateStoredQuery (stored query operation)
 * DropStoredQuery (stored query operation)
 
-FMI implementation do not support all these requests. In order to find out the requests that are supported by the current WFS implementation is to use the GetCapabilities request
+FMI implementation do not support all these requests.  In order to find out the requests that are supported by the current WFS implementation is to use the GetCapabilities request
 <pre><code>http://data.fmi.fi/wfs?request=GetCapabilities </code></pre>
+This request will return a lot of information about the capabilities of the current WFS implementation. See the WFS interface standard document in order  to get more information about this response.
 
+<h3>Usage</h3>
+In this section we explain the basic steps needed to use the WFS interface.
+FMI WFS is specially designed for the stored queries so that  large data sets can be treated effectively.
+
+The basic steps needed to use the WFS interface are 1) find out the available stored queries 2) find out the parameters the stored query supports and 3) request the query data. We will elaborate these steps below.
+
+<h4> Step 1: Find out which stored queries are available:
+Using the "ListStoredQueries" request, we can  find out the available stored queries in the current WFS interface. <pre><code> http://data.fmi.fi/wfs?request=ListStoredQueries </code></pre>
+
+The response contains a list of available queries and links to the XML schemas related to these queries:
+
+<pre><code>  </code></pre>
+<?xml version="1.0" encoding="UTF-8"?>
+	<ListStoredQueriesResponse xmlns="http://www.opengis.net/wfs/2.0"
+  		xmlns:inspire_common="http://inspire.ec.europa.eu/schemas/common/1.0"
+  		xmlns:ef="http://inspire.ec.europa.eu/schemas/ef/3.0"
+  		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  		xsi:schemaLocation="http://www.opengis.net/wfs/2.0 http://schemas.opengis.net/wfs/2.0/wfs.xsd
+  		http://inspire.ec.europa.eu/schemas/common/1.0 http://inspire.ec.europa.eu/schemas/common/1.0/common.xsd
+  		http://inspire.ec.europa.eu/schemas/ef/3.0 http://inspire.ec.europa.eu/schemas/ef/3.0/EnvironmentalMonitoringFacilities.xsd">
+
+  		<StoredQuery id="fmi::forecast::ecmwf::surface::coverage::temperature">
+    			<Title>Weather parameter coverage as GML-contours</Title>
+    			<ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
+</ReturnFeatureType>
+  		</StoredQuery>
+
+  		<StoredQuery id="fmi::forecast::ecmwf::surface::coverage::wind">
+    			<Title>Weather parameter coverage as GML-contours</Title>
+    				<ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  								xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
+				</ReturnFeatureType>
+  		</StoredQuery>
+
+  		<StoredQuery id="fmi::forecast::ecmwf::surface::isoline::pressure">
+    			<Title>Pressure isolines as GML-contours</Title>
+    			<ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
+			</ReturnFeatureType>
+  		</StoredQuery>
+
+  		<StoredQuery id="fmi::forecast::ecmwf::surface::point::multipointcoverage">
+    			<Title>ECMWF Point Weather Forecast</Title>
+    			<ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
+			</ReturnFeatureType>
+  			</StoredQuery>
+
+  		<StoredQuery id="fmi::forecast::ecmwf::surface::point::timevaluepair">
+    			<Title>ECMWF Point Weather Forecast</Title>
+    			<ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:PointTimeSeriesObservation
+			</ReturnFeatureType>
+  		</StoredQuery>
+
+	</ListStoredQueriesResponse>
+
+
+STEP 2: Find out which parameters the stored query supports
+Now we know which stored queries are available. However, we do not yet know how to call these queries i.e. which parameters we can use for requesting data. 
+We can find out more information about the stored query by using the DescribeStoredQueries request. The example below shows how to find out more information about a specific stored query                    (fmi::forecast::ecmwf::surface::coverage::temperature).
+	http://data.fmi.fi/wfs?request=DescribeStoredQueries&storedquery_id=fmi::forecast::ecmwf::surface::coverage::temperature
+The response contains a list of parameters that can be used when requesting the actual query data:
+
+	<?xml version="1.0" encoding="UTF-8"?>
+	<DescribeStoredQueriesResponse xmlns="http://www.opengis.net/wfs/2.0"
+		 ...
+		http://www.opengis.net/gml/3.2 http://schemas.opengis.net/gml/3.2.1/gml.xsd">
+
+  		<StoredQueryDescription id="fmi::forecast::ecmwf::surface::coverage::temperature">
+    			<Title>Weather parameter coverage as GML-contours</Title>
+    			<Abstract>
+    				Weather parameter forecast for an area returned in GML-contours. Contours are polygons. Area can be specified as bbox parameter.
+    			</Abstract>
+        		
+			<Parameter name="starttime" type="dateTime">
+      				<Title>Begin of the time interval</Title>
+      				<Abstract>Parameter begin specifies the begin of time interval in ISO-format (for example 2012-02-27T00:00:00Z).</Abstract>
+    			</Parameter>
+    			<Parameter name="origintime" type="dateTime">
+      				<Title>Analysis time</Title>
+      				<Abstract>Analysis time specifies the time of analysis in ISO-format (for example 2012-02-27T00:00:00Z).</Abstract>
+    			</Parameter>
+    			<Parameter name="endtime" type="dateTime">
+      				<Title>End of time interval</Title>
+      				<Abstract>End of time interval in ISO-format (for example 2012-02-27T00:00:00Z).</Abstract>
+    			</Parameter>
+<Parameter name="timestep" type="int">
+      				<Title>The time step of data in minutes</Title>
+      				<Abstract>The time step of data in minutes. Notice that timestep is calculated from start of the ongoing hour or day. </Abstract>
+    			</Parameter>
+    			<Parameter name="timesteps" type="int">
+      				<Title>Number of timesteps</Title>
+      				<Abstract>Number of timesteps in result set.</Abstract>
+    			</Parameter>
+    			<Parameter name="crs" type="xsi:string">
+      				<Title>Coordinate projection to use in results</Title>
+      				<Abstract> Coordinate projection to use in results. For example EPSG::3067</Abstract>
+    			</Parameter>
+    			<Parameter name="bbox" type="xsi:string">
+      				<Title>Bounding box of area for which to return data.</Title>
+      				<Abstract>Bounding box of area for which to return data (lon,lat,lon,lat). For example 21,61,22,62</Abstract>
+    			</Parameter>
+    			<Parameter name="timezone" type="xsi:string">
+      				<Title>Time zone</Title>
+     				<Abstract>Time zone of the time instant of the data point in the form Area/Location (for example America/Costa_Rica). Default value is UTC. 
+				</Abstract>
+    			</Parameter>  
+
+    			<QueryExpressionText xmlns:wfs_001="http://inspire.ec.europa.eu/schemas/omso/3.0"
+                        	 xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd"
+                         	returnFeatureTypes="wfs_001:GridSeriesObservation"
+                         	language="urn:ogc:def:queryLanguage:OGC-WFS::WFS_QueryExpression"
+                         	isPrivate="true"/>
+  		
+		</StoredQueryDescription>
