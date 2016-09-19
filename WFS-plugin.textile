@@ -40,7 +40,6 @@ Using the "ListStoredQueries" request, we can  find out the available stored que
 
 The response contains a list of available queries and links to the XML schemas related to these queries:
 
-<pre><code>
 <?xml version="1.0" encoding="UTF-8"?>
 &lt;ListStoredQueriesResponse xmlns="http://www.opengis.net/wfs/2.0"
 &nbsp;&nbsp;xmlns:inspire_common="http://inspire.ec.europa.eu/schemas/common/1.0"
@@ -51,7 +50,7 @@ The response contains a list of available queries and links to the XML schemas r
 &nbsp;&nbsp;http://inspire.ec.europa.eu/schemas/ef/3.0 http://inspire.ec.europa.eu/schemas/ef/3.0/EnvironmentalMonitoringFacilities.xsd"&gt;
 
 &nbsp;&nbsp;&lt;StoredQuery id="fmi::forecast::ecmwf::surface::coverage::temperature"&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Weather parameter coverage as GML-contours&lt;/Title&gt;  </code></pre>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Weather parameter coverage as GML-contours&lt;/Title&gt;  
     			<ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
 </ReturnFeatureType>
   		</StoredQuery>
