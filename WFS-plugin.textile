@@ -42,16 +42,16 @@ The response contains a list of available queries and links to the XML schemas r
 
 <pre><code>  </code></pre>
 <?xml version="1.0" encoding="UTF-8"?>
-	<ListStoredQueriesResponse xmlns="http://www.opengis.net/wfs/2.0"
-  		xmlns:inspire_common="http://inspire.ec.europa.eu/schemas/common/1.0"
-  		xmlns:ef="http://inspire.ec.europa.eu/schemas/ef/3.0"
-  		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  		xsi:schemaLocation="http://www.opengis.net/wfs/2.0 http://schemas.opengis.net/wfs/2.0/wfs.xsd
-  		http://inspire.ec.europa.eu/schemas/common/1.0 http://inspire.ec.europa.eu/schemas/common/1.0/common.xsd
-  		http://inspire.ec.europa.eu/schemas/ef/3.0 http://inspire.ec.europa.eu/schemas/ef/3.0/EnvironmentalMonitoringFacilities.xsd">
+&lt;ListStoredQueriesResponse xmlns="http://www.opengis.net/wfs/2.0"
+&nbsp;&nbsp;xmlns:inspire_common="http://inspire.ec.europa.eu/schemas/common/1.0"
+&nbsp;&nbsp;xmlns:ef="http://inspire.ec.europa.eu/schemas/ef/3.0"
+&nbsp;&nbsp;xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+&nbsp;&nbsp;xsi:schemaLocation="http://www.opengis.net/wfs/2.0 http://schemas.opengis.net/wfs/2.0/wfs.xsd
+&nbsp;&nbsp;http://inspire.ec.europa.eu/schemas/common/1.0 http://inspire.ec.europa.eu/schemas/common/1.0/common.xsd
+&nbsp;&nbsp;http://inspire.ec.europa.eu/schemas/ef/3.0 http://inspire.ec.europa.eu/schemas/ef/3.0/EnvironmentalMonitoringFacilities.xsd"&gt;
 
-  		<StoredQuery id="fmi::forecast::ecmwf::surface::coverage::temperature">
-    			<Title>Weather parameter coverage as GML-contours</Title>
+&nbsp;&nbsp;&lt;StoredQuery id="fmi::forecast::ecmwf::surface::coverage::temperature"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Weather parameter coverage as GML-contours&lt;/Title&gt;
     			<ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
 </ReturnFeatureType>
   		</StoredQuery>
