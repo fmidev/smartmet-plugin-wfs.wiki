@@ -7,9 +7,9 @@ The WFS plugin meets the requirements of the <a href="http://inspire.ec.europa.e
 The WFS plugin implements the  <a href="http://docs.geoserver.org/latest/en/user/services/wfs/reference.html">Web Feature Service (WFS)</a>  interface specified by <a href="http://www.opengeospatial.org">Open Geospatial Consortium, Inc. </a>. This interface is described in detail in the  <a href="http://www.opengeospatial.org/standards/wfs">Web Feature Service interface</a>.  In this document we describe the basic usage and the configuration of the WFS service.
 
 <h3> WFS Requests </h3>
-The WFS interface standard defines the different kinds of requests the WFS plugin supports. The requests can be sent to the WFS intereface in different ways.  
+The WFS interface standard defines the various kinds of requests the WFS plugin supports. The requests can be sent to the WFS interface in different ways.  
 
-The simplest way to send a WFS request is to use an HTTP GET message so that all necessary parameters can be given in the URL. In the WFS standard this kind of request is called as a KVP request (keyword-value pair).
+The simplest way to send a WFS request is to use an HTTP GET message so that all necessary parameters can be given in the URL. In the WFS standard this type of request is called as a KVP request (keyword-value pair).
 
 Another way to send a request is to use an HTTP POST message so that the actual WFS request is delivered in XML format in the content part of the HTTP message. In this document we use only KVP requests.
 The WFS interface can support the following requests: 
@@ -25,9 +25,9 @@ The WFS interface can support the following requests:
 * CreateStoredQuery (stored query operation)
 * DropStoredQuery (stored query operation)
 
-FMI implementation do not support all these requests.  In order to find out the requests that are supported by the current WFS implementation is to use the GetCapabilities request
+FMI implementation of WFS plugin  does not support all these requests.  Using the GetCapabilities request we can find out the requests that are supported by the current WFS implementation.
 <pre><code>http://data.fmi.fi/wfs?request=GetCapabilities </code></pre>
-This request will return a lot of information about the capabilities of the current WFS implementation. See the WFS interface standard document in order  to get more information about this response.
+The GetCapabilities request returns a lot of information about the capabilities of the current WFS implementation. The WFS interface standard document provides  more information about the  response to this request.
 
 <h3>Usage</h3>
 In this section we explain the basic steps needed to use the WFS interface.
@@ -35,7 +35,7 @@ FMI WFS is specially designed for the stored queries so that  large data sets ca
 
 The basic steps needed to use the WFS interface are 1) find out the available stored queries 2) find out the parameters the stored query supports and 3) request the query data. We will elaborate these steps below.
 
-<h4> Step 1: Find out which stored queries are available:</h4>
+<h4> Step 1: Find out the available stored queries :</h4>
 Using the "ListStoredQueries" request, we can  find out the available stored queries in the current WFS interface. <pre><code> http://data.fmi.fi/wfs?request=ListStoredQueries </code></pre>
 
 The response contains a list of available queries and links to the XML schemas related to these queries:
