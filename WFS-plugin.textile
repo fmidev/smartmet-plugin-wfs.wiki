@@ -66,7 +66,8 @@ The response contains a list of available queries and links to the XML schemas r
 
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Weather parameter coverage as GML-contours&lt;/Title&gt;
 
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  						&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  						
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 							
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd"&gt;wfstype:GridSeriesObservation
 
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;/ReturnFeatureType&gt;
@@ -78,7 +79,8 @@ The response contains a list of available queries and links to the XML schemas r
 
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Pressure isolines as GML-contours&lt;/Title&gt;
 
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd"&gt;wfstype:GridSeriesObservation&nbsp;&nbsp;&nbsp;&nbsp;&lt;/ReturnFeatureType&lt;
 
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;/StoredQuery&gt;
@@ -87,7 +89,8 @@ The response contains a list of available queries and links to the XML schemas r
 
 &nbsp;&nbsp;&lt;StoredQuery id="fmi::forecast::ecmwf::surface::point::multipointcoverage"&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;ECMWF Point Weather Forecast&lt;/Title&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 								
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd"&gt;wfstype:GridSeriesObservation
 
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;/ReturnFeatureType&gt;
@@ -97,7 +100,8 @@ The response contains a list of available queries and links to the XML schemas r
 
 &nbsp;&nbsp;&lt;StoredQuery id="fmi::forecast::ecmwf::surface::point::timevaluepair"&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;ECMWF Point Weather Forecast&lt;/Title&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"  							
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:PointTimeSeriesObservation
 
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;/ReturnFeatureType&gt;
