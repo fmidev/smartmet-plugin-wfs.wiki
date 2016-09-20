@@ -130,24 +130,21 @@ The response given below contains a list of parameters that can be used with the
 &nbsp;&nbsp;&lt;StoredQueryDescription id="fmi::forecast::ecmwf::surface::coverage::temperature"&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Weather parameter coverage as GML-contours&lt;/Title&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;Abstract&gt;
-
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Weather parameter forecast for an area returned in GML-contours. Contours are polygons. Area can be specified as bbox parameter.
-
-&nbsp;&nbsp;&nbsp;&nbsp;lt;/Abstract&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/Abstract&gt; 
 <br>
         		
-&nbsp;&nbsp;&nbsp;&nbsp;lt;Parameter name="starttime" type="dateTime"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Parameter name="starttime" type="dateTime"&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Begin of the time interval&lt;/Title&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Abstract&gt;Parameter begin specifies the beginning of the time interval in ISO-format (e.g. 2012-02-27T00:00:00Z).&lt;/Abstract&gt; 
-&nbsp;&nbsp;&nbsp;&nbsp;lt;/Parameter&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/Parameter&gt;
 
-&nbsp;&nbsp;&nbsp;&nbsp;lt;Parameter name="origintime" type="dateTime"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Parameter name="origintime" type="dateTime"&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Analysis time&lt;/Title&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Abstract&gt;Analysis time specifies the time of analysis in ISO-format (e.g. 2012-02-27T00:00:00Z).</Abstract>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/Parameter&gt;
 
-&nbsp;&nbsp;&nbsp;&nbsp;lt;/Parameter&gt;
-
-&nbsp;&nbsp;&nbsp;&nbsp;lt;Parameter name="endtime" type="dateTime"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Parameter name="endtime" type="dateTime"&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;End of time interval&lt;/Title&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Abstract&gt;End of time interval in ISO-format (e.g. 2012-02-27T00:00:00Z).</Abstract>
     			</Parameter>
