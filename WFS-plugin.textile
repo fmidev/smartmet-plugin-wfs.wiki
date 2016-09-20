@@ -111,34 +111,45 @@ The response contains a list of available queries and links to the XML schemas r
 &lt;/ListStoredQueriesResponse&gt;
 </pre>
 
-STEP 2: Find out which parameters the stored query supports
-Now we know which stored queries are available. However, we do not yet know how to call these queries i.e. which parameters we can use for requesting data. 
-We can find out more information about the stored query by using the DescribeStoredQueries request. The example below shows how to find out more information about a specific stored query                    (fmi::forecast::ecmwf::surface::coverage::temperature).
-	http://data.fmi.fi/wfs?request=DescribeStoredQueries&storedquery_id=fmi::forecast::ecmwf::surface::coverage::temperature
-The response contains a list of parameters that can be used when requesting the actual query data:
+<h4>Step 2: Find out the parameters the stored query supports</h4>
+Now we know which stored queries are available. In order to invoke  these queries we need to find out the parameters we can use for requesting the data. Using the request DescribeStoredQueries, the details of the stored query can be obtained. The example below shows how to find out more information about a specific stored query, for example, fmi::forecast::ecmwf::surface::coverage::temperature.
+<pre><code>
+	http://data.fmi.fi/wfs?request=DescribeStoredQueriesstoredquery_id=fmi::forecast::ecmwf::surface::coverage::temperature </code></pre>
 
-	<?xml version="1.0" encoding="UTF-8"?>
-	<DescribeStoredQueriesResponse xmlns="http://www.opengis.net/wfs/2.0"
-		 ...
-		http://www.opengis.net/gml/3.2 http://schemas.opengis.net/gml/3.2.1/gml.xsd">
+The response given below contains a list of parameters that can be used with the above  query.
+<pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-  		<StoredQueryDescription id="fmi::forecast::ecmwf::surface::coverage::temperature">
-    			<Title>Weather parameter coverage as GML-contours</Title>
-    			<Abstract>
-    				Weather parameter forecast for an area returned in GML-contours. Contours are polygons. Area can be specified as bbox parameter.
-    			</Abstract>
+&lt;DescribeStoredQueriesResponse xmlns="http://www.opengis.net/wfs/2.0"
+
+&nbsp;&nbsp;...
+		
+&nbsp;&nbsp;http://www.opengis.net/gml/3.2 http://schemas.opengis.net/gml/3.2.1/gml.xsd"&gt;
+
+<br>
+&nbsp;&nbsp;&lt;StoredQueryDescription id="fmi::forecast::ecmwf::surface::coverage::temperature"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Weather parameter coverage as GML-contours&lt;/Title&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Abstract&gt;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Weather parameter forecast for an area returned in GML-contours. Contours are polygons. Area can be specified as bbox parameter.
+
+&nbsp;&nbsp;&nbsp;&nbsp;lt;/Abstract&gt; 
+<br>
         		
-			<Parameter name="starttime" type="dateTime">
-      				<Title>Begin of the time interval</Title>
-      				<Abstract>Parameter begin specifies the begin of time interval in ISO-format (for example 2012-02-27T00:00:00Z).</Abstract>
-    			</Parameter>
-    			<Parameter name="origintime" type="dateTime">
-      				<Title>Analysis time</Title>
-      				<Abstract>Analysis time specifies the time of analysis in ISO-format (for example 2012-02-27T00:00:00Z).</Abstract>
-    			</Parameter>
-    			<Parameter name="endtime" type="dateTime">
-      				<Title>End of time interval</Title>
-      				<Abstract>End of time interval in ISO-format (for example 2012-02-27T00:00:00Z).</Abstract>
+&nbsp;&nbsp;&nbsp;&nbsp;lt;Parameter name="starttime" type="dateTime"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Begin of the time interval&lt;/Title&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Abstract&gt;Parameter begin specifies the beginning of the time interval in ISO-format (e.g. 2012-02-27T00:00:00Z).&lt;/Abstract&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;lt;/Parameter&gt;
+
+&nbsp;&nbsp;&nbsp;&nbsp;lt;Parameter name="origintime" type="dateTime"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Analysis time&lt;/Title&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Abstract&gt;Analysis time specifies the time of analysis in ISO-format (e.g. 2012-02-27T00:00:00Z).</Abstract>
+
+&nbsp;&nbsp;&nbsp;&nbsp;lt;/Parameter&gt;
+
+&nbsp;&nbsp;&nbsp;&nbsp;lt;Parameter name="endtime" type="dateTime"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;End of time interval&lt;/Title&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Abstract&gt;End of time interval in ISO-format (e.g. 2012-02-27T00:00:00Z).</Abstract>
     			</Parameter>
 <Parameter name="timestep" type="int">
       				<Title>The time step of data in minutes</Title>
@@ -169,3 +180,4 @@ The response contains a list of parameters that can be used when requesting the 
                          	isPrivate="true"/>
   		
 		</StoredQueryDescription>
+</pre>
