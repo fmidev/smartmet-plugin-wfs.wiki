@@ -264,3 +264,14 @@ A typical response could look like the following:
 </pre>
 
 
+<!DOCTYPE html>
+</gml:exterior>
+	      							</gml:PolygonPatch></gml:patches>
+	  						</gml:Surface>
+						</gml:surfaceMember>
+    					</fmicov:phenomenonArea>
+				</om:result>
+			</omso:GridSeriesObservation>
+		</wfs:member>
+	</wfs:FeatureCollection>
+</html>
