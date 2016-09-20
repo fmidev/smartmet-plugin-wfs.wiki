@@ -265,13 +265,17 @@ A typical response could look like the following:
 
 
 <!DOCTYPE html>
-</gml:exterior>
-	      							</gml:PolygonPatch></gml:patches>
-	  						</gml:Surface>
-						</gml:surfaceMember>
-    					</fmicov:phenomenonArea>
-				</om:result>
-			</omso:GridSeriesObservation>
-		</wfs:member>
-	</wfs:FeatureCollection>
+<?xml version="1.0" encoding="UTF-8"?>
+	<DescribeStoredQueriesResponse xmlns="http://www.opengis.net/wfs/2.0"
+		 ...
+		http://www.opengis.net/gml/3.2 http://schemas.opengis.net/gml/3.2.1/gml.xsd">
+
+  		<StoredQueryDescription id="fmi::forecast::ecmwf::surface::coverage::temperature">
+    			<Title>Weather parameter coverage as GML-contours</Title>
+    			<Abstract>
+    				Weather parameter forecast for an area returned in GML-contours. Contours are polygons. Area can be specified as bbox parameter.
+    			</Abstract>
+</StoredQueryDescription>
+
+	</DescribeStoredQueriesResponse>
 </html>
