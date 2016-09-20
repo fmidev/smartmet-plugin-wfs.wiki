@@ -141,40 +141,44 @@ The response given below contains a list of parameters that can be used with the
 
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;Parameter name="origintime" type="dateTime"&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Analysis time&lt;/Title&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Abstract&gt;Analysis time specifies the time of analysis in ISO-format (e.g. 2012-02-27T00:00:00Z).</Abstract>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Abstract&gt;Analysis time specifies the time of analysis in ISO-format (e.g. 2012-02-27T00:00:00Z).&lt;/Abstract&gt; 
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;/Parameter&gt;
 
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;Parameter name="endtime" type="dateTime"&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;End of time interval&lt;/Title&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Abstract&gt;End of time interval in ISO-format (e.g. 2012-02-27T00:00:00Z).</Abstract>
-    			</Parameter>
-<Parameter name="timestep" type="int">
-      				<Title>The time step of data in minutes</Title>
-      				<Abstract>The time step of data in minutes. Notice that timestep is calculated from start of the ongoing hour or day. </Abstract>
-    			</Parameter>
-    			<Parameter name="timesteps" type="int">
-      				<Title>Number of timesteps</Title>
-      				<Abstract>Number of timesteps in result set.</Abstract>
-    			</Parameter>
-    			<Parameter name="crs" type="xsi:string">
-      				<Title>Coordinate projection to use in results</Title>
-      				<Abstract> Coordinate projection to use in results. For example EPSG::3067</Abstract>
-    			</Parameter>
-    			<Parameter name="bbox" type="xsi:string">
-      				<Title>Bounding box of area for which to return data.</Title>
-      				<Abstract>Bounding box of area for which to return data (lon,lat,lon,lat). For example 21,61,22,62</Abstract>
-    			</Parameter>
-    			<Parameter name="timezone" type="xsi:string">
-      				<Title>Time zone</Title>
-     				<Abstract>Time zone of the time instant of the data point in the form Area/Location (for example America/Costa_Rica). Default value is UTC. 
-				</Abstract>
-    			</Parameter>  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Abstract&gt;End of time interval in ISO-format (e.g. 2012-02-27T00:00:00Z).&lt;/Abstract&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/Parameter&gt;
 
-    			<QueryExpressionText xmlns:wfs_001="http://inspire.ec.europa.eu/schemas/omso/3.0"
-                        	 xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd"
-                         	returnFeatureTypes="wfs_001:GridSeriesObservation"
-                         	language="urn:ogc:def:queryLanguage:OGC-WFS::WFS_QueryExpression"
-                         	isPrivate="true"/>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Parameter name="timestep" type="int"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;The time step of data in minutes&lt;/Title&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Abstract&gt;The time step of data in minutes. Notice that timestep is calculated from start of the ongoing hour or day.&lt;/Abstract&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/Parameter&gt;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Parameter name="timesteps" type="int"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Number of timesteps&lt;/Title&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Abstract&gt;The number of timesteps in the result set.&lt;/Abstract&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/Parameter&gt;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Parameter name="crs" type="xsi:string"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Coordinate projection to use in results&lt;/Title&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Abstract&gt;The coordinate projection to use in results. (e.g. EPSG::3067&lt;/Abstract&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/Parameter&gt;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Parameter name="bbox" type="xsi:string"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Bounding box of area for which to return data.&lt;/Title&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Abstract&gt;Bounding box of area for which to return data (lon,lat,lon,lat). (e.g., 21,61,22,62&lt;/Abstract&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/Parameter&gt;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Parameter name="timezone" type="xsi:string"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Title&gt;Time zone&lt;/Title&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Abstract&gt;Time zone of the time instant of the data point in the form Area/Location (e.g. America/Costa_Rica). Default value is UTC. &lt;/Abstract&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/Parameter&gt;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;QueryExpressionText xmlns:wfs_001="http://inspire.ec.europa.eu/schemas/omso/3.0"
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd"
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returnFeatureTypes="wfs_001:GridSeriesObservation"
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;language="urn:ogc:def:queryLanguage:OGC-WFS::WFS_QueryExpression"
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;isPrivate="true"/&gt;
   		
-		</StoredQueryDescription>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/StoredQueryDescription&gt;
 </pre>
