@@ -271,6 +271,7 @@ A typical response could be like the following:
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;/omso:GridSeriesObservation&gt;
 &nbsp;&nbsp;&lt;/wfs:member&gt;
 &lt;/wfs:FeatureCollection&gt;
+</pre>
 
 <h3>Stored queries </h3>
 <h4> Configuration file </h4>
