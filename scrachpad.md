@@ -18,9 +18,7 @@ The table below provides the param structure.
 
 </table>
 
-|Name| Type |    | Description |
-|----|----|-----|--------------|
-|name | string| | The name of the parameter|
+
 
 
 <tr><td></td> <td> </td> <td colspan="2"> </td> </tr>
