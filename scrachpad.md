@@ -13,7 +13,7 @@ The simplest way to define the parameters for the query handler is to use consta
 <pre><code>
 	handler_params: 
 	{
-        	beginValue = 100;				// Integer constant (scalar)
+        beginValue = 100;				// Integer constant (scalar)
 		title = "My string title";			// String constant (scalar)
         		sum = 123.45;				// Float constant (scalar)
 		myIntArray = [1,2,3,4];			// Array of integers
@@ -41,19 +41,19 @@ The example below demonstrates how the WFS request parameters are mapped into th
         myEnd = "${end:now }";	
 		
 		// The request parameter ("width") is mapped to the query parameter ("myWidth") and its default value "100".
-        	myWidth = "${width:100}";
+        myWidth = "${width:100}";
 		 
 		// The request parameter ("height") is mapped to the query parameter ("myHeight")
-        	myHeight = "${height}";
+        myHeight = "${height}";
 			
 		// The array element (index = 2) in the request parameter ("val") is mapped to the query parameter ("myVal") and its default value is "222".
-        	myVal = "${val[2]:222}";
+        myVal = "${val[2]:222}";
 			
 		//The array elements (indexes = 2, 4, 7) in the request parameter ("val") is mapped to the query parameter ("myArray") as a value array.
-        	myArray = "[${val[2]}, ${val [4]}, ${val[7]}]"; 
+        myArray = "[${val[2]}, ${val [4]}, ${val[7]}]"; 
 
 		//The request parameter ("debug") is mapped to the query parameter ("myDebug") without the request parameter name checking.
-        	myDebug = "%{debug}";	
+        myDebug = "%{debug}";	
 	};		
 
 </code></pre>
@@ -80,6 +80,6 @@ The parameter definitions in the _HandlerParam_ structure can also contain refer
 	handler_params : 
 	{
         	myBBox = "${bbox > n_defaultBoundingBox}";	//The request parameter ("bbox") is mapped to the query parameter ("myBBox"). If the request										
-                                                               // parameter is missing then the value of the named parameter "n_defaultBoundingBox" is used.
+                                                          // parameter is missing then the value of the named parameter "n_defaultBoundingBox" is used.
 	};
 </code></pre>
