@@ -354,7 +354,7 @@ expiresSeconds = 21600;
 		limits = [1.0,9.0,9.1,16.0];
 	    };
 </code></pre>
-The table below contains a list of  common attributes that can be used on the top level in the stored query configuration file. Notice that also different query handlers can define their own top level attributes.
+The table shown below contains a list of  common attributes that can be used on the top level in the stored query configuration file. Notice that also different query handlers can define their own top level attributes.
 
 <b>Top level configuration attributes</b>
 
@@ -370,29 +370,16 @@ The table below contains a list of  common attributes that can be used on the to
 |title|string with translations| The title of the stored query. The title can be expressed in several languages.|
 |abstract|string with translations|A more detailed description of the stored query. The description can be written in several languages|
 |template |string |A CTPP  template used by the stored query handler. |
-|defaultLanguage|string| |
-|expiresSeconds |integer| |
-|parameters|_Param[]_|name|
-|named_params|_NamedParam[]_|title|
-|handler_params|_HandlerParam_|abstract|
-|returnTypeNames|string[]|xmlType|
-| | | type |
-| | |minOccurs|
-| | |maxOccurs|
-| | |lowerLimit|
-| | |upperLimit|
-| | |conflictsWith|
-| | |abstract|
-| | |xmlType|
-| | |type|
-| | |minOccurs|
-| | |maxOccurs |
-| | |lowerLimit|
-| | |upperLimit|
-| | |conflictsWith|
+|defaultLanguage|string| The default language to be used in descriptions. Notice that the attribute is mandatory if string translations are required. The default value is "eng".|
+|expiresSeconds |integer| The query expiration time in seconds. The query should return a response in this time. If there are multiple stored queries in the request then the smallest value is used. The default value is "60".|
+|parameters|_Param[]_|An array of the Param structures. These structures are used in order to define the WFS request parameters. |
+|named_params|_NamedParam[]_|An array of the NamedParam structures.|
+|handler_params|_HandlerParam_|The HandlerParam structure. This structure is used for mapping the WFS request parameters and named parameters into the stored query parameters.|
+|returnTypeNames|string[]|An array of XML types that stored query may return.|
 
-
-The table shown  below provides the param structure.
+<h5>Request parameters </h5>
+The WFS request parameters are defined with the "parameters" attribute that contains an array of the _Param_ structure definitions. There should be a _Param_ structure defined for every parameter that can be  given in the WFS request when the stored query is requested.
+The following table contains a list of attributes that are supported by the _Param_ structure.
 
 <b>Parameter Structure</b>
 <table>
@@ -436,7 +423,7 @@ The table shown  below provides the param structure.
 <tr><td>maxOccurs</td><td>unsigned integer</td> <td colspan="2">The maximum number of the occurrences that are required for the parameter. The default value is "1". </td></tr>
 <tr><td>lowerLimit</td><td>as specified by type </td> <td colspan="2">The lowest value allowed for the parameter. If the value in the request is lower than the specified value then the parameter value is rejected. </td> </tr>
 <tr><td>upperLimit</td><td>as specified by type </td> <td colspan="2">The highest value allowed for the parameter. If the value in the request is higher than the specified value then the parameter value is rejected. </td> </tr>
-<tr><td>conflictsWith</td><td>string</td> <td colspan="2">The minimum number of the occurrences that are required for the parameter. The default value is "0". </td></tr>
+<tr><td>conflictsWith</td><td>string[]</td> <td colspan="2">The minimum number of the occurrences that are required for the parameter. The default value is "0". </td></tr>
 </table>
 
 
