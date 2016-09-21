@@ -356,7 +356,7 @@ expiresSeconds = 21600;
 The table below contains a list of  common attributes that can be used on the top level in the stored query configuration file. Notice that also different query handlers can define their own top level attributes.
 
 <b>Top level configuration attributes</b>
-|--------------------------------------|
+
 |**Name**|**Type**|**Description**|
 |------ |-----|--------------|
 |disabled |boolean|This attribute can be used for enabling or disabling the current stored query configuration. The default value is "false".|
