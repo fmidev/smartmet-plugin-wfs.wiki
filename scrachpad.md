@@ -15,7 +15,7 @@ The simplest way to define the parameters for the query handler is to use consta
 	{
         beginValue = 100;				// Integer constant (scalar)
 		title = "My string title";		// String constant (scalar)
-        sum = 123.45;				// Float constant (scalar)
+        sum = 123.45;				        // Float constant (scalar)
 		myIntArray = [1,2,3,4];			// Array of integers
 		myStringArray = ["Mon","Tue","Wed"];	// Array of strings
 		myFloatArray = [1.00,1.25,2.00,2.13];	// Array of floats
