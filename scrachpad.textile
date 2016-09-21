@@ -4,11 +4,11 @@ Each stored query has its own configuration file that contains all the necessary
 
 A typical stored query configuration file looks like this:
 <pre><code>
-	disabled = false;
-	id = "fmi::forecast::ecmwf::surface::coverage::temperature";
-	constructor_name = "wfs_coverage_query_handler_factory";
-	template = "coverage_countours.c2t";
-	expiresSeconds = 21600;
+disabled = false;
+id = "fmi::forecast::ecmwf::surface::coverage::temperature";
+constructor_name = "wfs_coverage_query_handler_factory";
+template = "coverage_countours.c2t";
+expiresSeconds = 21600;
 
 	title :
 	 {
