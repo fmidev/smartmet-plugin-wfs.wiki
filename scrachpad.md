@@ -1,15 +1,7 @@
-````
-       <button type="button" id="main-navigation-toggle-button"
-class="navbar-toggle collapsed" data-toggle="collapse"
-data-target="#collapsing-main-navigation">
-           <span class="sr-only">Toggle navigation</span>
-           <span class="icon-bar"></span>
-           <span class="icon-bar"></span>
-           <span class="icon-bar"></span>
-      </button>
-
-````
-
+Markdown | Less | Pretty
+--- | --- | ---
+*Still* | `renders` | **nicely**
+1 | 2 | 3
 
 The table below provides the param structure.
 
