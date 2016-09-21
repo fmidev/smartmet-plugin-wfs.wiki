@@ -1,24 +1,16 @@
-Notice that the query handlers do not usually use the WFS request parameters directly when executing  a query. The WFS request parameters must be first mapped to the stored query parameters defined in the _HandlerParam_ structure. So, instead of using directly the WFS request parameters the stored query handler uses the parameters defined in the _HandlerParam_ structure.
+<b> Query handler parameters </b>
+As  mentioned earlier, usually the query handlers do not  directly use the parameters coming in the WFS requests. In practice, the request parameters and the named parameters are mapped into the stored query parameters defined by the "handler_params" attribute, which is defined as the _HandlerParam_ structure. This structure defines all the parameters needed by the query handler in order to execute the requested query. 
 
-<b>Named parameters </b>
-The named parameters can be seen as internal parameters that can be used in the same way in the configuration file as the WFS request parameters  when the parameters are mapped to the actual stored query parameters. The named parameters are defined with the "named_params"  attribute which contains an array of the _NamedParam_ structures. A typical named parameter definition contains just the name of the parameter and its value definition.
+The main idea of the _HandlerParam_ structure is that it  can contain information that was received in the WFS request as well as some additional information that did not come in the requests. This additional information can be delivered to the query handler in the same way as the other query parameters. The parameters defined in the _HandlerParam_ structure depends on the query handler used  as  different query handlers use different parameters.
 
-The _NamedParam_ structure contains the following attributes:
+The _HandlerParam_ structure supports two basic parameter types: 1) scalar and 2) array. If the parameter type is "scalar" then the parameter has only one value. If the parameter type is "array" then the parameter value is actually an array of values. Notice that the length of this array might be zero i.e. in this case there are no values in the array. The array index starts from 0. So, the second value has index 1, the third value has index 2, etc.
 
-<b>Named parameter structure </b>
+The value of a query parameter can be defined as 
+	1) a constant value
+	2) a value mapped from a WFS request parameter 
+	3) a value mapped from a named parameter
 
-|Name | Type | Description |
-|-----|------|-------------|
-|name |string |The name of the parameter.|
-|def |scalar config value  or an array of such values |The definition of the value of scalar parameter or of array parameter items. |
-|min_size |integer |The lower permitted size of the array. The default value is "0".|
-|max_size |integer |The upper permitted size of the array.|
-|allow_optional |boolean |This attribute specifies whether the parameter is optional.|
-|register |boolean |This attribute specifies whether the parameter is registered as a query handler parameter (which are usually defined in the _HandlerParam_ structure). Current implementation registers it as a string parameter and it is required to map to query string parameters if such mapping is being used. No other types are currently supported. The default value is "false".|
-
-
-
-
-
+1. Query parameters with constant values
+The simplest way to define the parameters for the query handler is to use constant values. The example below demonstrates how to define query parameters with constant values. 
 
 
