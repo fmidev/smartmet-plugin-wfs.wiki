@@ -54,20 +54,20 @@ A typical response could be like the following:
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;gml:patches&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;gml:PolygonPatch&lt; &gt;!--exterior ring--&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;gml:exterior&lt;&gt;gml:LinearRing&lt;&gt;gml:coordinates&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;										61.000000 21.000000,62.000000 21.000000,62.000000 21.224317,62.000000 
-										21.224317,61.982857 21.238757,61.968421 21.255904,61.927957 21.283869,61.900000 
-										21.332396,61.885965 21.341893,61.866667 21.355932,61.818391 21.374328,61.800000 
-										21.413091,61.565714 21.421665,61.500000 21.455960,61.479775 21.376163,61.467857 
-										21.355932,61.439175 21.316746,61.400000 21.298340,61.363158 21.292757,61.325000 
-										21.191181,61.146154 21.155877,61.129268 21.126600,61.100000 21.109710,61.000000 
-										21.110864,61.000000 21.000000
-									</gml:coordinates></gml:LinearRing></gml:exterior>
-	      							</gml:PolygonPatch></gml:patches>
-	  						</gml:Surface>
-						</gml:surfaceMember>
-    					</fmicov:phenomenonArea>
-				</om:result>
-			</omso:GridSeriesObservation>
-		</wfs:member>
-	</wfs:FeatureCollection>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;61.000000 21.000000,62.000000 21.000000,62.000000 21.224317,62.000000 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;21.224317,61.982857 21.238757,61.968421 21.255904,61.927957 21.283869,61.900000 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;21.332396,61.885965 21.341893,61.866667 21.355932,61.818391 21.374328,61.800000 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;21.413091,61.565714 21.421665,61.500000 21.455960,61.479775 21.376163,61.467857 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;21.355932,61.439175 21.316746,61.400000 21.298340,61.363158 21.292757,61.325000 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;21.191181,61.146154 21.155877,61.129268 21.126600,61.100000 21.109710,61.000000 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;21.110864,61.000000 21.000000
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/gml:coordinates&lt;&gt;/gml:LinearRing&lt;&gt;/gml:exterior&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/gml:PolygonPatch&lt;&gt;/gml:patches&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/gml:Surface&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/gml:surfaceMember&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/fmicov:phenomenonArea&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/om:result&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/omso:GridSeriesObservation&gt;
+&nbsp;&nbsp;&lt;/wfs:member&gt;
+&lt;/wfs:FeatureCollection&gt;
 
