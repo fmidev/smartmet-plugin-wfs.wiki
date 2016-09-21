@@ -199,3 +199,35 @@ The response given below contains a list of parameters that can be used with the
 &lt;/DescribeStoredQueriesResponse&gt;
 </pre>
 
+<h4>Step 3:Request the query data </h4>
+At this point we should know which stored queries are available and which parameters they support. Now we can fetch the actual query data by using the "GetFeature" request:
+<pre><code>
+http://data.fmi.fi/wfs?request=GetFeature&storedquery_id=fmi::forecast::ecmwf::surface::coverage::temperature	&bbox=21,66,22,6&starttime=2016-05-09T09:00:00Z&endtime=2016-05-09T09:00:00Z
+</code></pre>
+A typical response could be like the following:
+<pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;wfs:FeatureCollection timeStamp="2016-05-12T06:50:57Z" numberMatched="2" numberReturned="2" xmlns:wfs="http://www.opengis.net/wfs/2.0" ... &gt;
+&nbsp;&nbsp;&lt;!--One member per time and parameter type--&gt;
+&nbsp;&nbsp;&lt;wfs:member&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;omso:GridSeriesObservation gml:id="wfs-member-1"&gt;				
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;om:phenomenonTime&gt;&lt;gml:TimeInstant gml:id="phenomenon-time-wfs-member-1"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;gml:timePosition&gt;2016-05-09T09:00:00Z&lt;/gml:timePosition&gt; &lt;!--Data time stamp--&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/gml:TimeInstant&gt;&lt;om:phenomenonTime&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;om:resultTime&gt;&lt;!--Model analysis time--&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;gml:TimeInstant gml:id="result-time-wfs-member-1"&gt;&lt;gml:timePosition&gt;2016-05-12T06:50:57Z&lt;/gml:timePosition&gt;&lt;/gml:TimeInstant&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/om:resultTime&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;om:procedure xlink:href="http://xml.fmi.fi/inspire/process/hirlam_painepinta"/&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;om:parameter&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;om:NamedValue&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;om:name xlink:href="http://inspire.ec.europa.eu/codeList/ProcessParameterValue/value/numericalModel/analysisTime"/&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;om:value&gt;&ltgml:TimeInstant gml:id="analysis-time-wfs-member-1"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;gml:timePosition&gt;2016-05-11T12:00:00Z&lt;/gml:timePosition&gt;&lt;/gml:exterior&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/gml:PolygonPatch&gt;&lt;/gml:patches&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/gml:Surface&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/gml:surfaceMember&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/fmicov:phenomenonArea&gt;				
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/om:result&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/omso:GridSeriesObservation&gt;
+&nbsp;&nbsp;&lt;/wfs:member&gt;
+
