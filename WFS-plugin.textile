@@ -199,7 +199,7 @@ The response given below contains a list of parameters that can be used with the
 &lt;/DescribeStoredQueriesResponse&gt;
 </pre>
 
-<h4>Step 3:Request the query data </h4>
+<h4>Step 3: Request the query data </h4>
 At this point we should know which stored queries are available and which parameters they support. Now we can fetch the actual query data by using the "GetFeature" request:
 <pre><code>
 http://data.fmi.fi/wfs?request=GetFeature&storedquery_id=fmi::forecast::ecmwf::surface::coverage::temperature	&bbox=21,66,22,6&starttime=2016-05-09T09:00:00Z&endtime=2016-05-09T09:00:00Z
