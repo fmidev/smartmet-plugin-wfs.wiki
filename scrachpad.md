@@ -15,7 +15,7 @@ The simplest way to define the parameters for the query handler is to use consta
 	{
         beginValue = 100;				// Integer constant (scalar)
 		title = "My string title";			// String constant (scalar)
-        		sum = 123.45;				// Float constant (scalar)
+        	sum = 123.45;				// Float constant (scalar)
 		myIntArray = [1,2,3,4];			// Array of integers
 		myStringArray = ["Mon","Tue","Wed"];	// Array of strings
 		myFloatArray = [1.00,1.25,2.00,2.13];	// Array of floats
@@ -80,6 +80,6 @@ The parameter definitions in the _HandlerParam_ structure can also contain refer
 	handler_params : 
 	{
         	myBBox = "${bbox > n_defaultBoundingBox}";	//The request parameter ("bbox") is mapped to the query parameter ("myBBox").										
-                                                       // If the request parameter is missing then the value of the named parameter "n_defaultBoundingBox" is used.
+                                                        // If the request parameter is missing then the value of the named parameter "n_defaultBoundingBox" is used.
 	};
 </code></pre>
