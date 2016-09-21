@@ -53,6 +53,32 @@ The example below demonstrates how the WFS request parameters are mapped into th
         		myArray = "[${val[2]}, ${val [4]}, ${val[7]}]"; 
 
 		//The request parameter ("debug") is mapped to the query parameter ("myDebug") without the request parameter name checking.
-        		myDebug = "%{debug}";			
+        		myDebug = "%{debug}";	
+	};		
 
+</code></pre>
+
+Tt is also possible to define a default value for the query parameter. This value is  used if the request does not contain the parameter that was used in the mapping.
+
+Notice that the last parameter mapping uses '%' character instead of '$' character. This means that the name of the mapped request parameter does not need to be defined as a request parameter in the configuration file (See "parameters" attribute"). This makes possible to use undefined parameters in the WFS request, which might be useful  when the stored queries are developed or debugged.
+
+On the other hand, when using '$' character then the request parameter must be defined in the configuration file as a request parameter. If the parameter cannot be found then the situation is seen as a fatal configuration error.
+
+3. Query parameters mapped from the named parameters
+The parameter definitions in the _HandlerParam_ structure can also contain references to the named parameters that are defined in the _NamedParam_ structures. This is demonstrated in the example below. 
+<pre><code>
+
+	named_params : 
+	(
+   		{ name = "n_name"; def ="My name"; },
+		{ name = "n_origBoundary"; def = ["%{origEnvelope}"]; },
+		{ name = "n_width"; def = "200"; },
+		{ name = "n_height"; def = "%{height:300}"; },
+		{ name = "n_defaultBoundingBox"; def = "20.0, 60.0, 30.0, 70.0, EPSG::4326"; }
+	);
+
+	handler_params : 
+	{
+        	myBBox = "${bbox > n_defaultBoundingBox}";	//The request parameter ("bbox") is mapped to the query parameter ("myBBox"). If the request										// parameter is missing then the value of the named parameter "n_defaultBoundingBox" is used.
+	};
 </code></pre>
