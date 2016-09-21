@@ -32,8 +32,36 @@ The table below contains a list of  common attributes that can be used on the to
 | | |lowerLimit|
 | | |upperLimit|
 | | |conflictsWith|
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Parameter Structure</b>
 
+Tha table below provides the param structure.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Parameter Structure</b>
+<table>
+<tr>
+<th> Name </th>
+<th> Type </th>
+<th colspan="2"> Description </th> 
+</tr>
+<tr><td>name</td><td> string</td> <td colspan="2"> The name of the parameter. The name comparison is case insensitive.</td> </tr>
+<tr><td>title</td> <td>string with translations </td> <td colspan="2"> The title of the parameter.</td> </tr>
+<tr><td>abstract</td> <td> string with translations</td> <td colspan="2"> </td> </tr>
+<tr><td></td> <td> </td> <td colspan="2"> A more detailed description of the parameter.</td> </tr>
+<tr><td rowspan="15">xmlType</td> <td rowspan="15"> string</td> <td colspan="2">The XML type of the parameter used when the request is in the XML format. The "xmlType" attribute can have one of the following values. </td> </tr>
+</table>
+<tr><td></td> <td> </td> <td colspan="2"> </td> </tr>
+<tr><td></td> <td> </td> <td colspan="2"> </td> </tr>
+
+
+<tr><td></td> <td> </td> <tdThe name of the parameter. The name comparison is case insensitive.</td> </tr>
+
+|name |string |The name of the parameter. The name comparison is case insensitive.|
+|title |string with translations|The title of the parameter.|
+|abstract|string with translations |A more detailed description of the parameter.|
+|xmlType | string |The XML type of the parameter used when the request is in the XML format. The "xmlType" attribute can have one of the following values.|
+
+
+<tr><td colspan="2">timeformat </td> <td>The default time format used in the response. It can have the following values: "iso" (YYYYMMDDTHHMISS), "timestamp" (YYYYMMDDHHMI), "sql" (YYYY-MM-DD HH:MI:SS), "xml" (YYYY-MM-DDTHH:MI:SS) </td></tr>
+<tr><td colspan="2"> language </td> <td>The default language used in the response (e.g. "fi", "sv", "en") </td></tr>
 |*Name*|*Type*|*Description*|
 |name |string |The name of the parameter. The name comparison is case insensitive.|
 |title |string with translations|The title of the parameter.|
