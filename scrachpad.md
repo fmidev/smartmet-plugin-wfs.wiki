@@ -15,7 +15,29 @@ The table below provides the param structure.
 <tr><td><b>Value</b></td><td><b>Description</b></td></tr> 
 <tr><td>xsi:byte</td><td>-128 .. 127</td></tr> 
 <tr><td>xsi:short</td><td>-32768 ..32767</td></tr> 
-
+<tr><td>xsi:int</td><td> -2147483648 .. 2147483647</td></tr> 
+<tr><td>xsi:long</td><td>-9223372036854775808 .. 9223372036854775807</td></tr> 
+<tr><td>xsi:integer</td><td>-9223372036854775808 .. 9223372036854775807</td></tr> 
+<tr><td>xsi:unsignedByte</td><td>o.. 255</td></tr> 
+<tr><td>xsi:unsignedShort</td><td> 0 .. 65535</td></tr> 
+<tr><td>xsi:unsignedInt</td><td>0 .. 4294967295 </td></tr> 
+<tr><td>xsi:unsignedLong</td><td>0 .. 18446744073709551615 </td></tr> 
+<tr><td>xsi:unsignedInteger</td><td>0 .. 18446744073709551615</td></tr> 
+<tr><td>xsi:negativeInteger</td><td>-9223372036854775808 .. -1</td></tr> 
+<tr><td>xsi:nonNegativeInteger</td><td>0 .. 18446744073709551615</td></tr> 
+<tr><td>xsi:nonPositiveInteger</td><td>-9223372036854775808 .. 0</td></tr> 
+<tr><td>xsi:positiveInteger</td><td>0 .. 18446744073709551615</td></tr> 
+<tr><td>xsi:float</td><td></td></tr> 
+<tr><td>xsi:double</td><td></td></tr> 
+<tr><td>xsi:dateTime</td><td>ISO time format</td></tr> 
+<tr><td>gml:NameList</td><td>A space separated list of names</td></tr>
+<tr><td>gml:doubleList</td><td>A space separated list of of floating point values</td></tr>
+<tr><td>gml:integerList</td><td>A space separated list of integer values</td></tr>
+<tr><td>gml:pos</td><td>gml:DirectPositionType</td></tr> 
+<tr><td>gml:integerList</td><td>A space separated list of integer values</td></tr>
+<tr><td>gml:pos</td><td>gml:DirectPositionType</td></tr> 
+<tr><td>gml:Envelope</td><td>gml:EnvelopeType</td></tr>
+<tr><td>xsi:language</td><td>A language code</td></tr> 
 </table>
 
 
