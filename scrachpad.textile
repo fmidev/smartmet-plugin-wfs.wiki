@@ -3,7 +3,7 @@ The table below contains a list of  common attributes that can be used on the to
 
 |*Name*|*Type*|*Description*|
 |disabled |boolean|This attribute can be used for enabling or disabling the current stored query configuration. The default value is "false".| 
-| hidden | boolean| This attribute defines weather the stored query is shown in the responses of the  "ListStoredQueries" and "DescribeStoredQueries" requests. The default value is "false".|
+| hidden | boolean| This attribute defines weather the stored query is shown in the responses of the "ListStoredQueries" and "DescribeStoredQueries" requests. The default value is "false".|
 |demo|boolean|This attribute can be used for specifying that the query is used for demo purposes. The default value is "false".|
 |test|boolean|This attribute can be used for specifying that the query is used for testing purposes. The default value is "false".|
 |debugLevel|integer|This attribute specifies how much debug information is printed into the output. A bigger value means more. The default value is "0".|
