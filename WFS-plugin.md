@@ -527,7 +527,7 @@ The parameter definitions in the _HandlerParam_ structure can also contain refer
 
 	handler_params : 
 	{
-        	myBBox = "${bbox > n_defaultBoundingBox}";	//The request parameter ("bbox") is mapped to the query parameter ("myBBox").										
+        	myBBox = "${bbox > n_defaultBoundingBox}";	// The request parameter ("bbox") is mapped to the query parameter ("myBBox").										
                                                         // If the request parameter is missing then the value of the named parameter "n_defaultBoundingBox" is used.
 	};
 </code></pre>
