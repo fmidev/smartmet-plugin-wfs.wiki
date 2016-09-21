@@ -15,10 +15,20 @@ The table below contains a list of  common attributes that can be used on the to
 |defaultLanguage|string| |
 |expiresSeconds |integer| |
 |parameters|_Param[]_|name|
-|named_params|*NamedParam[]*|title|
-|handler_params|*HandlerParam*|abstract|
+|named_params|_NamedParam[]_|title|
+|handler_params|_HandlerParam_|abstract|
 |returnTypeNames|string[]|xmlType|
 | | | type |
 | | |minOccurs|
 | | |maxOccurs|
 | | |lowerLimit|
+| | |upperLimit|
+| | |conflictsWith|
+| | |abstract|
+| | |xmlType|
+| | |type|
+| | |minOccurs|
+| | |maxOccurs |
+| | |lowerLimit|
+| | |upperLimit|
+| | |conflictsWith|
