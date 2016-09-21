@@ -14,9 +14,9 @@ The table below contains a list of  common attributes that can be used on the to
 |template |string |A CTPP  template used by the stored query handler. |
 |defaultLanguage|string| |
 |expiresSeconds |integer| |
-|parameters|Param[]|name|
-|named_params|NamedParam[]|title|
-|handler_params|HandlerParam|abstract|
+|parameters|*Param[]*|name|
+|named_params|*NamedParam[]*|title|
+|handler_params|*HandlerParam*|abstract|
 |returnTypeNames|string[]|xmlType|
 | | | type |
 | | |minOccurs|
