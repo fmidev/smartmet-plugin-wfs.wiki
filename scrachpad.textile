@@ -7,7 +7,7 @@ A typical response could be like the following:
 <pre>
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
 &lt;wfs:FeatureCollection timeStamp="2016-05-12T06:50:57Z" numberMatched="2" numberReturned="2" xmlns:wfs="http://www.opengis.net/wfs/2.0" ... &gt;
-&nbsp;&nbsp;&lt;!Hyphens One member per time and parameter type Hyphens&gt;
+&nbsp;&nbsp;&lt;!--One member per time and parameter type--&gt;
 &nbsp;&nbsp;&lt;wfs:member&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;omso:GridSeriesObservation gml:id="wfs-member-1"&gt;				
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;om:phenomenonTime&gt;&lt;gml:TimeInstant gml:id="phenomenon-time-wfs-member-1"&gt;
