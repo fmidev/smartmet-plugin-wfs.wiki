@@ -35,10 +35,10 @@ The example below demonstrates how the WFS request parameters are mapped into th
 	handler_params: 
 	{
 		// The request parameter ("begin") is mapped to the query parameter ("myBegin").
-        	myBegin = "${begin }";
+        myBegin = "${begin }";
 			
 		// The request parameter ("end") is mapped to the query parameter ("myEnd") and its default value is "now".
-        	myEnd = "${end:now }";	
+        myEnd = "${end:now }";	
 		
 		// The request parameter ("width") is mapped to the query parameter ("myWidth") and its default value "100".
         	myWidth = "${width:100}";
