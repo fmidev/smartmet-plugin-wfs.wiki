@@ -32,3 +32,10 @@ The table below contains a list of  common attributes that can be used on the to
 | | |lowerLimit|
 | | |upperLimit|
 | | |conflictsWith|
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Parameter Structure<b>
+
+|*Name*|*Type*|*Description*|
+|name |string |The name of the parameter. The name comparison is case insensitive.|
+|title |string with translations|The title of the parameter.|
+|abstract|string with translations |A more detailed description of the parameter.|
+|xmlType | string |The XML type of the parameter used when the request is in the XML format. The "xmlType" attribute can have one of the following values.|
