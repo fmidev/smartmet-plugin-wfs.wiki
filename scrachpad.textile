@@ -76,13 +76,13 @@ expiresSeconds = 21600;
 	},
 	{
        	 	name = "crs";
-        		title : { eng = "Coordinate projection to use in results"; fin = "Projektio"; };
-        		abstract : { 
+        	title : { eng = "Coordinate projection to use in results"; fin = "Projektio"; };
+                abstract : { 
 			eng = "Coordinate projection to use in results. For example EPSG::3067"; 
 			fin = "Projektiotieto. Esimerkiksi EPSG::3067";
 		};
-        		xmlType = "xsi:string";
-        		type = "string";
+        	xmlType = "xsi:string";
+        	type = "string";
 	},
 	{
 		name = "bbox";
@@ -97,45 +97,45 @@ expiresSeconds = 21600;
 		maxOccurs = 1;
 	},
 	{
-        		name  = "timezone";
-        		title : { eng = "Time zone"; fin = "Aikavyöhyke"; };
-        		abstract = { 
+        	name  = "timezone";
+        	title : { eng = "Time zone"; fin = "Aikavyöhyke"; };
+        	abstract = { 
 			eng = "Time zone of the time instant of the data point in the form Area/Location (for example America/Costa_Rica). Default value is UTC.";
      			fin = "Datapisteen aika-arvon aikavyöhyke muodossa Alue/Paikka (esim. Europe/Stockholm). Oletusvyöhyke on UTC."; 
 		};
-        		xmlType  = "xsi:string";
-        		type  = "string";
+        	xmlType  = "xsi:string";
+                type  = "string";
 	});
 
 	returnTypeNames = [ "omso:GridSeriesObservation" ];
 
 	handler_params :
 	{
-        		hours = [];
-        		times = [];
-        		timeSteps = "${timesteps}";
-        		beginTime = "${starttime: now}";
-        		endTime = "${endtime: after 3 hours}";
-        		timeStep = "${timestep:180}";
+        	hours = [];
+        	times = [];
+        	timeSteps = "${timesteps}";
+        	beginTime = "${starttime: now}";
+        	endTime = "${endtime: after 3 hours}";
+        	timeStep = "${timestep:180}";
 		producer = "ecmwf_maailma_pinta";
        	 	maxDistance = 50000.0;
 		places = [];
-        		latlons = [];
-        		geoids = [];
+        	latlons = [];
+        	geoids = [];
 		keyword_overwritable = false;
-        		keyword = "";
-        		boundingBox = "${bbox:-180,-90,180,90}";
-        		originTime = "${origintime}";
-        		startStep="${}";
-        		crs = "${crs:EPSG::4326}";
-        		timeZone = "${timezone:UTC}";
-	};
+        	keyword = "";
+        	boundingBox = "${bbox:-180,-90,180,90}";
+        	originTime = "${origintime}";
+        	startStep="${}";
+        	crs = "${crs:EPSG::4326}";
+        	timeZone = "${timezone:UTC}";
+	    };
 
-	contour_param :
-	{
+	    contour_param :
+	    {
 		name = "Temperature";
 		unit = "C";
 		id = 4;
 		limits = [1.0,9.0,9.1,16.0];
-	};
+	    };
 </code></pre>
