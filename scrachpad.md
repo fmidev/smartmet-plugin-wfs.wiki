@@ -7,10 +7,13 @@ The _HandlerParam_ structure supports two basic parameter types: 1) scalar and 2
 
 The value of a query parameter can be defined as 
 	1) a constant value
+
 	2) a value mapped from a WFS request parameter 
+
 	3) a value mapped from a named parameter
 
 1. Query parameters with constant values
+
 The simplest way to define the parameters for the query handler is to use constant values. The example below demonstrates how to define query parameters with constant values. 
 
 
