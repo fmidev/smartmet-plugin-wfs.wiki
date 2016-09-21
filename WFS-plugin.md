@@ -391,4 +391,5 @@ The table below contains a list of  common attributes that can be used on the to
 | | |upperLimit|
 | | |conflictsWith|
 
+The table below provides the param structure.
 
