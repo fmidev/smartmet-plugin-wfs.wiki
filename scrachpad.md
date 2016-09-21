@@ -10,7 +10,7 @@ The table below provides the param structure.
 </tr>
 <tr><td>name</td><td> string</td> <td colspan="2"> The name of the parameter. The name comparison is case insensitive.</td> </tr>
 <tr><td>title</td> <td>string with translations </td> <td colspan="2"> The title of the parameter.</td> </tr>
-<tr><td>abstract</td> <td> string with translations</td> <td colspan="2"> </td>  <td colspan="2"> A more detailed description of the parameter.</td> </tr>
+<tr><td>abstract</td> <td> string with translations</td> <td colspan="2"> </td> A more detailed description of the parameter.</td> </tr>
 <tr><td rowspan="15">xmlType</td><td rowspan="15"> string</td><td colspan="2">The XML type of the parameter used when the request is in the XML format. The "xmlType" attribute can have one of the following values. </td> </tr>
 <tr><td>*Value*</td><td>*Description*</td></tr> 
 <tr><td>xsi:byte</td><td>-128 .. 127</td></tr> 
