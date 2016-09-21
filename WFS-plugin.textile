@@ -122,7 +122,7 @@ The response given below contains a list of parameters that can be used with the
 
 &lt;DescribeStoredQueriesResponse xmlns="http://www.opengis.net/wfs/2.0"
 
-&nbsp;&nbsp;Three or more...
+&nbsp;&nbsp;...
 		
 &nbsp;&nbsp;http://www.opengis.net/gml/3.2 http://schemas.opengis.net/gml/3.2.1/gml.xsd"&gt;
 
