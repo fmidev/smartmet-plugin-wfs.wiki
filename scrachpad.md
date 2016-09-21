@@ -6,6 +6,7 @@ The main idea of the _HandlerParam_ structure is that it  can contain informatio
 The _HandlerParam_ structure supports two basic parameter types: 1) scalar and 2) array. If the parameter type is "scalar" then the parameter has only one value. If the parameter type is "array" then the parameter value is actually an array of values. Notice that the length of this array might be zero i.e. in this case there are no values in the array. The array index starts from 0. So, the second value has index 1, the third value has index 2, etc.
 
 The value of a query parameter can be defined as 
+
 	1) a constant value
 
 	2) a value mapped from a WFS request parameter 
