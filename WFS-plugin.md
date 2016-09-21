@@ -354,8 +354,8 @@ expiresSeconds = 21600;
 	    };
 </code></pre>
 The table below contains a list of  common attributes that can be used on the top level in the stored query configuration file. Notice that also different query handlers can define their own top level attributes.
+
 <b>Top level configuration attributes</b>
-|**Top level configuration attributes**|
 |--------------------------------------|
 |**Name**|**Type**|**Description**|
 |------ |-----|--------------|
