@@ -377,7 +377,9 @@ The table shown below contains a list of  common attributes that can be used on 
 |handler_params|_HandlerParam_|The HandlerParam structure. This structure is used for mapping the WFS request parameters and named parameters into the stored query parameters.|
 |returnTypeNames|string[]|An array of XML types that stored query may return.|
 
+
 <b>Request parameters </b>
+
 The WFS request parameters are defined with the "parameters" attribute that contains an array of the _Param_ structure definitions. There should be a _Param_ structure defined for every parameter that can be  given in the WFS request when the stored query is requested.
 The following table contains a list of attributes that are supported by the _Param_ structure.
 
