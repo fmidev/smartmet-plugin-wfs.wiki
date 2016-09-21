@@ -38,12 +38,20 @@ The table below provides the param structure.
 <tr><td>gml:pos</td><td>gml:DirectPositionType</td></tr> 
 <tr><td>gml:Envelope</td><td>gml:EnvelopeType</td></tr>
 <tr><td>xsi:language</td><td>A language code</td></tr> 
+<tr><td>type</td><td>string </td> <td colspan="2">The parameter type description. </td> </tr>
+<tr><td>minOccurs</td><td>unsigned integer</td> <td colspan="2">The minimum number of the occurrences that are required for the parameter. The default value is "0". </td></tr>
+<tr><td>maxOccurs</td><td>unsigned integer</td> <td colspan="2">The maximum number of the occurrences that are required for the parameter. The default value is "1". </td></tr>
+<tr><td>lowerLimit</td><td>as specified by type </td> <td colspan="2">The lowest value allowed for the parameter. If the value in the request is lower than the specified value then the parameter value is rejected. </td> </tr>
+<tr><td>upperLimit</td><td>as specified by type </td> <td colspan="2">The highest value allowed for the parameter. If the value in the request is higher than the specified value then the parameter value is rejected. </td> </tr>
+<tr><td>conflictsWith</td><td>string</td> <td colspan="2">The minimum number of the occurrences that are required for the parameter. The default value is "0". </td></tr>
+<tr><td>maxOccurs</td><td>unsigned integer</td> <td colspan="2">This attribute specifies the names of the parameters that cannot be used together with the current parameter. </td></tr>
+
+
+
+
+<tr><td></td> <td> </td> <td colspan="2"> </td> </tr>
+<tr><td></td> <td> </td> <td colspan="2"> </td> </tr>
+<tr><td></td> <td> </td> <td colspan="2"> </td> </tr>
+<tr><td></td> <td> </td> <td colspan="2"> </td> </tr>
 </table>
-
-
-
-
-<tr><td></td> <td> </td> <td colspan="2"> </td> </tr>
-<tr><td></td> <td> </td> <td colspan="2"> </td> </tr>
-
 
