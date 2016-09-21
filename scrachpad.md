@@ -30,7 +30,8 @@ The table below provides the param structure.
 <tr><td>xsi:short</td><td>-32768 ..32767</td></tr> 
 
 </table>
-
+|c1 |c2 |c3|
+|c1andc2|c3|
 
 
 <tr><td></td> <td> </td> <td colspan="2"> </td> </tr>
