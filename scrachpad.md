@@ -6,6 +6,7 @@ The named parameters can be seen as internal parameters that can be used in the 
 The _NamedParam_ structure contains the following attributes:
 
 <b>Named parameter structure </b>
+
 |Name | Type | Description |
 |-----|------|-------------|
 |name |string |The name of the parameter.|
