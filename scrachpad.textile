@@ -1,39 +1,4 @@
-The table below contains a list of  common attributes that can be used on the top level in the stored query configuration file. Notice that also different query handlers can define their own top level attributes.
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Top level configuration attributes<b>
-
-|*Name*|*Type*|*Description*|
-|disabled |boolean|This attribute can be used for enabling or disabling the current stored query configuration. The default value is "false".|
-|hidden| boolean| This attribute defines weather the stored query is shown in the responses of the "ListStoredQueries" and "DescribeStoredQueries" requests. The default value is "false".|
-|demo|boolean|This attribute can be used for specifying that the query is used for demo purposes. The default value is "false".|
-|test|boolean|This attribute can be used for specifying that the query is used for testing purposes. The default value is "false".|
-|debugLevel|integer|This attribute specifies how much debug information is printed into the output. A bigger value means more. The default value is "0".|
-|id|string|The unique identifier (id) of the stored query.|
-|constructor_name|string|The symbolic name of the object factory that is used for creating the query handler object.|
-|title|string with translations| The title of the stored query. The title can be expressed in several languages.|
-|abstract|string with translations|A more detailed description of the stored query. The description can be written in several languages|
-|template |string |A CTPP  template used by the stored query handler. |
-|defaultLanguage|string| |
-|expiresSeconds |integer| |
-|parameters|_Param[]_|name|
-|named_params|_NamedParam[]_|title|
-|handler_params|_HandlerParam_|abstract|
-|returnTypeNames|string[]|xmlType|
-| | | type |
-| | |minOccurs|
-| | |maxOccurs|
-| | |lowerLimit|
-| | |upperLimit|
-| | |conflictsWith|
-| | |abstract|
-| | |xmlType|
-| | |type|
-| | |minOccurs|
-| | |maxOccurs |
-| | |lowerLimit|
-| | |upperLimit|
-| | |conflictsWith|
-
-Tha table below provides the param structure.
+The table below provides the param structure.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Parameter Structure</b>
 <table>
@@ -59,20 +24,3 @@ Tha table below provides the param structure.
 <tr><td></td> <td> </td> <td colspan="2"> </td> </tr>
 
 
-<tr><td></td> <td> </td> <tdThe name of the parameter. The name comparison is case insensitive.</td> </tr>
-
-|name |string |The name of the parameter. The name comparison is case insensitive.|
-|title |string with translations|The title of the parameter.|
-|abstract|string with translations |A more detailed description of the parameter.|
-|xmlType | string |The XML type of the parameter used when the request is in the XML format. The "xmlType" attribute can have one of the following values.|
-
-
-<tr><td colspan="2">timeformat </td> <td>The default time format used in the response. It can have the following values: "iso" (YYYYMMDDTHHMISS), "timestamp" (YYYYMMDDHHMI), "sql" (YYYY-MM-DD HH:MI:SS), "xml" (YYYY-MM-DDTHH:MI:SS) </td></tr>
-<tr><td colspan="2"> language </td> <td>The default language used in the response (e.g. "fi", "sv", "en") </td></tr>
-|*Name*|*Type*|*Description*|
-|name |string |The name of the parameter. The name comparison is case insensitive.|
-|title |string with translations|The title of the parameter.|
-|abstract|string with translations |A more detailed description of the parameter.|
-|xmlType | string |The XML type of the parameter used when the request is in the XML format. The "xmlType" attribute can have one of the following values.|
-| | | *Value* | * Description*|
-| | | xsi:byte |-128 .. 127 |
