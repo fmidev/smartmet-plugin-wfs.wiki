@@ -11,7 +11,7 @@ A typical response could be like the following:
 &nbsp;&nbsp;&lt;wfs:member&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;omso:GridSeriesObservation gml:id="wfs-member-1"&gt;				
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;om:phenomenonTime&gt;&lt;gml:TimeInstant gml:id="phenomenon-time-wfs-member-1"&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;gml:timePosition&gt;2016-05-09T09:00:00Z&lt;/gml:timePosition&gt; &lt;!-- Data time stamp --&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;gml:timePosition&gt;2016-05-09T09:00:00Z&lt;/gml:timePosition&gt; &lt;!--Data time stamp--&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/gml:TimeInstant&gt;&lt;om:phenomenonTime&gt;     			&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;&lt;om:resultTime>&gt;&lt;!-- Model analysis time --&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;gml:TimeInstant gml:id="result-time-wfs-member-1"gt;&lt;gml:timePosition&gt;2016-05-12T06:50:57Z&lt;/gml:timePositiongt;&lt;/gml:TimeInstant&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/om:resultTime&gt;
