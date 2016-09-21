@@ -212,6 +212,7 @@ The response could look like this:
 	</wfs:FeatureCollection>
 
 ````
+
 <h3>Stored queries </h3>
 <h4> Configuration file </h4>
 Each stored query has its own configuration file that contains all the necessary information needed to call and execute the stored query. So, in order to  implement a new stored query, the first thing to do is to create a configuration file for the query.
