@@ -44,14 +44,5 @@ The table below provides the param structure.
 <tr><td>lowerLimit</td><td>as specified by type </td> <td colspan="2">The lowest value allowed for the parameter. If the value in the request is lower than the specified value then the parameter value is rejected. </td> </tr>
 <tr><td>upperLimit</td><td>as specified by type </td> <td colspan="2">The highest value allowed for the parameter. If the value in the request is higher than the specified value then the parameter value is rejected. </td> </tr>
 <tr><td>conflictsWith</td><td>string</td> <td colspan="2">The minimum number of the occurrences that are required for the parameter. The default value is "0". </td></tr>
-<tr><td>maxOccurs</td><td>unsigned integer</td> <td colspan="2">This attribute specifies the names of the parameters that cannot be used together with the current parameter. </td></tr>
-
-
-
-
-<tr><td></td> <td> </td> <td colspan="2"> </td> </tr>
-<tr><td></td> <td> </td> <td colspan="2"> </td> </tr>
-<tr><td></td> <td> </td> <td colspan="2"> </td> </tr>
-<tr><td></td> <td> </td> <td colspan="2"> </td> </tr>
 </table>
 
