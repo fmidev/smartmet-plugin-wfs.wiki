@@ -384,6 +384,7 @@ The WFS request parameters are defined with the "parameters" attribute that cont
 The following table contains a list of attributes that are supported by the _Param_ structure.
 
 <b>Parameter Structure</b>
+
 <table>
 <tr>
 <th> Name </th>
@@ -431,6 +432,7 @@ The following table contains a list of attributes that are supported by the _Par
 Notice that the query handlers do not usually use the WFS request parameters directly when executing  a query. The WFS request parameters must be first mapped to the stored query parameters defined in the _HandlerParam_ structure. So, instead of using directly the WFS request parameters the stored query handler uses the parameters defined in the _HandlerParam_ structure.
 
 <b>Named parameters </b>
+
 The named parameters can be seen as internal parameters that can be used in the same way in the configuration file as the WFS request parameters  when the parameters are mapped to the actual stored query parameters. The named parameters are defined with the "named_params"  attribute which contains an array of the _NamedParam_ structures. A typical named parameter definition contains just the name of the parameter and its value definition.
 
 The _NamedParam_ structure contains the following attributes:
@@ -447,6 +449,7 @@ The _NamedParam_ structure contains the following attributes:
 |register |boolean |This attribute specifies whether the parameter is registered as a query handler parameter (which are usually defined in the _HandlerParam_ structure). Current implementation registers it as a string parameter and it is required to map to query string parameters if such mapping is being used. No other types are currently supported. The default value is "false".|
 
 <b> Query handler parameters </b>
+
 As  mentioned earlier, usually the query handlers do not  directly use the parameters coming in the WFS requests. In practice, the request parameters and the named parameters are mapped into the stored query parameters defined by the "handler_params" attribute, which is defined as the _HandlerParam_ structure. This structure defines all the parameters needed by the query handler in order to execute the requested query. 
 
 The main idea of the _HandlerParam_ structure is that it  can contain information that was received in the WFS request as well as some additional information that did not come in the requests. This additional information can be delivered to the query handler in the same way as the other query parameters. The parameters defined in the _HandlerParam_ structure depends on the query handler used  as  different query handlers use different parameters.
@@ -513,6 +516,7 @@ Notice that the last parameter mapping uses '%' character instead of '$' charact
 On the other hand, when using '$' character then the request parameter must be defined in the configuration file as a request parameter. If the parameter cannot be found then the situation is seen as a fatal configuration error.
 
 <b>3. Query parameters mapped from the named parameters</b>
+
 The parameter definitions in the _HandlerParam_ structure can also contain references to the named parameters that are defined in the _NamedParam_ structures. This is demonstrated in the example below. 
 <pre><code>
 
