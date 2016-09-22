@@ -773,4 +773,54 @@ nuclideCodes|string[]|An array of nuclide codes. If at least one listed nuclide 
 |crs|string|The coordinate projection used in the response.|
 |qualityInfo|string|The quality code information of the measured values will be included into the response if the parameter value is "on".|
 |latest|boolean|The attribute indicates weather to return only the latest values from the stations or all.|
+<h4>3.2.6 Query handler: Forecast data </h4>
+
+This query handler is responsible for queries that are used  to fetch meteorological forecast data from the QEngine module. The forecast data is usually fetched over a given geographical area and time interval. 
+
+The following table contains the attributes used on the top level of the query configuration file. 
+
+
+<b>Top level configuration parameters</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|constructor_name|string|The name of the stored query factory that is used in order to create the stored query handler  object. The expected value is "wfs_forecast_handler_factory".|
+|max_np_distance|  double|The maximum distance (in meters) when looking the nearest valid forecast point. The value of this parameter is used only if the value of the "findNearestValid" parameter is not "0" (zero).|
+|separateGroups|  boolean|The parameter defines weather the returned forecast records should be grouped (in the XML response) by the sites. The default value is "false".|
+
+
+The following table contains attributes used inside the  _HandlerParam_ structure.
+
+<b>HandlerParam structure</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|**Requested time period** |||
+|beginTime| time|The start time of the requested time period (YYYY-MM-DDTHHMIZ).|
+|endTime| time|The end time of the requested time period  (YYYY-MM-DDTHHMIZ).|
+|timeStep| integer|The time interval between the requested records expressed in minutes.|
+|timeSteps| integer|The number of the requested time steps (= number of data records).|
+|startStep| integer|The index number of the first selected time step since the start time.|
+|hours| integer[]|The requested times expressed in the list of hours HH (for example “12,13,18,19”).|
+|times| integer[]|The requested times expressed in the list of hours and minutes HHMM (for example “1200,1230,1300,1330”).|
+|places| string[]|The geographical location(s) expressed by an array of location names.|
+|latlons| double[]|The geographical location(s) expressed by an array of latitude-longitude pairs.|
+|geoids| integer[]|The geographical location(s) expressed by an array of geoids.|
+|wmos| integer[]|An array of observation station WMO identifiers.|
+|fmisids| integer[]|An array of observation station FMISID identifiers.|
+|keyword | string[]|The geographical location(s) expressed by an array of keywords.|
+|keyword_overwritable| boolean|The default values listen in the "keyword" parameter can be overwritten by using the location related input parameters only if the value of this parameter is "true".|
+|maxDistance| double|The maximum data search distance from the given geographical location(s).|
+|findNearestValid| integer|A non zero value of this parameters causes look-up of the nearest point from model.|
+|**Requested data** |||
+|model| strings[]|An array of weather models (see Qengine configuration) that can be used in the query. An empty array means that all the available weather models can be used.|
+|originTime| time|The origin time of the weather models that should be used. This might be omitted in the query. |
+|param| string[]|An array of fields which values should be returned in the response.|
+|level| integer[]|An array of the model levels that can be used in the query. An empty array means that all the levels can be used.|
+|levelType| string|The level type that can be used in the query.|
+|crs| string|The coordinate projection used in the response.|
+|timeZone| string|The time zone used in the response.|
+|locale| string|The value of the "Locale" (for example fi_FI.utf8). This is used for example for formatting time and date information in the response.|
+|missingText| string|The value that is returned when the value of the requested field is missing.|
+from the stations or all.|
 
