@@ -568,6 +568,7 @@ The "constructor_name" attribute is used  to define the symbolic name for the "f
 This query handler is responsible for queries that are used to fetch the meteorological observation data from the ObsEngine module. The observation data is usually fetched over the given time interval from the given geographical area or from the given observation stations. 
 
 The following table contains attributes used on the top level of the query configuration file. 
+
 <b>Top level configuration parameters</b>
 
 |Name  | Type | Description |
