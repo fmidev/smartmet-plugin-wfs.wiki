@@ -803,6 +803,7 @@ The following table contains attributes used inside the  _HandlerParam_ structur
 |startStep| integer|The index number of the first selected time step since the start time.|
 |hours| integer[]|The requested times expressed in the list of hours HH (for example “12,13,18,19”).|
 |times| integer[]|The requested times expressed in the list of hours and minutes HHMM (for example “1200,1230,1300,1330”).|
+|**Requested geographical location / area**|||
 |places| string[]|The geographical location(s) expressed by an array of location names.|
 |latlons| double[]|The geographical location(s) expressed by an array of latitude-longitude pairs.|
 |geoids| integer[]|The geographical location(s) expressed by an array of geoids.|
@@ -823,4 +824,49 @@ The following table contains attributes used inside the  _HandlerParam_ structur
 |locale| string|The value of the "Locale" (for example fi_FI.utf8). This is used for example for formatting time and date information in the response.|
 |missingText| string|The value that is returned when the value of the requested field is missing.|
 from the stations or all.|
+<h4>3.2.7 Query handler:  Forecast data downloading </h4>
+This query handler is responsible for queries that are used to fetch the meteorological forecast data from the QEngine module. The query handler does not return the requested data directly. Instead, it stores the data to the file system and returns the URL to this data. This  URL can be used to download the actual data. This makes it  easier to fetch large amounts of data or to fetch data in different formats than XML. 
 
+The following table contains the attributes used on the top level of the query configuration file. 
+
+
+<b>Top level configuration parameters</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|constructor_name|string|The name of the stored query factory that is used in order to create the stored query handler  object. The expected value is "wfs_stored_qe_download_handler_factory".|
+|formats|string[]|An array of supported formats. The default value is "grib2,grib1,netcdf"). The "grib2" format is supported even if it is not defined at the array.|
+|producers|string[]|An array of supported producers. If the array is empty then all producers used by the  QEngine module are supported.|
+|maxHours|double|The maximum allowed length of the requested time interval expressed in hours. The default value is "168" (7 days). This parameter is not valid, if the "storedQueryRestrictions" parameter is set to "false" in the WFS Plugin configuration file.|
+|url_template|UrlTemplate|The UrlTemplate structure used for defining the download URL.|
+
+
+The following table contains attributes used inside the  _HandlerParam_ structure.
+
+<b>HandlerParam structure</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|**Requested time period** |||
+|beginTime|time|The start time of the requested time period (YYYY-MM-DDTHHMIZ).|
+|endTime|time|The end time of the requested time period  (YYYY-MM-DDTHHMIZ).|
+|fullinterval|integer|If non zero then the full specified time interval must be present in the  model data for the model to be used. Otherwise the overlapping is sufficient.|
+|**Requested geographical location / area**|||
+|boundingBox|double[]|The geographical location / area expressed by the bounding box coordinates.|
+|**Requested data** |||
+|model|strings[]|An array of weather models (see Qengine configuration) that can be used in the query. An empty array means that all the available weather models can be used.|
+|originTime|time|The origin time of the weather models that should be used. This might be omitted in the query. |
+|metoParam|string[]|An array of fields which values should be returned in the response.|
+|levelType|string[]|An array of level types used in the query.|
+|levelValue|double[]|An array of the model levels that can be used in the query. An empty array means that all the levels can be used.|
+|format|string|The format used in the response. The default value is "grib2".|
+|projection|string|The coordinate projection used in the response.|
+
+The _UrlTemplate_ structure  contains the following attributes:
+
+<b>UrlTemplate structure</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|url| string |Describes the URL to which parameters are appended. Substitutions of stored query handler named parameter values are supported in this string.|
+|params |string[] |Describes the URL parameters to be added to the generated URL. |
