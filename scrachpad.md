@@ -19,10 +19,10 @@ The following table contains attributes used inside the  _HandlerParam_ structur
 
 |Name  | Type | Description |
 |------|------|--------------|
-<tr><td "colspan=3>Requested time period</td></tr>
+||<b>Requested time period>/b> ||
 |beginTime| time|The start time of the requested time period.|
 |endTime| time|The end time of the requested time period.|
 |timeStep| integer|The time interval between the requested observations expressed in minutes.|
 |hours| integer[]|The requested times expressed in the list of hours (for example “12,13,18,19”).|
 |weekDays| integer[]|The requested times expressed in the list of weekdays.|
-|Requested geographical location / area|
+|<b>Requested geographical location</b> / area|
