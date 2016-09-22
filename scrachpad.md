@@ -19,7 +19,7 @@ The following table contains attributes used inside the  _HandlerParam_ structur
 
 |Name  | Type | Description |
 |------|------|--------------|
-||<b>Requested time period>/b> ||
+|*Requested time period* |||
 |beginTime| time|The start time of the requested time period.|
 |endTime| time|The end time of the requested time period.|
 |timeStep| integer|The time interval between the requested observations expressed in minutes.|
