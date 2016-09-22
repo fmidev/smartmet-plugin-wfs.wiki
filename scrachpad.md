@@ -38,7 +38,7 @@ The following table contains attributes used inside the  _HandlerParam_ structur
 |lpnns| integer[]|An array of observation station LPNN identifiers.|
 |stationType| string|The type of the observation station (defined in the ObsEngine configuration).|
 |numOfStations| integer|The maximum number of the observation stations returned around the given geographical location (inside the radius of "maxDistance"). |
-|**Requested data **|||
+|**Requested data**|||
 |meteoParameters| string[]|An array of fields which values should be returned in the response.|
 |crs| string|The coordinate projection used in the response.|
 |timeZone| string|The time zone used in the response.|
