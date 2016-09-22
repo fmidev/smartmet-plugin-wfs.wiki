@@ -632,7 +632,7 @@ The following table contains attributes used on the top level of the query confi
 
 The following table contains attributes used inside the  _HandlerParam_ structure.
 
-<b>HandlerPrama structure</b>
+<b>HandlerParam structure</b>
 
 |Name  | Type | Description |
 |------|------|--------------|
