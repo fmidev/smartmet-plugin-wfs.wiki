@@ -824,6 +824,7 @@ The following table contains attributes used inside the  _HandlerParam_ structur
 |locale| string|The value of the "Locale" (for example fi_FI.utf8). This is used for example for formatting time and date information in the response.|
 |missingText| string|The value that is returned when the value of the requested field is missing.|
 from the stations or all.|
+
 <h4>3.2.7 Query handler:  Forecast data downloading </h4>
 This query handler is responsible for queries that are used to fetch the meteorological forecast data from the QEngine module. The query handler does not return the requested data directly. Instead, it stores the data to the file system and returns the URL to this data. This  URL can be used to download the actual data. This makes it  easier to fetch large amounts of data or to fetch data in different formats than XML. 
 
@@ -870,3 +871,106 @@ The _UrlTemplate_ structure  contains the following attributes:
 |------|------|--------------|
 |url| string |Describes the URL to which parameters are appended. Substitutions of stored query handler named parameter values are supported in this string.|
 |params |string[] |Describes the URL parameters to be added to the generated URL. |
+
+<h4>3.2.8 Query handler : Forecast file data downloading</h4>
+
+This query handler is used for fetching the data from the query files instead of using the QEngine module. The query handler returns a URL that can be used for downloading the actual query data.  This makes it easier to fetch bigger amounts of data or to fetch data in different formats than XML.
+
+The following table contains the attributes used on the top level of the query configuration file. 
+
+
+<b>Top level configuration parameters</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|constructor_name|string|The name of the stored query factory that is used in order to create the stored query handler  object. The expected value is "wfs_stored_file_handler_factory".|
+|dataSets[]|DataSet|An array of DataSet structures used for defining the available data sets.|
+|url_template|UrlTemplate|The UrlTemplate structure used for defining the download URL. |
+
+The following table contains attributes used inside the  _HandlerParam_ structure.
+
+<b>HandlerParam structure</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|**Requested time period** |||
+|beginTime|time|The start time of the requested time period (YYYY-MM-DDTHHMIZ).|
+|endTime|time|The end time of the requested time period  (YYYY-MM-DDTHHMIZ).|
+|**Requested geographical location / area**|||
+|bbox|double[]|The geographical location / area expressed by the bounding box coordinates.|
+|**Requested data** |||
+|params| strings[]|An array of the requested data fields. The data fields for the each data set are specified with the "dataSets" attribute. All available data fields are selected if the value of this attribute is empty.|
+|levels|integer[]|An array of the requested  levels.|
+
+The _DataSet_ structure can contain the following attributes:
+
+<b>DataSet structure</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|name|string|The name of the file set.|
+|dir|string|The name of the directory where the query files can be found.|
+|serverDir|string|The directory name of the server (the directory part of the URL).|
+|fileRegex|string|Regular expressions used for filtering file names (only the base name).|
+|origin_time_extract|string|Specifies regular expressions for extracting the origin time string.|
+|origin_time_translate|string[2]|The first element in the array specifies how to extract time fields from the origin time string. The second element specifies how to translate the origin time to the ISO extended time format. The default value is: ["^(\\d{4})(\\d{2})(\\d{2})(\\d{2})(\\d{2})(\\d{2})", "\\1\\2\\3T\\4\\5\\6T"]|
+|params|string[]|The data fields available in the query files.|
+|levels|integer[]|The levels available in the query files.|
+|bbox|double[4]|The bounding box of the query files.|
+
+
+
+The _UrlTemplate_ structure  contains the following attributes:
+
+<b>UrlTemplate structure</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|url| string |Describes the URL to which parameters are appended. Substitutions of stored query handler named parameter values are supported in this string.|
+|params |string[] |Describes the URL parameters to be added to the generated URL. |
+
+<h4>3.2.9 Query handler: Grid data</h4>
+
+This query handler is responsible for queries that are used to fetch the forecast data in the grid format.
+
+
+The following table contains the attributes used on the top level of the query configuration file. 
+
+
+<b>Top level configuration parameters</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|constructor_name|string|The name of the stored query factory that is used in order to create the stored query handler  object. The expected value is "wfs_stored_grid_handler_factory".|
+
+
+The  _HandlerParam_ structure contains the following parameters when using this query handler.
+
+<b>HandlerParam structure</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|**Requested time period** |||
+|beginTime|time|The start time of the requested time period (YYYY-MM-DDTHHMIZ).|
+|endTime|time|The end time of the requested time period  (YYYY-MM-DDTHHMIZ).|
+|timeStep|integer|The time interval between the requested records expressed in minutes.|
+|timeSteps|integer|The number of the requested time steps (= number of data records).|
+|startStep|integer|The index number of the first selected time step since the start time.|
+|hours|integer[]|The requested times expressed in the list of hours HH (for example “12,13,18,19”).|
+|times|integer[]|The requested times expressed in the list of hours and minutes HHMM (for example “1200,1230,1300,1330”).|
+|**Requested geographical location / area**|||
+|boundingBox|double[]|The geographical location / area expressed by the bounding box coordinates. |
+|**Requested data** |||
+|producer|string[]|An array of the data producer names.|
+|originTime|time|The origin time of the weather models that should be used. This might be omitted in the query.|
+|param|string[]|An array of fields which values should be returned in the response.|
+|precision|integer|The precision (= number of decimals) of the requested numeric fields.|
+|level|integer[]|An array of the model levels that can be used in the query. An empty array means that all the levels can be used.|
+|levelType|string|The level type that can be used in the query.|
+|scaleFactor|float|The scale factor for the returned data.|
+|datastep|integer|The spatial data interval for output.|
+|precision|integer|This attribute specifies the precision (= number of decimals) of the response data. |
+|missingText|string|The value that is returned when the value of the requested field is missing.|
+|dataCRS|string|The coordinate projection used in the response.|
+
+
