@@ -636,7 +636,7 @@ The following table contains attributes used inside the  _HandlerParam_ structur
 
 |Name  | Type | Description |
 |------|------|--------------|
-|**Requested time interval** |||
+|**Requested time period** |||
 |beginTime| time|The start time of the requested time period.|
 |endTime| time|The end time of the requested time period.|
 |**Requested geographical location/ area**|||
@@ -656,7 +656,7 @@ The following table contains the attributes used on the top level of the query c
 
 |Name  | Type | Description |
 |------|------|--------------|
-|constructor_name|string|The name of the stored query factory that is used in order to create the stored query handler  object. The expected value is "wfs_stored_aviation_observation_handler_factory".|
+|constructor_name|string|The name of the stored query factory that is used to create the stored query handler  object. The expected value is "wfs_stored_aviation_observation_handler_factory".|
 
 
 The following table contains attributes used inside the  _HandlerParam_ structure.
@@ -693,7 +693,7 @@ The following table contains the attributes used on the top level of the query c
 
 |Name  | Type | Description |
 |------|------|--------------|
-|constructor_name|string|The name of the stored query factory that is used in order to create the stored query handler  object. The expected value is " wfs_stored_mast_handler_factory ".|
+|constructor_name|string|The name of the stored query factory that is used to create the stored query handler  object. The expected value is " wfs_stored_mast_handler_factory ".|
 |supportQCParameters|boolean|The parameters defines whether the query handler should allow "qc_" prefixed name in the "meteoParameters" array.|
 
 
@@ -732,4 +732,45 @@ The following table contains attributes used inside the  _HandlerParam_ structur
 |missingText|string|The value that is returned when the value of the requested field is missing.|
 
 
+<h4>3.2.5 Query handler: Air radionuclide activity data </h4>
+
+This query handler is used for fetching the air radionuclide activity concentration data.
+The following table contains the attributes used on the top level of the query configuration file. 
+
+
+<b>Top level configuration parameters</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|constructor_name|string|The name of the stored query factory that is used  to create the stored query handler  object. The expected value is "wfs_stored_air_nuclide_handler_factory".|
+|supportQCParameters|boolean|The parameters defines whether the query handler should allow "qc_" prefixed name in the "meteoParameters" array.|
+
+
+The following table contains attributes used inside the  _HandlerParam_ structure.
+
+<b>HandlerParam structure</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|**Requested time period** |||
+|beginTime|time|The start time of the requested time period (YYYY-MM-DDTHHMIZ).|
+|endTime|time|The end time of the requested time period  (YYYY-MM-DDTHHMIZ).|
+|timeStep|integer|The time interval between the requested records expressed in minutes.|
+|**Requested geographical location/ area**|||
+|places|string[]|The geographical location(s) expressed by an array of location names.|
+|latlons|double[]|The geographical location(s) expressed by an array of latitude-longitude pairs.|
+|geoids|integer[]|The geographical location(s) expressed by an array of geoids.|
+|keyword|string[]|The geographical location(s) expressed by an array of keywords.|
+|keyword_overwritable|boolean|The default values listen in the "keyword" parameter can be overwritten by using the location related input parameters only if the value of this parameter is "true".|
+|wmos|integer[]|An array of observation station WMO identifiers.|
+|fmisids|integer[]|An array of observation station FMISID identifiers.|
+|boundingBox|double[]|The geographical location / area expressed by the bounding box coordinates.|
+|stationType|string|The observation station type.|
+|maxDistance|double|The maximum data search distance from the given geographical location(s).|
+|numOfStations|integer|The maximum number of the observation stations returned around the given geographical location (inside the radius of "maxDistance"). |
+|**Requested data** |||
+nuclideCodes|string[]|An array of nuclide codes. If at least one listed nuclide code match the nuclide code in the analysis, the analysis will be included into the result. |
+|crs|string|The coordinate projection used in the response.|
+|qualityInfo|string|The quality code information of the measured values will be included into the response if the parameter value is "on".|
+|latest|boolean|The attribute indicates weather to return only the latest values from the stations or all.|
 
