@@ -455,7 +455,7 @@ The _HandlerParam_ structure supports two basic parameter types: 1) scalar and 2
 
 The value of a query parameter can be defined as 1) a constant value 2) a value mapped from a WFS request parameter 3) a value mapped from a named parameter
 
-1. Query parameters with constant values
+<b>1. Query parameters with constant values</b>
 
 The simplest way to define the parameters for the query handler is to use constant values. The example below demonstrates how to define query parameters with constant values. 
 <pre><code>
@@ -470,7 +470,7 @@ The simplest way to define the parameters for the query handler is to use consta
 	};
 </code></pre>
 
-2. Query parameters mapped from the WFS request parameters
+<b>2. Query parameters mapped from the WFS request parameters</b>
 
 Technically it is possible to define queries which do not need any parameters delivered in the WFS request. For example, we could have a query that returns all the city names in Finland. In this kind of query we can define all required query parameters in the configuration file and no parameters need to be delivered in the request.
 
@@ -512,7 +512,7 @@ Notice that the last parameter mapping uses '%' character instead of '$' charact
 
 On the other hand, when using '$' character then the request parameter must be defined in the configuration file as a request parameter. If the parameter cannot be found then the situation is seen as a fatal configuration error.
 
-3. Query parameters mapped from the named parameters
+<b>3. Query parameters mapped from the named parameters</b>
 The parameter definitions in the _HandlerParam_ structure can also contain references to the named parameters that are defined in the _NamedParam_ structures. This is demonstrated in the example below. 
 <pre><code>
 
