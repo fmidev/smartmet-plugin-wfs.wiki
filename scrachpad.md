@@ -19,10 +19,32 @@ The following table contains attributes used inside the  _HandlerParam_ structur
 
 |Name  | Type | Description |
 |------|------|--------------|
-|*Requested time period* |||
+|**Requested time period** |||
 |beginTime| time|The start time of the requested time period.|
 |endTime| time|The end time of the requested time period.|
 |timeStep| integer|The time interval between the requested observations expressed in minutes.|
 |hours| integer[]|The requested times expressed in the list of hours (for example “12,13,18,19”).|
 |weekDays| integer[]|The requested times expressed in the list of weekdays.|
-|<b>Requested geographical location</b> / area|
+|**Requested geographical location / area**|||
+|places| string[]|The geographical location(s) expressed by an array of location names.|
+|latlons| double[]|The geographical location(s) expressed by an array of latitude-longitude pairs.|
+|geoids| integer[]|The geographical location(s) expressed by an array of geoids. |
+|wmos| integer[]|An array of observation station WMO identifiers.|
+|fmisids| integer[]|An array of observation station FMISID identifiers.|
+|keyword| string[]|The geographical location(s) expressed by an array of keywords.|
+|keyword_overwritable| boolean|The default values listen in the "keyword" parameter can be overwritten by using the location related input parameters only if the value of this parameter is "true".|
+|boundingBox| double[]|The geographical location / area expressed by the bounding box coordinates. |
+|maxDistance| double|The maximum search distance of the observation stations from the given geographical  location(s).|
+|lpnns| integer[]|An array of observation station LPNN identifiers.|
+|stationType| string|The type of the observation station (defined in the ObsEngine configuration).|
+|numOfStations| integer|The maximum number of the observation stations returned around the given geographical location (inside the radius of "maxDistance"). |
+|**Requested data **|||
+|meteoParameters| string[]|An array of fields which values should be returned in the response.|
+|crs| string|The coordinate projection used in the response.|
+|timeZone| string|The time zone used in the response.|
+|locale| string|The value of the "Locale" (for example fi_FI.utf8). |
+|precision| integer|The precision (= number of decimals) of the requested numeric fields.|
+|missingValue| double|The value that is returned when the value of the requested numeric field is missing.|
+|missingText| string|The value that is returned when the value of the requested field is missing.|
+|maxEpochs| integer|The maximum number of time epochs that can be returned. If the estimated number before query is larger than the specified one then the query is aborted. This parameter is not valid if the "storedQueryRestrictions" parameter is set to "false" in the WFS Plugin configuration file.|
+|qualityInfo| string|The quality code information of the measured values will be included into the response if the parameter value is "on".|
