@@ -18,4 +18,4 @@ The following table contains attributes used inside the  _HandlerParam_ structur
 <b>HandlerParam structure</b>
 |Name  | Type | Description |
 |------|------|--------------|
-|Requested time period |
+|Requested time period | | |
