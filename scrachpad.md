@@ -13,5 +13,9 @@ The following table contains attributes used on the top level of the query confi
 |separateGroups|boolean|The parameter defines weather the returned observation records should be grouped (in the XML response) by the observation stations. The default value is "false".|
 |supportQCParameters|boolean|The parameters defines weather the query handler should allow "qc_" prefixed name in the "meteoParameters" array.|
 
+The following table contains attributes used inside the  _HandlerParam_ structure.
 
-<b> </b>
+<b>HandlerParam structure</b>
+|Name  | Type | Description |
+|------|------|--------------|
+|Requested time period |
