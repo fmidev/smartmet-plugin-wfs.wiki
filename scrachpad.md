@@ -14,15 +14,13 @@ The "constructor_name" attribute is used  to define the symbolic name for the "f
 |wfs_stored_mast_handler_factory |Multi-sensor observation data.|
 |wfs_stored_air_nuclide_handler_factory|Air radionuclide activity concentration data.|
 |wfs_forecast_handler_factory|Forecast data.|
-|wfs_stored_qe_download_handler_factory| |Forecast data downloading (the data source is QEngine).|
-|wfs_stored_file handler_handler_factory| |Forecast data downloading (the data source is query files).|
-|wfs_stored_grid_handler_factory| |Forecast data in grid format.|
-|wfs_winterweather_probabilities_query_handler_factory| |Forecast data for different winter weather conditions.|
-|wfs_isoline_query_handler_factory| |Forecast parameter values of the given area returned as GML isolines.|
-|wfs_coverage_query_handler_factory| |Forecast parameter values of the given area returned as GML isobars.|
-|wfs_winterweather_coverage_query_handler_factory| |Forecast for winter weather conditions of the given area returned as GML isobars.|
-|wfs_stored_geoserver_handler_factory| |Geographical data downloading.|
-|wfs_get_data_set_by_id_handler_factory| |Predefined data sets.|
-|wfs_get_feature_by_id_handler_factory| |The mandatory implementation of the "GetFeatureById" stored query defined in the WFS 2.0 standard.|
-
-
+|wfs_stored_qe_download_handler_factory|Forecast data downloading (the data source is QEngine).|
+|wfs_stored_file handler_handler_factory|Forecast data downloading (the data source is query files).|
+|wfs_stored_grid_handler_factory|Forecast data in grid format.|
+|wfs_winterweather_probabilities_query_handler_factory|Forecast data for different winter weather conditions.|
+|wfs_isoline_query_handler_factory|Forecast parameter values of the given area returned as GML isolines.|
+|wfs_coverage_query_handler_factory|Forecast parameter values of the given area returned as GML isobars.|
+|wfs_winterweather_coverage_query_handler_factory|Forecast for winter weather conditions of the given area returned as GML isobars.|
+|wfs_stored_geoserver_handler_factory|Geographical data downloading.|
+|wfs_get_data_set_by_id_handler_factory|Predefined data sets.|
+|wfs_get_feature_by_id_handler_factory|The mandatory implementation of the "GetFeatureById" stored query defined in the WFS 2.0 standard.|
