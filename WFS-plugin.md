@@ -1212,3 +1212,281 @@ The following table contains the attributes used inside the  _ContourParam_ stru
 |limitNames|string[]|An array of value range names. This defines a name for each value range defined with the "limits" attribute.|
 
 
+
+<h4>3.2.14 Query handler: Geographical data downloading </h4>
+
+This query handler is used for fetching the geographical data from the GeoEngine module. Instead of returning the actual data, the query handler returns a URL that can be used for fetching the actual data.  This makes it easier to fetch bigger amounts of data or fetch data in different formats than XML.
+
+The following table contains the attributes used on the top level of the query configuration file. 
+
+
+<b>Top level configuration parameters</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|constructor_name|string|The name of the stored query factory that is used in order to create the stored query handler  object. The expected value is "wfs_stored_geoserver_handler_factory".|
+|layerDbTableNameFormat|string|Specifies how to generate the PostGIS database table name from the layer name in "boost::format" format string. |
+|layerMap|_LayerMapItem[]_|Specifies the mapping of the layers (and their aliases) to actual database tables. Ignored if the "layerDbTableNameFormat" attribute is specified|
+|layerParamNameMap|_LayerParamNameItem[]_|Specifies the mapping between the layer names and the data field names.|
+|url_template|_UrlTemplate_|The _UrlTemplate_ structure used for defining the download URL. |
+|dbSelectParams|string[]|Specifies some extra database parameters which can be used for additional filtering of the queried data. Currently only filtering by the equal string value is supported|
+
+
+The following table contains the attributes used inside the _HandlerParam_ structure of this query handler.
+
+<b>HandlerParam structure</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|**Requested time period** |||
+|begin|time|The start time of the requested time period (YYYY-MM-DDTHHMIZ).|
+|end|time|The end time of the requested time period  (YYYY-MM-DDTHHMIZ).|
+|**Requested geographical location / area**|||
+|boundingBox|double[]|The geographical location / area expressed by the bounding box coordinates.|
+|**Requested data** |||
+|layers| strings[]|An array of layer names used for the image.|
+|width| int|The width of the returned image.|
+|height| int|The height of the returned image.|
+|crs| string|The coordinate projection used in the response.|
+
+The _LayerMapItem_ structure can contain the following attributes:
+
+<b> LayerMapItem structure</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|layer|string|The layer name.|
+|alias|string[]|An array of the alias names for the layer.|
+|db_table|string|The PostGIS database table name for the layer.|
+
+The _LayerParamNameItem_ structure can contain the following attributes:
+
+<b> LayerParamNameItem structure</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|layer|string|The layer name.|
+|param|string|The data field name used in the layer.|
+
+
+The _UrlTemplate_ structure can contain the following attributes:
+
+<b> UrlTemplate structure</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|url|string|Describes the URL to which parameters are appended. Substitutions of stored query handler named parameter values are supported in this string.|
+|params|string[]|Describes the URL parameters to be added to the generated URL. |
+
+<h4>3.2.15 Query handler: Predefined data sets</h4>
+
+This query handler is used to fetch the predefined data sets by using only the data set identifier. The idea is that this data set identifier can be mapped to another stored query that will be executed.
+
+The following table contains the attributes used on the top level of the query configuration file. 
+
+
+<b>Top level configuration parameters</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|constructor_name|string|The name of the stored query factory that is used in order to create the stored query handler  object. The expected value is "wfs_get_data_set_by_id_handler_factory".|
+|datasetids|_DataSetDef[]_|An array of _DataSetDef_ structures. These structures are needed for mapping the data set identifiers to the stored queries.|
+|datasetid|string|The identifier of the requested data set. The DataSetDef structure with this identifier is searched from the "datasetids" array. If found then the "stored_query" attribute contains the name of the stored query that will be executed in order to get the data.|
+
+The following table contains the attributes used inside the _HandlerParam_ structure of this query handler.
+
+<b>HandlerParam structure</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|**Requested data** |||
+|datasetid|string|The identifier of the requested data set. The _DataSetDef_ structure with this identifier is searched from the "datasetids" array. If found then the "stored_query" attribute contains the name of the stored query that will be executed in order to get the data.|
+
+
+The _DataSetDef_ structure can contain the following attributes:
+
+<b> DataSetDef structure</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|data_set|string|The data set identifier.|
+|stored_query|string|The name of the stored query that will be executed when this data set is requested.|
+|namespace|string|The namespace value used in the "GetCapabilities" response. The default value is "FI".|
+
+<h4>3.2.16 Query handler: Features</h4>
+This query handler is used for implementing the mandatory "GetFeatureById" stored query defined in the WFS 2.0 standard.  This stored query accepts a single argument named "id" and returns a single feature whose identifier is equal to the specified value of the "id" argument. 
+
+When using the WFS plugin this query is mostly useless, because most of the features only have temporary IDs that are generated on-the-fly during the response generation, and thus cannot be used as permanent identifiers for those features.
+
+The following table contains the attributes used on the top level of the query configuration file. 
+
+
+<b>Top level configuration parameters</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|constructor_name|string|The name of the stored query factory that is used in order to create the stored query handler  object. The expected value is "wfs_get_feature_by_id_handler_factory".|
+
+
+The following table contains the attributes used inside the _HandlerParam_ structure of this query handler.
+
+<b>HandlerParam structure</b>
+
+|Name  | Type | Description |
+|------|------|--------------|
+|**Requested data** |||
+|feature_id|string|The feature identifier of the requested feature.|
+
+<h3>4. Configuration</h3>
+n order to use the WFS plugin we need to edit two configuration files. These files are the main configuration file of the Smartmet Server environment and the WFS plugin specific configuration file.
+
+<h4>4.1 Main configuration file</h4>
+The main configuration file is named as "brainstorm.conf". The main purpose of this configuration file is to define which plugins and engines need to be loaded when the server is started. In addition, it defines which configuration files these plugins and engines are using.
+
+So, in order to use the WFS plugin we  need to do the following steps:
+1. Check that there is the "wfs" entry listed in the "plugins" attribute. If not, add it.
+<pre><code> 
+plugins = ["wfs"]
+</code> </pre>
+
+2. Check that the "engines" attribute contains all the required engines (QEngine, GeoEngine, ObsEngine, GIS,Contour"). Notice that the "geoengine" entry must be before the "obsengine" entry because of some linking reasons such as  ObsEngine uses GeoEngine's functions.
+
+<pre><code> 
+engines = ["qengine","geoengine","obsengine","gis","contour"]
+</code> </pre>
+
+3. Check that there is a dedicated configuration entry for the WFS plugin. In this entry we can disable or enable the usage of the WFS plugin. In addition, we can define the name and path of the configuration file for the WFS plugin.
+<pre><code> 
+wfs
+      {
+		disabled = false;
+		configfile = "/etc/brainstorm/plugins/wfs.conf"
+	}
+</code> </pre>
+
+<h4>4.2 Plugin configuration file</h4>
+As described in the previous section, the filename and the location of the WFS configuration file was defined in the main configuration file. 
+
+A typical WFS configuration file looks like this:
+
+<pre><code> 
+	url = "/wfs";
+	languages = [ "eng", "fin" ];
+	debugLevel = 0;
+	storedQueryRestrictions = true;
+	storedQueryConfigDirs = ["/etc/brainstorm/plugins/wfs/opendata_stored_queries","/etc/brainstorm/plugins/wfs/commercial_stored_queries"];
+	storedQueryTemplateDir = "/etc/brainstorm/plugins/wfs/templates";
+	xmlGrammarPoolDump = "/etc/brainstorm/plugins/wfs/XMLGrammarPool.dump";
+	cacheSize = 1000;
+	cacheTimeConstant = 60;
+	validateXmlOutput = false;
+	enableDemoQueries = false;
+	featuresDir = "/etc/brainstorm/plugins/wfs/features";
+	crsDefinitionDir = "/etc/brainstorm/plugins/wfs/crs";
+	geoserverConnStr = "dbname=xxxxxx  user=xxxx password=xxxxxxxxxx host=demohost.fmi.fi";
+
+	getCapabilitiesTemplate = "capabilities.c2t";
+	listStoredQueriesTemplate = "list_stored_queries.c2t";
+	describeStoredQueriesTemplate = "describe_stored_queries.c2t";
+	featureTypeTemplate = "feature_type.c2t";
+	exceptionTemplate = "exception.c2t";
+	ctppDumpTemplate = "hash_dump_html.c2t";
+	
+	CRS : (
+        	{
+         	name  = "WGS84";
+         	epsg = 4326;
+          	swapCoord = true;
+          	projEpochUri = "http://xml.fmi.fi/gml/crs/compoundCRS.php?crs=4326&amp;time=unixtime";
+           	projUri = "http://www.opengis.net/def/crs/EPSG/0/4326";
+        	},
+        	{
+          	name = "WGS 84 / Pseudo-Mercator";
+            	epsg = 3857;
+     		projEpochUri = "http://xml.fmi.fi/gml/crs/compoundCRS.php?crs=3857&amp;time=unixtime";
+      		projUri = "http://www.opengis.net/def/crs/EPSG/0/3857";
+        } );	
+
+	typename-storedquery-mapping : (
+    	{
+        		type_name = "wp:DrizzlePrecipitation";
+        		stored_queries = "fmi::forecast::ecmwf::winterweather::drizzleprecipitation";
+    	},
+    	{
+        		type_name = "wp:RainPrecipitation";
+        		stored_queries = "fmi::forecast::ecmwf::winterweather::rainprecipitation";
+    	},
+    	{
+        		stored_queries = "fmi::forecast::ecmwf::winterweather::sleetprecipitation";
+    	},
+    	{
+        		type_name = "wp:SnowPrecipitation";
+        		stored_queries = "fmi::forecast::ecmwf::winterweather::snowprecipitation";
+    	},
+    	{
+        		type_name = "wp:WinterWeatherGeneralContours";
+        		stored_queries = "fmi::forecast::ecmwf::winterweather::general::contours";
+    	});
+</code> </pre>
+
+<b>Configuration file</b>
+
+|Attribute | Type | Description |
+|------|------|--------------|
+|url|string|The URL (or actually the URL path) of the plugin (for example "/wfs").|
+|languages|string[]|An array of the supported languages ("eng", "fin", "swe", etc.). The first language in the array is used as the default language. At least 1 language must be specified.|
+|storedQueryConfigDirs|string[]|An array of directories where the stored query configuration files are searched. All "*.conf" files in these directories are read and interpreted as a stored query configuration. If these configuration files contains errors (parsing fails, mandatory parameters are missing, etc.) then the SmartMet server does not start.|
+|storedQueryTemplateDir|string|The directory where the CTPP templates are searched. This directory is used for looking up the CTPP template files when the relative path of the template files is specified.|
+|storedQueryRestrictions|bool|This attribute defines weather the stored query restrictions (e.g. check time interval, max stations in result) should be used. The default is true.|
+|featuresDir|string|The directory of the features description files.|
+|crsDefinitionDir|string|The directory of the CRS files.|
+
+<h4>4.3 4.4 Feature description files</h4>
+
+According to the WFS 2.0 standard, the WFS interface must support the "GetCapabilities" request. The response for this request tells what kind of capabilities the current WFS interface implementation has. In this case the WFS plugin is the implementation and it should send the response to the caller.
+
+The WFS plugin features are described in the feature descriptions files. The directory of these files  is defined with the "featuresDir" attribute in the plugin's configuration file. 
+
+A typical feature description file looks like this:
+
+<pre><code>
+name = "wp:RainPrecipitation";
+
+	xmlType = "RainPrecipitation";
+	xmlNamespace = "http://xml.fmi.fi/namespace/aviation-weather/special-products/2015/09/29";
+	xmlNamespaceLoc = "http://xml.fmi.fi/schema/aviation-weather/special-products/2015/09/29/WinterPrecipitation.xsd";
+
+	title:
+	{
+		eng = "Winter weather index probabilities";
+		fin = "Talvisäändeksin todennäisyydet";
+	};
+
+	abstract:
+	{
+		eng = "Winter weather index probabilities.";
+		fin = "Talvisääindeksin todennäkösyydet.";
+	};
+
+	defaultCRS =  "EPSG:4326";
+	otherCRS = [];
+
+</code></pre>
+
+
+The feature description file can contain the following attributes:
+
+<b>Feature description file</b>
+
+|Attribute | Type | use |Description |
+|----------|------|-----|-------------|
+|name|string|mandatory|The internal name of the feature. This name is usually referred from the "returnTypeNames" attribute used in stored query configuration files.|
+|xmlType|string|mandatory|The XML type (top element name) of the returned element. The type is expressed without the namespace or the namespace prefix.|
+|xmlNamespace|string|mandatory|The XML namespace of the returned element type. |
+|xmlNamespaceLoc|string|optional|The XML namespace location. |
+|title|string with translations|mandatory|The title of the feature.|
+|abstract|string with translations|mandatory|A detailed description of the feature|
+|defaultCRS|string|mandatory|The default coordinate projection. |
+|otherCRS|string[]|optional|An array of available coordinate projections.|
+|boundingBox|double[4]|optional|The default coordinate bounding box.|
+
