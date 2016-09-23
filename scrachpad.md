@@ -9,6 +9,9 @@ plugins = ["wfs"]
 engines = ["qengine","geoengine","obsengine","gis","contour"]
 </code> </pre>
 
+3. Check that there is a dedicated configuration entry for the WFS plugin. In this entry we can disable or enable the usage of the WFS plugin. In addition, we can define the name and path of the configuration file for the WFS plugin.
+
+
 3.  Check that there is a dedicated configuration entry for the WFS plugin. In this entry we can disable or enable the usage of the WFS plugin. In addition, we can define the name and path of the configuration file for the WFS plugin.
 
 
