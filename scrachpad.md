@@ -1,91 +1,17 @@
-1. Check that there is the "wfs" entry listed in the "plugins" attribute. If not, add it.
-<pre><code> 
-plugins = ["wfs"]
-</code> </pre>
-
-2.  Check that the "engines" attribute contains all the required engines (QEngine, GeoEngine, ObsEngine, GIS,Contour"). Notice that the "geoengine" entry must be before the "obsengine" entry because of some linking reasons such as  ObsEngine uses GeoEngine's functions.
-<pre><code> 
-engines = ["qengine","geoengine","obsengine","gis","contour"]
-</code> </pre>
-
-3. Check that there is a dedicated configuration entry for the WFS plugin. In this entry we can disable or enable the usage of the WFS plugin. In addition, we can define the name and path of the configuration file for the WFS plugin.
-
-
-3. Check that there is a dedicated configuration entry for the WFS plugin. In this entry we can disable or enable the usage of the WFS plugin. In addition, we can define the name and path of the configuration file for the WFS plugin.
-
-
-3.  Check that there is a dedicated configuration entry for the WFS plugin. In this entry we can disable or enable the usage of the WFS plugin. In addition, we can define the name and path of the configuration file for the WFS plugin.
-
-
-
-|Name  | Type | Description |
-|------|------|--------------|
-|param_id|string[]|An array of parameter identifiers.|
-|probabilityUnit|string|The probability unit (for example "percent")|
-|precipitationIntensityLight|string|A symbolic name for the light precipitation intensity.  |
-|precipitationIntensityModerate|string|A symbolic name for the moderate precipitation intensity.|
-|precipitationIntensityHeavy|string|A symbolic name for the heavy precipitation intensity.|
-|&lt;param_id&gt;|_ProbParam_|There is one _ProbParam_ structure for the each parameter listed in the "param_id" attribute.|
-
-
-<b>Configuration file</b>
-
-|Attribute | Type | Description |
-|------|------|--------------|
-|url|string|The URL (or actually the URL path) of the plugin (for example "/wfs").|
-|languages|string[]|An array of the supported languages ("eng", "fin", "swe", etc.). The first language in the array is used as the default language. At least 1 language must be specified.|
-|storedQueryConfigDirs|string[]|An array of directories where the stored query configuration files are searched. All "*.conf" files in these directories are read and interpreted as a stored query configuration. If these configuration files contains errors (parsing fails, mandatory parameters are missing, etc.) then the SmartMet server does not start.|
-|storedQueryTemplateDir|string|The directory where the CTPP templates are searched. This directory is used for looking up the CTPP template files when the relative path of the template files is specified.|
-|storedQueryRestrictions|bool|This attribute defines weather the stored query restrictions (e.g. check time interval, max stations in result) should be used. The default is true.|
-|featuresDir|string|The directory of the features description files.|
-|crsDefinitionDir|string|The directory of the CRS files.|
-
-<h4>4.3 4.4 Feature description files</h4>
-
-According to the WFS 2.0 standard, the WFS interface must support the "GetCapabilities" request. The response for this request tells what kind of capabilities the current WFS interface implementation has. In this case the WFS plugin is the implementation and it should send the response to the caller.
-
-The WFS plugin features are described in the feature descriptions files. The directory of these files  is defined with the "featuresDir" attribute in the plugin's configuration file. 
-
-A typical feature description file looks like this:
-
-<pre><code>
-name = "wp:RainPrecipitation";
-
-	xmlType = "RainPrecipitation";
-	xmlNamespace = "http://xml.fmi.fi/namespace/aviation-weather/special-products/2015/09/29";
-	xmlNamespaceLoc = "http://xml.fmi.fi/schema/aviation-weather/special-products/2015/09/29/WinterPrecipitation.xsd";
-
-	title:
-	{
-		eng = "Winter weather index probabilities";
-		fin = "Talvisäändeksin todennäisyydet";
-	};
-
-	abstract:
-	{
-		eng = "Winter weather index probabilities.";
-		fin = "Talvisääindeksin todennäkösyydet.";
-	};
-
-	defaultCRS =  "EPSG:4326";
-	otherCRS = [];
-
-</code></pre>
-
-
-The feature description file can contain the following attributes:
-
-<b>Feature description file</b>
-
-|Attribute | Type | use |Description |
-|----------|------|-----|-------------|
-|name|string|mandatory|The internal name of the feature. This name is usually referred from the "returnTypeNames" attribute used in stored query configuration files.|
-|xmlType|string|mandatory|The XML type (top element name) of the returned element. The type is expressed without the namespace or the namespace prefix.|
-|xmlNamespace|string|mandatory|The XML namespace of the returned element type. |
-|xmlNamespaceLoc|string|optional|The XML namespace location. |
-|title|string with translations|mandatory|The title of the feature.|
-|abstract|string with translations|mandatory|A detailed description of the feature|
-|defaultCRS|string|mandatory|The default coordinate projection. |
-|otherCRS|string[]|optional|An array of available coordinate projections.|
-|boundingBox|double[4]|optional|The default coordinate bounding box.|
-
+|xmlGrammarPoolDump|string|The directory for the Xerces-C grammar pool dump file. This file can be generated by the helper program included with the WFS plugin. The WFS plugin loads the XML grammar pool in order to validate incoming requests and also outgoing responses (if enabled).|
+|serializedXmlSchemas|string|The file containing serialized XML schemas. The schemas read from this file are used when looking up XML shemas according to its location URI. Usually schema data should already be in the grammar pool (see xmlGrammarPoolDump). In RHEL6 (Xerces-C 3.0.0) the grammar pool seems to be sufficient. It looks however that it is not sufficient in case of newer Xerces-C versions (like 3.1.1 in Ubuntu)|
+|getFeatureById|string|Specifies the stored query ID for the mandatory stored query "GetFeatureById". The default value is "urn:ogc:def:query:OGC-WFS::GetFeatureById".|
+|validateXmlOutput|boolean|Specifies whether to perform validation of generated XML responses. The default is false (do not validate). It is recommended to use this option for testing only to ensure that correct XML responses are generated. Note that XML format WFS requests are validated always and their validation cannot be turned off|
+|getCapabilitiesTemplate|string|Specifies the CTPP template for the "GetCapabilities" WFS request.|
+|listStoredQueriesTemplate|string|Specifies the CTPP  template for the "ListStoredQueries" WFS request.|
+|describeStoredQueriesTemplate|string|Specifies the CTPP  template for the "DescribeStoredQueries" WFS request.|
+|featureTypeTemplate|string|Specifies the CTPP  template for the "DescribeFeatureType"  WFS request.|
+|exceptionTemplate|string|Specifies the CTPP  template for the error response.|
+|cttpDumpTemplate|string|Specifies the CTPP  template for the CTPP dump.|
+|enableDemoQueries|boolean|Enable stored queries which have configuration parameter demo equal to true. The default value is false: ignore demo queries. Some of possible uses of demo queries are: creating some queries for testing purpose and dumping the entire contents of template preprocessor hash.|
+|enableTestQueries|boolean|Enable stored queries which have configuration parameter test equal to true. The default value is false: ignore test queries|
+|geoserverConnString|string|String which describes database connection to Geoserver. Format is the following: "dbname=open_data_gis user=open_data_gis_user password=THE_PASSWORD host=THE_HOST" (note: actual user password and database host name for use)|
+|cacheSize|integer|The query response cache size. The default value is 100.|
+|defaultExpiresSeconds|integer|Specifies default expires seconds for the Expires header field of a requests response. This value is override by a value defined in a request configuration e.g. stored query configuration. The value is supposed to use if no other value is available. Some requests use this as a default value, so the value should be select wisely.  Default value is 60 seconds.|
+|cacheTimeConstant|integer|The query response cache time constant. The default value is 60.|
+|CRS|CRS[]|An array of supported coordinate projections. The array should have at least one element. The first element is treated as the initial projection.|
