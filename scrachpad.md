@@ -5,7 +5,7 @@
 |precipitationIntensityLight|string|A symbolic name for the light precipitation intensity.  |
 |precipitationIntensityModerate|string|A symbolic name for the moderate precipitation intensity.|
 |precipitationIntensityHeavy|string|A symbolic name for the heavy precipitation intensity.|
-|<param_id>|_ProbParam_|There is one _ProbParam_ structure for the each parameter listed in the "param_id" attribute.|
+|&lt;param_id&gt;|_ProbParam_|There is one _ProbParam_ structure for the each parameter listed in the "param_id" attribute.|
 
 
 <b>Configuration file</b>
