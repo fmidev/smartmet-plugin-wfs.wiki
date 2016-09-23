@@ -17,3 +17,15 @@
 |defaultExpiresSeconds|integer|Specifies default expires seconds for the Expires header field of a requests response. This value is override by a value defined in a request configuration e.g. stored query configuration. The value is supposed to use if no other value is available. Some requests use this as a default value, so the value should be select wisely.  Default value is 60 seconds.|
 |cacheTimeConstant|integer|The query response cache time constant. The default value is 60.|
 |CRS|CRS[]|An array of supported coordinate projections. The array should have at least one element. The first element is treated as the initial projection.|
+
+
+|Attribute | Type | Description |
+|------|------|--------------|
+|name|string|The name of projection (case insensitive, must be unique)|
+|epsg|integer|The EPSG code of projection. For example, "4326" for WGS84 latitude and longitude (2D coordinates)|
+|regex|string|PERL style REGEX for matching projection specification. For example the default value if epsg=4326 is (?:urn:ogc:def:crs:|)EPSG::4326. In this way both urn:ogc:def:crs:EPSG::4326 required for WFS and shorter EPSG::4326 match. It is mandatory to provide this parameter if epsg is not specified and projection is defined using proj.4 definition.|
+|proj4|string|Specifies Proj.4 specification if coordinate projection|
+|swapCoord|boolean|Specifies whether to swap 2 first coordinates. Default value is false. Intended mostly for being able to specify which one of latitude and longitude must be given first|
+|showHeight|boolean|Specifies whether to provide sits height in the results for this projection. The default value is false.|
+|projUri|string|Provides URL of description of projection. For example the default value for EPSG::4326is *http://www.opengis.net/def/crs/EPSG/0/4326*.|
+|projEpochUri|string|Provides URL of description of projection combined with epoch in UNIX time format|
