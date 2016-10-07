@@ -1,40 +1,40 @@
+
 Table of Contents
 =================
 
-  * [WFS Plugin](#wfs-plugin)
-    * [Introduction](#introduction)
-    * [WFS Requests](#wfs-requests)
-    * [Usage](#usage)
-    * [Stored queries](#stored-queries)
-      * [Configuration file](#configuration-file)
-        * [Request parameters](#request-parameters)
-        * [Named parameters](#named-parameters)
-        * [Query handler parameters](#query-handler-parameters)
-      * [Query handlers](#query-handlers)
-        * [Query handler : Observation data](#query-handler--observation-data)
-        * [Query handler: Lightning observation data](#query-handler-lightning-observation-data)
-        * [Query handler: Aviation observation data](#query-handler-aviation-observation-data)
-        * [Query handler: Multi-sensor observation data](#query-handler-multi-sensor-observation-data)
-        * [Query handler: Air radionuclide activity data](#query-handler-air-radionuclide-activity-data-)
-        * [Query handler: Forecast data](#query-handler-forecast-data-)
-        * [Query handler:  Forecast data downloading](#query-handler--forecast-data-downloading-)
-        * [Query handler : Forecast file data downloading](#query-handler--forecast-file-data-downloading)
-        * [Query handler: Grid data](#query-handler-grid-data)
-        * [Query handler: Winter weather forecast data](#query-handler-winter-weather-forecast-data)
-        * [Query handler: Forecast isoline data](#query-handler-forecast-isoline-data)
-        * [Query handler: Forecast coverage data](#query-handler-forecast-coverage-data)
-        * [Query handler: Winter weather coverage data](#query-handler-winter-weather-coverage-data-)
-        * [Query handler: Geographical data downloading](#query-handler-geographical-data-downloading-)
-        * [Query handler: Predefined data sets](#query-handler-predefined-data-sets)
-        * [Query handler: Features](#query-handler-features)
-    * [Configuration](#configuration)
-      * [Main configuration file](#main-configuration-file)
-      * [Plugin configuration file](#plugin-configuration-file)
-      * [Feature description files](#feature-description-files)
+  * [Table of Contents](#table-of-contents)
+  * [Introduction](#introduction)
+  * [WFS Requests](#wfs-requests)
+  * [Usage](#usage)
+  * [Stored queries](#stored-queries)
+    * [Configuration file](#configuration-file)
+      * [Request parameters](#request-parameters)
+      * [Named parameters](#named-parameters)
+      * [Query handler parameters](#query-handler-parameters)
+    * [Query handlers](#query-handlers)
+      * [Query handler: Observation data](#query-handler-observation-data)
+      * [Query handler: Lightning observation data](#query-handler-lightning-observation-data)
+      * [Query handler: Aviation observation data](#query-handler-aviation-observation-data)
+      * [Query handler: Multi-sensor observation data](#query-handler-multi-sensor-observation-data)
+      * [Query handler: Air radionuclide activity data](#query-handler-air-radionuclide-activity-data)
+      * [Query handler: Forecast data](#query-handler-forecast-data)
+      * [Query handler: Forecast data downloading](#query-handler-forecast-data-downloading)
+      * [Query handler: Forecast file data downloading](#query-handler-forecast-file-data-downloading)
+      * [Query handler: Grid data](#query-handler-grid-data)
+      * [Query handler: Winter weather forecast data](#query-handler-winter-weather-forecast-data)
+      * [Query handler: Forecast isoline data](#query-handler-forecast-isoline-data)
+      * [Query handler: Forecast coverage data](#query-handler-forecast-coverage-data)
+      * [Query handler: Winter weather coverage data](#query-handler-winter-weather-coverage-data)
+      * [Query handler: Geographical data downloading](#query-handler-geographical-data-downloading)
+      * [Query handler: Predefined data sets](#query-handler-predefined-data-sets)
+      * [Query handler: Features](#query-handler-features)
+  * [Configuration](#configuration)
+    * [Main configuration file](#main-configuration-file)
+    * [Plugin configuration file](#plugin-configuration-file)
+    * [Feature description files](#feature-description-files)
 
-# WFS Plugin
 
-## Introduction
+# Introduction
 The WFS plugin offers a convenient way to fetch the meteorological, climatological and geographical data  over the Web using the HTTP protocol. The WFS plugin fetches this data from the Smartmet Server engines such as  QEngine, ObsEngine, GeoEngine, etc. The data is delivered in the XML format. 
 
 The WFS plugin meets the requirements of the <a href="http://inspire.ec.europa.eu/"> INSPIRE (Infrastructure for spatial information in the European Community)</a> compliant interfaces. The following links give the details of the INSPIRE workprogramme, the technical guidance and data specification of INSPIRE. 
@@ -43,7 +43,7 @@ The WFS plugin meets the requirements of the <a href="http://inspire.ec.europa.e
 
 The WFS plugin implements the  <a href="http://docs.geoserver.org/latest/en/user/services/wfs/reference.html">Web Feature Service (WFS)</a>  interface specified by <a href="http://www.opengeospatial.org">Open Geospatial Consortium, Inc. </a>. This interface is described in detail in the  <a href="http://www.opengeospatial.org/standards/wfs">Web Feature Service interface standard</a>.  In this document we describe the basic usage and the configuration of the WFS service.
 
-## WFS Requests
+# WFS Requests
 The WFS interface standard defines the various kinds of requests the WFS plugin supports. The requests can be sent to the WFS interface in different ways.  
 
 The simplest way to send a WFS request is to use an HTTP GET message so that all necessary parameters can be given in the URL. In the WFS standard this type of request is known  as a "keyword-value pair" or KVP request.
@@ -66,7 +66,7 @@ FMI implementation of WFS plugin  does not support all these requests.  Using th
 <pre><code>http://data.fmi.fi/wfs?request=GetCapabilities </code></pre>
 The GetCapabilities request returns a lot of information about the capabilities of the current WFS implementation. The WFS interface standard document provides  more information about the  response to this request.
 
-## Usage
+# Usage
 In this section we explain the basic steps needed to use the WFS interface.
 FMI WFS is specially designed for the stored queries so that  large data sets can be treated effectively.
 
@@ -265,8 +265,8 @@ The response could look like this:
 	
 ````
 
-## Stored queries
-### Configuration file 
+# Stored queries
+## Configuration file 
 Each stored query has its own configuration file that contains all the necessary information needed to call and execute the stored query. So, in order to  implement a new stored query, the first thing to do is to create a configuration file for the query.
 
 A typical stored query configuration file looks like this:
@@ -430,7 +430,7 @@ The table shown below contains a list of  common attributes that can be used on 
 |returnTypeNames|string[]|An array of XML types that stored query may return.|
 
 
-#### Request parameters
+### Request parameters
 
 The WFS request parameters are defined with the "parameters" attribute that contains an array of the _Param_ structure definitions. There should be a _Param_ structure defined for every parameter that can be  given in the WFS request when the stored query is requested.
 The following table contains a list of attributes that are supported by the _Param_ structure.
@@ -484,7 +484,7 @@ The following table contains a list of attributes that are supported by the _Par
 Notice that the query handlers do not usually use the WFS request parameters directly when executing  a query. The WFS request parameters must be first mapped to the stored query parameters defined in the _HandlerParam_ structure. So, instead of using the WFS request parameters directly the stored query handler uses the parameters defined in the _HandlerParam_ structure.
 
 
-#### Named parameters 
+### Named parameters 
 
 The named parameters can be seen as internal parameters that can be used in the same way in the configuration file as the WFS request parameters  when the parameters are mapped to the actual stored query parameters. The named parameters are defined with the "named_params"  attribute which contains an array of the _NamedParam_ structures. A typical named parameter definition contains just the name of the parameter and its value definition.
 
@@ -501,7 +501,7 @@ The _NamedParam_ structure contains the following attributes:
 |allow_optional |boolean |This attribute specifies whether the parameter is optional.|
 |register |boolean |This attribute specifies whether the parameter is registered as a query handler parameter that  are usually defined in the _HandlerParam_ structure). Current implementation registers it as a string parameter and it is required to map to query string parameters if such mapping is being used. No other types are currently supported. The default value is "false".|
 
-#### Query handler parameters
+### Query handler parameters
 
 As  mentioned earlier, usually the query handlers do not  directly use the parameters coming in the WFS requests. In practice, the request parameters and the named parameters are mapped to the stored query parameters defined by the "handler_params" attribute, which is defined as the _HandlerParam_ structure. This structure defines all the parameters needed by the query handler in order to execute the requested query. 
 
@@ -588,7 +588,7 @@ The parameter definitions in the _HandlerParam_ structure can also contain refer
 	};
 </code></pre>
 
-<h3>Query handlers</h3>
+##Query handlers
 
 The WFS plugin contains several query handlers that are used to fetch the  query data. We have to use the appropriate query handler based  on the data to be fetched. For example, the query handler that is used for querying observation data cannot be used for querying forecast data and we have to use another query handler for this purpose. So we have query handlers that are used for different purposes and these query handlers use different query parameters.
 
@@ -615,7 +615,7 @@ The "constructor_name" attribute is used  to define the symbolic name for the "f
 |wfs_get_data_set_by_id_handler_factory|Predefined data sets.|
 |wfs_get_feature_by_id_handler_factory|The mandatory implementation of the "GetFeatureById" stored query defined in the WFS 2.0 standard.|
 
-<h4>Query handler : Observation data</h4>
+### Query handler: Observation data
 
 This query handler is responsible for queries that are used to fetch the meteorological observation data from the ObsEngine module. The observation data is usually fetched over the given time interval from the given geographical area or from the given observation stations. 
 
@@ -667,7 +667,7 @@ The following table contains the attributes used inside the  _HandlerParam_ stru
 |maxEpochs| integer|The maximum number of time epochs that can be returned. If the estimated number before query is larger than the specified one then the query is aborted. This parameter is not valid if the "storedQueryRestrictions" parameter is set to "false" in the WFS Plugin configuration file.|
 |qualityInfo| string|The quality code information of the measured values will be included in the response if the parameter value is "on".|
 
-<h4>Query handler: Lightning observation data</h4>
+### Query handler: Lightning observation data
 
 This query handler is used to  fetch the  lightning observation data.
 
@@ -699,7 +699,7 @@ The following table contains the attributes used inside the  _HandlerParam_ stru
 |crs| string|Specifies the coordinate projection. For example crs = "${crs:EPSG::4326}" maps to request parameter crs with the default value EPSG::4326.|
 |timeZone| string|The time zone used in the response.|
 
-<h4>Query handler: Aviation observation data</h4>
+### Query handler: Aviation observation data
 
 This query handler is used for fetching the aviation observation data. The  data is returned in the IWXXM (ICAO Meteorological Information Exchange Model) format.
 
@@ -737,7 +737,7 @@ The following table contains the  attributes used inside the  _HandlerParam_ str
 |**Requested data** |||
 |returnOnlyLatest|boolean|The attribute indicates whether to return only the latest values from the stations or all.|
 
-<h4>Query handler: Multi-sensor observation data</h4>
+### Query handler: Multi-sensor observation data
 
 This query handler is used for fetching the multi-sensor observation data. 
 The following table contains the attributes used on the top level of the query configuration file. 
@@ -782,7 +782,7 @@ The following table contains the attributes used inside the  _HandlerParam_ stru
 |missingText|string|The value that is returned when the value of the requested field is missing.|
 
 
-<h4>Query handler: Air radionuclide activity data </h4>
+### Query handler: Air radionuclide activity data 
 
 This query handler is used for fetching the air radionuclide activity concentration data.
 
@@ -825,7 +825,7 @@ nuclideCodes|string[]|An array of nuclide codes. If at least one listed nuclide 
 |qualityInfo|string|The quality code information of the measured values will be included into the response if the parameter value is "on".|
 |latest|boolean|The attribute indicates whether to return only the latest values from the stations or all.|
 
-<h4>Query handler: Forecast data </h4>
+### Query handler: Forecast data 
 
 This query handler is responsible for queries that are used  to fetch meteorological forecast data from the QEngine module. The forecast data is usually fetched over a given geographical area and time interval. 
 
@@ -877,7 +877,7 @@ The following table contains the attributes used inside the  _HandlerParam_ stru
 |missingText| string|The value that is returned when the value of the requested field is missing.|
 
 
-<h4>Query handler:  Forecast data downloading </h4>
+### Query handler: Forecast data downloading 
 This query handler is responsible for queries that are used to fetch the meteorological forecast data from the QEngine module. The query handler does not return the requested data directly. Instead, it stores the data to the file system and returns the URL to this data. This  URL can be used to download the actual data. This makes it  easier to fetch large amounts of data or to fetch data in different formats than XML. 
 
 The following table contains the attributes used on the top level of the query configuration file. 
@@ -924,7 +924,7 @@ The _UrlTemplate_ structure  contains the following attributes:
 |url| string |Describes the URL to which parameters are appended. Substitutions of stored query handler named parameter values are supported in this string.|
 |params |string[] |Describes the URL parameters to be added to the generated URL. |
 
-<h4>Query handler : Forecast file data downloading</h4>
+### Query handler: Forecast file data downloading
 
 This query handler is used for fetching the data from the query files instead of using the QEngine module. The query handler returns a URL that can be used for downloading the actual query data.  This makes it easier to fetch bigger amounts of data or to fetch data in different formats than XML.
 
@@ -981,7 +981,7 @@ The _UrlTemplate_ structure  contains the following attributes:
 |url| string |Describes the URL to which parameters are appended. Substitutions of stored query handler named parameter values are supported in this string.|
 |params |string[] |Describes the URL parameters to be added to the generated URL. |
 
-<h4>Query handler: Grid data</h4>
+### Query handler: Grid data
 
 This query handler is responsible for queries that are used to fetch the forecast data in the grid format.
 
@@ -1025,7 +1025,7 @@ The  _HandlerParam_ structure contains the following parameters when using this 
 |missingText|string|The value that is returned when the value of the requested field is missing.|
 |dataCRS|string|The coordinate projection used in the response.|
 
-<h4>Query handler: Winter weather forecast data</h4>
+### Query handler: Winter weather forecast data
 
 This query handler is responsible for fetching the forecasts for the probabilities of the different winter weather conditions. 
 
@@ -1098,7 +1098,7 @@ The _ProbParam_ structure can contain the following attributes:
 |idHeavy|integer|The field identifier used for fetching data for the heavy precipitation of this type.|
 
 
-<h4>Query handler: Forecast isoline data</h4>
+### Query handler: Forecast isoline data
 This query handler is used for fetching the forecast parameter values of a  given geographical area returned as the GML contours (isolines).  
 
 The following table contains the attributes used on the top level of the query configuration file. 
@@ -1152,7 +1152,7 @@ The following table contains the  attributes used inside the  _ContourParam_ str
 |isovalues|double[]|An array of values that are used for the isolines. For example, if we want to get an isoline that follows the pressure value P then we add this value to the array. In practice, we usually want multiple isolines that follows the pressure values / steps we define.|
 
 
-<h4>Query handler: Forecast coverage data</h4>
+### Query handler: Forecast coverage data
 
 This query handler is used for fetching the winter forecast probabilities of a given geographical area returned as GML contours (isobars). This information can be used in order to draw weather forecast maps.
 
@@ -1207,7 +1207,7 @@ The following table contains the attributes used inside the  _ContourParam_ stru
 |id|integer|The id of the data field used for the contours.|
 |limits|double[]|An array of value ranges which are used in the contours. The value ranges are expressed as value pairs (for example, ranges [1..3] and [4..7] are expressed with the value array "[1,3,4,7]").|
 
-<h4>Query handler: Winter weather coverage data </h4>
+### Query handler: Winter weather coverage data 
 
 This query handler is used for fetching forecast parameter values of the given area returned as GML contours (isobars). This information can be used in order to draw weather forecast maps.
 
@@ -1266,7 +1266,7 @@ The following table contains the attributes used inside the  _ContourParam_ stru
 
 
 
-<h4>Query handler: Geographical data downloading </h4>
+### Query handler: Geographical data downloading 
 
 This query handler is used for fetching the geographical data from the GeoEngine module. Instead of returning the actual data, the query handler returns a URL that can be used for fetching the actual data.  This makes it easier to fetch bigger amounts of data or fetch data in different formats than XML.
 
@@ -1332,7 +1332,7 @@ The _UrlTemplate_ structure can contain the following attributes:
 |url|string|Describes the URL to which parameters are appended. Substitutions of stored query handler named parameter values are supported in this string.|
 |params|string[]|Describes the URL parameters to be added to the generated URL. |
 
-<h4>Query handler: Predefined data sets</h4>
+### Query handler: Predefined data sets
 
 This query handler is used to fetch the predefined data sets by using only the data set identifier. The idea is that this data set identifier can be mapped to another stored query that will be executed.
 
@@ -1367,7 +1367,7 @@ The _DataSetDef_ structure can contain the following attributes:
 |stored_query|string|The name of the stored query that will be executed when this data set is requested.|
 |namespace|string|The namespace value used in the "GetCapabilities" response. The default value is "FI".|
 
-<h4>Query handler: Features</h4>
+### Query handler: Features
 This query handler is used for implementing the mandatory "GetFeatureById" stored query defined in the WFS 2.0 standard.  This stored query accepts a single argument named "id" and returns a single feature whose identifier is equal to the specified value of the "id" argument. 
 
 When using the WFS plugin this query is mostly useless, because most of the features only have temporary IDs that are generated on-the-fly during the response generation, and thus cannot be used as permanent identifiers for those features.
@@ -1391,10 +1391,10 @@ The following table contains the attributes used inside the _HandlerParam_ struc
 |**Requested data** |||
 |feature_id|string|The feature identifier of the requested feature.|
 
-<h2>Configuration</h2>
+# Configuration
 In order to use the WFS plugin we need to edit two configuration files. These files are the main configuration file of the Smartmet Server environment and the WFS plugin specific configuration file.
 
-<h3>Main configuration file</h3>
+## Main configuration file
 The main configuration file is named as "brainstorm.conf". The main purpose of this configuration file is to define which plugins and engines need to be loaded when the server is started. In addition, it defines which configuration files these plugins and engines are using.
 
 So, in order to use the WFS plugin we  need to do the following steps:
@@ -1418,7 +1418,7 @@ wfs
 	}
 </code> </pre>
 
-<h3>Plugin configuration file</h3>
+## Plugin configuration file
 As described in the previous section, the filename and the location of the WFS configuration file was defined in the main configuration file. 
 
 A typical WFS configuration file looks like this:
@@ -1531,7 +1531,7 @@ The table below describes the configuration attributes for the _CRS_ structure u
 
 
 
-<h3>Feature description files</h3>
+##Feature description files
 
 According to the WFS 2.0 standard, the WFS interface must support the "GetCapabilities" request. The response for this request tells what kind of capabilities the current WFS interface implementation has. In this case the WFS plugin is the implementation and it should send the response to the caller.
 
