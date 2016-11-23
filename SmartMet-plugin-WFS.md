@@ -34,7 +34,7 @@ Table of Contents
 
 
 # Introduction
-The WFS plugin offers a convenient way to fetch the meteorological, climatological and geographical data  over the Web using the HTTP protocol. The WFS plugin fetches this data from the Smartmet Server engines such as  QEngine, ObsEngine, GeoEngine, etc. The data is delivered in the XML format. 
+The WFS plugin offers a convenient way to fetch the meteorological, climatological and geographical data  over the Web using the HTTP protocol. The WFS plugin fetches this data from the SmartMet Server engines such as  QEngine, ObsEngine, GeoEngine, etc. The data is delivered in the XML format. 
 
 The WFS plugin meets the requirements of the <a href="http://inspire.ec.europa.eu/"> INSPIRE (Infrastructure for spatial information in the European Community)</a> compliant interfaces. The following links give the details of the INSPIRE workprogramme, the technical guidance and data specification of INSPIRE. 
 
@@ -1391,7 +1391,7 @@ The following table contains the attributes used inside the _HandlerParam_ struc
 |feature_id|string|The feature identifier of the requested feature.|
 
 # Configuration
-In order to use the WFS plugin we need to edit two configuration files. These files are the main configuration file of the Smartmet Server environment and the WFS plugin specific configuration file.
+In order to use the WFS plugin we need to edit two configuration files. These files are the main configuration file of the SmartMet Server environment and the WFS plugin specific configuration file.
 
 ## Main configuration file
 The main configuration file is named as "brainstorm.conf". The main purpose of this configuration file is to define which plugins and engines need to be loaded when the server is started. In addition, it defines which configuration files these plugins and engines are using.
