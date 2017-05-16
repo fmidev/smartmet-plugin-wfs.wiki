@@ -869,6 +869,7 @@ The following table contains the attributes used inside the  _HandlerParam_ stru
 |originTime| time|The origin time of the weather models that should be used. This might be omitted in the query. |
 |param| string[]|An array of fields which values should be returned in the response.|
 |level| integer[]|An array of the model levels that can be used in the query. An empty array means that all the levels can be used.|
+|levelHeights|double[]|An array of geometric heights (GeomHeight) above the topography of model. An empty array means that all the levels can be used. The parameter is usable only with hybrid data and interpolated data values will be returned if exact match is not found. The use of parameter also require that the dataset contains e.g. GeomHeight data and it is not allowed to use with the level parameter at the same time.|
 |levelType| string|The level type that can be used in the query.|
 |crs| string|The coordinate projection used in the response.|
 |timeZone| string|The time zone used in the response.|
