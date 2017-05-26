@@ -1395,7 +1395,7 @@ The following table contains the attributes used inside the _HandlerParam_ struc
 In order to use the WFS plugin we need to edit two configuration files. These files are the main configuration file of the SmartMet Server environment and the WFS plugin specific configuration file.
 
 ## Main configuration file
-The main configuration file is named as "brainstorm.conf". The main purpose of this configuration file is to define which plugins and engines need to be loaded when the server is started. In addition, it defines which configuration files these plugins and engines are using.
+The main configuration file is named as "smartmet.conf". The main purpose of this configuration file is to define which plugins and engines need to be loaded when the server is started. In addition, it defines which configuration files these plugins and engines are using.
 
 So, in order to use the WFS plugin we  need to do the following steps:
 
@@ -1414,7 +1414,7 @@ engines = ["qengine","geoengine","obsengine","gis","contour"]
 wfs
       {
 		disabled = false;
-		configfile = "/etc/brainstorm/plugins/wfs.conf"
+		configfile = "/etc/smartmet/plugins/wfs.conf"
 	}
 </code> </pre>
 
@@ -1428,15 +1428,15 @@ A typical WFS configuration file looks like this:
 	languages = [ "eng", "fin" ];
 	debugLevel = 0;
 	storedQueryRestrictions = true;
-	storedQueryConfigDirs = ["/etc/brainstorm/plugins/wfs/opendata_stored_queries","/etc/brainstorm/plugins/wfs/commercial_stored_queries"];
-	storedQueryTemplateDir = "/etc/brainstorm/plugins/wfs/templates";
-	xmlGrammarPoolDump = "/etc/brainstorm/plugins/wfs/XMLGrammarPool.dump";
+	storedQueryConfigDirs = ["/etc/smartmet/plugins/wfs/opendata_stored_queries","/etc/smartmet/plugins/wfs/commercial_stored_queries"];
+	storedQueryTemplateDir = "/etc/smartmet/plugins/wfs/templates";
+	xmlGrammarPoolDump = "/etc/smartmet/plugins/wfs/XMLGrammarPool.dump";
 	cacheSize = 1000;
 	cacheTimeConstant = 60;
 	validateXmlOutput = false;
 	enableDemoQueries = false;
-	featuresDir = "/etc/brainstorm/plugins/wfs/features";
-	crsDefinitionDir = "/etc/brainstorm/plugins/wfs/crs";
+	featuresDir = "/etc/smartmet/plugins/wfs/features";
+	crsDefinitionDir = "/etc/smartmet/plugins/wfs/crs";
 	geoserverConnStr = "dbname=xxxxxx  user=xxxx password=xxxxxxxxxx host=demohost.fmi.fi";
 
 	getCapabilitiesTemplate = "capabilities.c2t";
