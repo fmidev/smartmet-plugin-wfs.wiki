@@ -1508,6 +1508,7 @@ The table below describes the configuration attributes that can be  used in the 
 |cttpDumpTemplate|string|Specifies the CTPP  template for the CTPP dump.|
 |enableDemoQueries|boolean|Enable stored queries which have configuration parameter demo equal to true. The default value is false: ignore demo queries. Some of possible uses of demo queries are: creating some queries for testing purpose and dumping the entire contents of template preprocessor hash.|
 |enableTestQueries|boolean|Enable stored queries which have configuration parameter test equal to true. The default value is false: ignore test queries|
+|enableConfigurationPolling|boolean|Enable stored query configuration file polling. If enabled, changes made to a stored query configuration file is taken into production on runtime. The default value is false.|
 |geoserverConnString|string|String which describes database connection to Geoserver. Format is the following: "dbname=open_data_gis user=open_data_gis_user password=THE_PASSWORD host=THE_HOST" (note: actual user password and database host name for use)|
 |cacheSize|integer|The query response cache size. The default value is 100.|
 |defaultExpiresSeconds|integer|Specifies default expires seconds for the Expires header field of a requests response. This value is override by a value defined in a request configuration e.g. stored query configuration. The value is supposed to use if no other value is available. Some requests use this as a default value, so the value should be select wisely.  Default value is 60 seconds.|
