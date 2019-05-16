@@ -1511,7 +1511,7 @@ The table below describes the configuration attributes that can be  used in the 
 |enableTestQueries|boolean|Enable stored queries which have configuration parameter test equal to true. The default value is false: ignore test queries|
 |enableConfigurationPolling|boolean|Enable stored query configuration file polling. If enabled, changes made to a stored query configuration file is taken into production on runtime. The default value is false.|
 |geoserverConnString|string|String which describes database connection to Geoserver. Format is the following: "dbname=open_data_gis user=open_data_gis_user password=THE_PASSWORD host=THE_HOST" (note: actual user password and database host name for use)|
-|cacheSize|integer|The query response cache size. The default value is 100.|
+|cacheSize|integer|The number of query responses to keep in memory for faster response. The default value is 100.|
 |defaultExpiresSeconds|integer|Specifies default expires seconds for the Expires header field of a requests response. This value is override by a value defined in a request configuration e.g. stored query configuration. The value is supposed to use if no other value is available. Some requests use this as a default value, so the value should be select wisely.  Default value is 60 seconds.|
 |cacheTimeConstant|integer|The query response cache time constant as seconds. The default value is 60.|
 |CRS|_CRS[]_|An array of supported coordinate projections. The array should have at least one element. The first element is treated as the initial projection.|
