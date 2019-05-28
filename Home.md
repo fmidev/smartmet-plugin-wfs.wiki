@@ -32,7 +32,6 @@
 * [Plugin configuration file](#plugin-configuration-file)
 * [Feature description files](#feature-description-files)
 
-
 # Introduction
 The WFS plugin offers a convenient way to fetch the meteorological, climatological and geographical data  over the Web using the HTTP protocol. The WFS plugin fetches this data from the SmartMet Server engines such as  QEngine, ObsEngine, GeoEngine, etc. The data is delivered in the XML format.
 
@@ -261,7 +260,6 @@ The response could look like this:
         </wfs:member>
     </wfs:FeatureCollection>
 
-
 ````
 
 # Stored queries
@@ -428,7 +426,6 @@ The table shown below contains a list of  common attributes that can be used on 
 |handler_params|_HandlerParam_|The HandlerParam structure. This structure is used for mapping the WFS request parameters and named parameters to the stored query parameters.|
 |returnTypeNames|string[]|An array of XML types that stored query may return.|
 
-
 ### Request parameters
 
 The WFS request parameters are defined with the "parameters" attribute that contains an array of the _Param_ structure definitions. There should be a _Param_ structure defined for every parameter that can be  given in the WFS request when the stored query is requested.
@@ -481,7 +478,6 @@ The following table contains a list of attributes that are supported by the _Par
 </table>
 
 Notice that the query handlers do not usually use the WFS request parameters directly when executing  a query. The WFS request parameters must be first mapped to the stored query parameters defined in the _HandlerParam_ structure. So, instead of using the WFS request parameters directly the stored query handler uses the parameters defined in the _HandlerParam_ structure.
-
 
 ### Named parameters
 
@@ -704,13 +700,11 @@ This query handler is used for fetching the aviation observation data. The  data
 
 The following table contains the attributes used on the top level of the query configuration file.
 
-
 <b>Top level configuration parameters</b>
 
 |Name  | Type | Description |
 |------|------|--------------|
 |constructor_name|string|The name of the stored query factory that is used to create the stored query handler  object. The expected value is "wfs_stored_aviation_observation_handler_factory".|
-
 
 The following table contains the  attributes used inside the  _HandlerParam_ structure.
 
@@ -741,14 +735,12 @@ The following table contains the  attributes used inside the  _HandlerParam_ str
 This query handler is used for fetching the multi-sensor observation data.
 The following table contains the attributes used on the top level of the query configuration file.
 
-
 <b>Top level configuration parameters</b>
 
 |Name  | Type | Description |
 |------|------|--------------|
 |constructor_name|string|The name of the stored query factory that is used to create the stored query handler  object. The expected value is " wfs_stored_mast_handler_factory ".|
 |supportQCParameters|boolean|The parameters defines whether the query handler should allow "qc_" prefixed name in the "meteoParameters" array.|
-
 
 The following table contains the attributes used inside the  _HandlerParam_ structure.
 
@@ -780,13 +772,11 @@ The following table contains the attributes used inside the  _HandlerParam_ stru
 |crs|string|The coordinate projection used in the response. |
 |missingText|string|The value that is returned when the value of the requested field is missing.|
 
-
 ### Query handler: Air radionuclide activity data
 
 This query handler is used for fetching the air radionuclide activity concentration data.
 
 The following table contains the attributes used on the top level of the query configuration file.
-
 
 <b>Top level configuration parameters</b>
 
@@ -794,7 +784,6 @@ The following table contains the attributes used on the top level of the query c
 |------|------|--------------|
 |constructor_name|string|The name of the stored query factory that is used  to create the stored query handler  object. The expected value is "wfs_stored_air_nuclide_handler_factory".|
 |supportQCParameters|boolean|The parameters defines whether the query handler should allow "qc_" prefixed name in the "meteoParameters" array.|
-
 
 The following table contains the attributes used inside the  _HandlerParam_ structure.
 
@@ -830,7 +819,6 @@ This query handler is responsible for queries that are used  to fetch meteorolog
 
 The following table contains the attributes used on the top level of the query configuration file.
 
-
 <b>Top level configuration parameters</b>
 
 |Name  | Type | Description |
@@ -838,7 +826,6 @@ The following table contains the attributes used on the top level of the query c
 |constructor_name|string|The name of the stored query factory that is used in order to create the stored query handler  object. The expected value is "wfs_forecast_handler_factory".|
 |max_np_distance|  double|The maximum distance (in meters) when looking the nearest valid forecast point. The value of this parameter is used only if the value of the "findNearestValid" parameter is not "0" (zero).|
 |separateGroups|  boolean|The parameter defines whether the returned forecast records should be grouped (in the XML response) by the sites. The default value is "false".|
-
 
 The following table contains the attributes used inside the  _HandlerParam_ structure.
 
@@ -876,12 +863,10 @@ The following table contains the attributes used inside the  _HandlerParam_ stru
 |locale| string|The value of the "Locale" (for example fi_FI.utf8). This is used for example for formatting time and date information in the response.|
 |missingText| string|The value that is returned when the value of the requested field is missing.|
 
-
 ### Query handler: Forecast data downloading
 This query handler is responsible for queries that are used to fetch the meteorological forecast data from the QEngine module. The query handler does not return the requested data directly. Instead, it stores the data to the file system and returns the URL to this data. This  URL can be used to download the actual data. This makes it  easier to fetch large amounts of data or to fetch data in different formats than XML.
 
 The following table contains the attributes used on the top level of the query configuration file.
-
 
 <b>Top level configuration parameters</b>
 
@@ -892,7 +877,6 @@ The following table contains the attributes used on the top level of the query c
 |producers|string[]|An array of supported producers. If the array is empty then all producers used by the  QEngine module are supported.|
 |maxHours|double|The maximum allowed length of the requested time interval expressed in hours. The default value is "168" (7 days). This parameter is not valid, if the "storedQueryRestrictions" parameter is set to "false" in the WFS Plugin configuration file.|
 |url_template|_UrlTemplate_|The UrlTemplate structure used for defining the download URL.|
-
 
 The following table contains the attributes used inside the  _HandlerParam_ structure.
 
@@ -929,7 +913,6 @@ The _UrlTemplate_ structure  contains the following attributes:
 This query handler is used for fetching the data from the query files instead of using the QEngine module. The query handler returns a URL that can be used for downloading the actual query data.  This makes it easier to fetch bigger amounts of data or to fetch data in different formats than XML.
 
 The following table contains the attributes used on the top level of the query configuration file.
-
 
 <b>Top level configuration parameters</b>
 
@@ -970,8 +953,6 @@ The _DataSet_ structure can contain the following attributes:
 |levels|integer[]|The levels available in the query files.|
 |bbox|double[4]|The bounding box of the query files.|
 
-
-
 The _UrlTemplate_ structure  contains the following attributes:
 
 <b>UrlTemplate structure</b>
@@ -985,16 +966,13 @@ The _UrlTemplate_ structure  contains the following attributes:
 
 This query handler is responsible for queries that are used to fetch the forecast data in the grid format.
 
-
 The following table contains the attributes used on the top level of the query configuration file.
-
 
 <b>Top level configuration parameters</b>
 
 |Name  | Type | Description |
 |------|------|--------------|
 |constructor_name|string|The name of the stored query factory that is used in order to create the stored query handler  object. The expected value is "wfs_stored_grid_handler_factory".|
-
 
 The  _HandlerParam_ structure contains the following parameters when using this query handler.
 
@@ -1031,14 +1009,12 @@ This query handler is responsible for fetching the forecasts for the probabiliti
 
 The following table contains the attributes used on the top level of the query configuration file.
 
-
 <b>Top level configuration parameters</b>
 
 |Name  | Type | Description |
 |------|------|--------------|
 |constructor_name|string|The name of the stored query factory that is used in order to create the stored query handler  object. The expected value is "wfs_winterweather_probabilities_query_handler_factory".|
 |probability_params|_ProbabilityParam_|The _ProbabilityParam_ structure.|
-
 
 The following table contains the attributes used inside the _HandlerParam_ structure of this query handler.
 
@@ -1071,7 +1047,6 @@ The following table contains the attributes used inside the _HandlerParam_ struc
 |locale|string|The value of the "Locale" (for example fi_FI.utf8). |
 |missingText|string|The value that is returned when the value of the requested field is missing.|
 
-
 The following table contains the attributes used inside the  _ProbabilityParam_ structure.
 
 <b>ProbabilityParam structure</b>
@@ -1085,7 +1060,6 @@ The following table contains the attributes used inside the  _ProbabilityParam_ 
 |precipitationIntensityHeavy|string|A symbolic name for the heavy precipitation intensity.|
 |&lt;param_id&gt;|_ProbParam_|There is one _ProbParam_ structure for the each parameter listed in the "param_id" attribute.|
 
-
 The _ProbParam_ structure can contain the following attributes:
 
 <b>ProbParam structure</b>
@@ -1097,12 +1071,10 @@ The _ProbParam_ structure can contain the following attributes:
 |idModerate|integer|The field identifier used for fetching data for the moderate precipitation of this type.|
 |idHeavy|integer|The field identifier used for fetching data for the heavy precipitation of this type.|
 
-
 ### Query handler: Forecast isoline data
 This query handler is used for fetching the forecast parameter values of a  given geographical area returned as the GML contours (isolines).
 
 The following table contains the attributes used on the top level of the query configuration file.
-
 
 <b>Top level configuration parameters</b>
 
@@ -1151,13 +1123,11 @@ The following table contains the  attributes used inside the  _ContourParam_ str
 |id|integer|The id of the data field used for the contours.|
 |isovalues|double[]|An array of values that are used for the isolines. For example, if we want to get an isoline that follows the pressure value P then we add this value to the array. In practice, we usually want multiple isolines that follows the pressure values / steps we define.|
 
-
 ### Query handler: Forecast coverage data
 
 This query handler is used for fetching the winter forecast probabilities of a given geographical area returned as GML contours (isobars). This information can be used in order to draw weather forecast maps.
 
 The following table contains the attributes used on the top level of the query configuration file.
-
 
 <b>Top level configuration parameters</b>
 
@@ -1213,7 +1183,6 @@ This query handler is used for fetching forecast parameter values of the given a
 
 The following table contains the attributes used on the top level of the query configuration file.
 
-
 <b>Top level configuration parameters</b>
 
 |Name  | Type | Description |
@@ -1264,14 +1233,11 @@ The following table contains the attributes used inside the  _ContourParam_ stru
 |limits|double[]|An array of value ranges which are used in the contours. The value ranges are expressed as value pairs (for example, ranges [1..3] and [4..7] are expressed with the value array "[1,3,4,7]").|
 |limitNames|string[]|An array of value range names. This defines a name for each value range defined with the "limits" attribute.|
 
-
-
 ### Query handler: Geographical data downloading
 
 This query handler is used for fetching the geographical data from the GeoEngine module. Instead of returning the actual data, the query handler returns a URL that can be used for fetching the actual data.  This makes it easier to fetch bigger amounts of data or fetch data in different formats than XML.
 
 The following table contains the attributes used on the top level of the query configuration file.
-
 
 <b>Top level configuration parameters</b>
 
@@ -1283,7 +1249,6 @@ The following table contains the attributes used on the top level of the query c
 |layerParamNameMap|_LayerParamNameItem[]_|Specifies the mapping between the layer names and the data field names.|
 |url_template|_UrlTemplate_|The _UrlTemplate_ structure used for defining the download URL. |
 |dbSelectParams|string[]|Specifies some extra database parameters which can be used for additional filtering of the queried data. Currently only the filtering by the equal string value is supported|
-
 
 The following table contains the attributes used inside the _HandlerParam_ structure of this query handler.
 
@@ -1301,7 +1266,6 @@ The following table contains the attributes used inside the _HandlerParam_ struc
 |width| int|The width of the returned image.|
 |height| int|The height of the returned image.|
 |crs| string|The coordinate projection used in the response.|
-
 
 The _LayerMapItem_ structure can contain the following attributes:
 
@@ -1322,7 +1286,6 @@ The _LayerParamNameItem_ structure can contain the following attributes:
 |layer|string|The layer name.|
 |param|string|The data field name used in the layer.|
 
-
 The _UrlTemplate_ structure can contain the following attributes:
 
 <b> UrlTemplate structure</b>
@@ -1338,14 +1301,12 @@ This query handler is used to fetch the predefined data sets by using only the d
 
 The following table contains the attributes used on the top level of the query configuration file.
 
-
 <b>Top level configuration parameters</b>
 
 |Name  | Type | Description |
 |------|------|--------------|
 |constructor_name|string|The name of the stored query factory that is used in order to create the stored query handler  object. The expected value is "wfs_get_data_set_by_id_handler_factory".|
 |datasetids|_DataSetDef[]_|An array of _DataSetDef_ structures. These structures are needed for mapping the data set identifiers to the stored queries.|
-
 
 The following table contains the attributes used inside the _HandlerParam_ structure of this query handler.
 
@@ -1355,7 +1316,6 @@ The following table contains the attributes used inside the _HandlerParam_ struc
 |------|------|--------------|
 |**Requested data** |||
 |datasetid|string|The identifier of the requested data set. The _DataSetDef_ structure with this identifier is searched from the "datasetids" array. If found then the "stored_query" attribute contains the name of the stored query that will be executed in order to get the data.|
-
 
 The _DataSetDef_ structure can contain the following attributes:
 
@@ -1374,13 +1334,11 @@ When using the WFS plugin this query is mostly useless, because most of the feat
 
 The following table contains the attributes used on the top level of the query configuration file.
 
-
 <b>Top level configuration parameters</b>
 
 |Name  | Type | Description |
 |------|------|--------------|
 |constructor_name|string|The name of the stored query factory that is used in order to create the stored query handler  object. The expected value is "wfs_get_feature_by_id_handler_factory".|
-
 
 The following table contains the attributes used inside the _HandlerParam_ structure of this query handler.
 
@@ -1530,8 +1488,6 @@ The table below describes the configuration attributes for the _CRS_ structure u
 |projUri|string|Provides URL of description of projection. For example the default value for EPSG::4326is *http://www.opengis.net/def/crs/EPSG/0/4326*.|
 |projEpochUri|string|Provides URL of description of projection combined with epoch in UNIX time format|
 
-
-
 ##Feature description files
 
 According to the WFS 2.0 standard, the WFS interface must support the "GetCapabilities" request. The response for this request tells what kind of capabilities the current WFS interface implementation has. In this case the WFS plugin is the implementation and it should send the response to the caller.
@@ -1564,7 +1520,6 @@ name = "wp:RainPrecipitation";
 
 </code></pre>
 
-
 The feature description file can contain the following attributes:
 
 <b>Feature description file</b>
@@ -1580,4 +1535,3 @@ The feature description file can contain the following attributes:
 |defaultCRS|string|mandatory|The default coordinate projection. |
 |otherCRS|string[]|optional|An array of available coordinate projections.|
 |boundingBox|double[4]|optional|The default coordinate bounding box.|
-
