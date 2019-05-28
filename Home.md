@@ -1515,16 +1515,16 @@ The table below describes the configuration attributes for the _CRS_ structure u
 
 #### CRS
 
-|Attribute | Type | Description |
-|----------|------|--------------|
-|name|string|The name of projection (case insensitive, must be unique)|
-|epsg|integer|The EPSG code of projection. For example, "4326" for WGS84 latitude and longitude (2D coordinates)|
-|regex|string|PERL style REGEX for matching projection specification. For example the default value if epsg=4326 is (?:urn:ogc:def:crs:|)EPSG::4326. In this way both urn:ogc:def:crs:EPSG::4326 required for WFS and shorter EPSG::4326 match. It is mandatory to provide this parameter if epsg is not specified and projection is defined using proj.4 definition.|
-|proj4|string|Specifies Proj.4 specification if coordinate projection|
-|swapCoord|boolean|Specifies whether to swap 2 first coordinates. Default value is false. Intended mostly for being able to specify which one of latitude and longitude must be given first|
-|showHeight|boolean|Specifies whether to provide sits height in the results for this projection. The default value is false.|
-|projUri|string|Provides URL of description of projection. For example the default value for EPSG::4326is *http://www.opengis.net/def/crs/EPSG/0/4326*.|
-|projEpochUri|string|Provides URL of description of projection combined with epoch in UNIX time format|
+| Attribute      | Type    | Description |
+|----------------|---------|-------------|
+| `name`         | string  | The name of projection (case insensitive, must be unique) |
+| `epsg`         | integer | The EPSG code of projection. For example, `4326` for WGS84 latitude and longitude (2D coordinates) |
+| `regex`        | string  | PERL style REGEX for matching projection specification. For example the default value for `EPSG:4326` is `(?:urn:ogc:def:crs:|)EPSG::4326`. In this way both `urn:ogc:def:crs:EPSG::4326` required for WFS and shorter `EPSG::4326` are matched. It is mandatory to provide this parameter if epsg is not specified and projection is defined using _proj.4_ definition |
+| `proj4`        | string  | Specifies Proj.4 specification if coordinate projection [ed. This sentence seems to end abruptly] |
+| `swapCoord`    | boolean | Specifies whether to swap 2 first coordinates. Default value is false. Intended mostly for being able to specify which one of latitude and longitude must be given first|
+| `showHeight`   | boolean | Specifies whether to provide sits height in the results for this projection. The default value is `false` |
+| `projUri`      | string  | Provides URL of description of projection. For example the default value for EPSG::4326 is http://www.opengis.net/def/crs/EPSG/0/4326 |
+| `projEpochUri` | string  | Provides URL of description of projection combined with epoch in UNIX time format|
 
 #### featuresDir
 
@@ -1562,14 +1562,14 @@ The feature description file can contain the following attributes:
 
 Feature description file
 
-| Attribute | Type | Required |Description |
-|-----------|------|----------|-------------|
-| `name` | `string` | yes| The internal name of the feature. This name is usually referred from the "returnTypeNames" attribute used in stored query configuration files |
-| `xmlType` | `string` | yes |The XML type (top element name) of the returned element. The type is expressed without the namespace or the namespace prefix |
-| `xmlNamespace` | `string` | yes | The XML namespace of the returned element type |
-| `xmlNamespaceLoc` | `string` | no | The XML namespace location |
-| `title` | `object` | yes | The title of the feature with translations |
-| `abstract` | `object` | yes | A detailed description of the feature with translations |
-| `defaultCRS` | `string` | yes | The default coordinate projection |
-| `otherCRS` | `string[]` | no | An array of available coordinate projections |
-| `boundingBox` | `double[4]` | no | The default coordinate bounding box |
+| Attribute         | Type      | Required | Description |
+|-------------------|-----------|----------|-------------|
+| `name`            | string    | yes      | The internal name of the feature. This name is usually referred from the "returnTypeNames" attribute used in stored query configuration files |
+| `xmlType`         | string    | yes      | The XML type (top element name) of the returned element. The type is expressed without the namespace or the namespace prefix |
+| `xmlNamespace`    | string    | yes      | The XML namespace of the returned element type |
+| `xmlNamespaceLoc` | string    | no       | The XML namespace location |
+| `title`           | object    | yes      | The title of the feature with translations |
+| `abstract`        | object    | yes      | A detailed description of the feature with translations |
+| `defaultCRS`      | string    | yes      | The default coordinate projection |
+| `otherCRS`        | string[]  | no       | An array of available coordinate projections |
+| `boundingBox`     | double[4] | no       | The default coordinate bounding box |
