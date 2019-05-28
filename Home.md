@@ -1,7 +1,6 @@
 # SmartMet plugin WFS
 
-Table of Contents
-=================
+# Table of Contents
 
   * [Introduction](#introduction)
   * [WFS Requests](#wfs-requests)
