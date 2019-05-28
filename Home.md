@@ -51,10 +51,11 @@ The WFS plugin implements the  <a href="http://docs.geoserver.org/latest/en/user
 
 The WFS interface standard defines the various kinds of requests the WFS plugin supports. The requests can be sent to the WFS interface in different ways.
 
-The simplest way to send a WFS request is to use an HTTP GET message so that all necessary parameters can be given in the URL. In the WFS standard this type of request is known  as a "keyword-value pair" or KVP request.
+The simplest way to send a WFS request is to use an HTTP GET message so that all necessary parameters can be given in the URL. In the WFS standard this type of request is known as a keyword-value pair (KVP) request.
 
 Another way to send a request is to use an HTTP POST message so that the actual WFS request is delivered in XML format in the content part of the HTTP message. In this document we use only KVP requests.
 The WFS interface can support the following requests:
+
 * GetCapabilities (discovery operation)
 * ListStoredQueries (stored query operation)
 * DescribeStoredQueries (stored query operation)
@@ -68,7 +69,11 @@ The WFS interface can support the following requests:
 * DropStoredQuery (stored query operation)
 
 FMI implementation of WFS plugin  does not support all these requests.  Using the GetCapabilities request we can find out the requests that are supported by the current WFS implementation.
-<pre><code>http://data.fmi.fi/wfs?request=GetCapabilities </code></pre>
+
+```bash
+http://data.fmi.fi/wfs?request=GetCapabilities
+```
+
 The GetCapabilities request returns a lot of information about the capabilities of the current WFS implementation. The WFS interface standard document provides  more information about the  response to this request.
 
 ## Using the WFS Interface
@@ -81,195 +86,175 @@ The basic steps needed to use the WFS interface are 1) to find out the available
 ### Showing Available Stored Queries
 
 Using the "ListStoredQueries" request, we can  find out the available stored queries in the current WFS interface.
-<pre><code> http://data.fmi.fi/wfs?request=ListStoredQueries </code></pre>
 
-The response contains a list of available queries and links to the XML schemas related to these queries:
-````
+```bash
+http://data.fmi.fi/wfs?request=ListStoredQueries
+```
+
+The response contains a list of available queries and links to the XML schemas related to these queries.
+
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
-    <ListStoredQueriesResponse xmlns="http://www.opengis.net/wfs/2.0"
-          xmlns:inspire_common="http://inspire.ec.europa.eu/schemas/common/1.0"
-          xmlns:ef="http://inspire.ec.europa.eu/schemas/ef/3.0"
-          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-          xsi:schemaLocation="http://www.opengis.net/wfs/2.0 http://schemas.opengis.net/wfs/2.0/wfs.xsd
-          http://inspire.ec.europa.eu/schemas/common/1.0 http://inspire.ec.europa.eu/schemas/common/1.0/common.xsd
-          http://inspire.ec.europa.eu/schemas/ef/3.0 http://inspire.ec.europa.eu/schemas/ef/3.0/EnvironmentalMonitoringFacilities.xsd">
-
-          <StoredQuery id="fmi::forecast::ecmwf::surface::coverage::temperature">
-                <Title>Weather parameter coverage as GML-contours</Title>
-                <ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"
-                               xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0
-                                http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
-            </ReturnFeatureType>
-          </StoredQuery>
-
-          <StoredQuery id="fmi::forecast::ecmwf::surface::coverage::wind">
-                <Title>Weather parameter coverage as GML-contours</Title>
-                    <ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"
-                                        xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0
-                                        http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
-                </ReturnFeatureType>
-          </StoredQuery>
-
-          <StoredQuery id="fmi::forecast::ecmwf::surface::isoline::pressure">
-                <Title>Pressure isolines as GML-contours</Title>
-                <ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"
-                                xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0
-                                http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
-            </ReturnFeatureType>
-          </StoredQuery>
-
-          <StoredQuery id="fmi::forecast::ecmwf::surface::point::multipointcoverage">
-                <Title>ECMWF Point Weather Forecast</Title>
-                <ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"
-                                  xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0
-                                  http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
-            </ReturnFeatureType>
-              </StoredQuery>
-
-          <StoredQuery id="fmi::forecast::ecmwf::surface::point::timevaluepair">
-                <Title>ECMWF Point Weather Forecast</Title>
-                <ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"
-                                   xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0
-                                   http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:PointTimeSeriesObservation
-            </ReturnFeatureType>
-          </StoredQuery>
-    </ListStoredQueriesResponse>
-````
+<ListStoredQueriesResponse xmlns="http://www.opengis.net/wfs/2.0"
+  xmlns:inspire_common="http://inspire.ec.europa.eu/schemas/common/1.0"
+  xmlns:ef="http://inspire.ec.europa.eu/schemas/ef/3.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.opengis.net/wfs/2.0 http://schemas.opengis.net/wfs/2.0/wfs.xsd
+  http://inspire.ec.europa.eu/schemas/common/1.0 http://inspire.ec.europa.eu/schemas/common/1.0/common.xsd
+  http://inspire.ec.europa.eu/schemas/ef/3.0 http://inspire.ec.europa.eu/schemas/ef/3.0/EnvironmentalMonitoringFacilities.xsd">
+  <StoredQuery id="fmi::forecast::ecmwf::surface::coverage::temperature">
+    <Title>Weather parameter coverage as GML-contours</Title>
+    <ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"
+    xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0
+    http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
+    </ReturnFeatureType>
+  </StoredQuery>
+  <StoredQuery id="fmi::forecast::ecmwf::surface::coverage::wind">
+    <Title>Weather parameter coverage as GML-contours</Title>
+    <ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"
+          xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0
+          http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
+    </ReturnFeatureType>
+  </StoredQuery>
+  <StoredQuery id="fmi::forecast::ecmwf::surface::isoline::pressure">
+    <Title>Pressure isolines as GML-contours</Title>
+    <ReturnFeatureType xmlns:wfstype="http://inspire.ec.europa.eu/schemas/omso/3.0"
+    xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0
+    http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd">wfstype:GridSeriesObservation
+    </ReturnFeatureType>
+  </StoredQuery>
+</ListStoredQueriesResponse>
+```
 
 ### Showing Parameters for a Stored Query
 
 Now we know which stored queries are available and for invoking  these queries we need to find out the parameters that these queries are supporting. Using the request "DescribeStoredQueries", the details of a stored query can be obtained. The example below shows how to find out more information about a specific stored query, fmi::forecast::ecmwf::surface::coverage::temperature.
 
-<pre><code>
-    http://data.fmi.fi/wfs?request=DescribeStoredQueriesstoredquery_id=fmi::forecast::ecmwf::surface::coverage::temperature </code></pre>
+```bash
+http://data.fmi.fi/wfs?request=DescribeStoredQueriesstoredquery_id=fmi::forecast::ecmwf::surface::coverage::temperature
+```
 
 The response given below contains a list of parameters that can be used with the above  query.
 
-````
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
-    <DescribeStoredQueriesResponse xmlns="http://www.opengis.net/wfs/2.0"
-         ...
-        http://www.opengis.net/gml/3.2 http://schemas.opengis.net/gml/3.2.1/gml.xsd">
-
-          <StoredQueryDescription id="fmi::forecast::ecmwf::surface::coverage::temperature">
-                <Title>Weather parameter coverage as GML-contours</Title>
-                <Abstract>
-                    Weather parameter forecast for an area returned in GML-contours. Contours are polygons. Area can be specified as bbox parameter.
-                </Abstract>
-
-            <Parameter name="starttime" type="dateTime">
-                      <Title>Begin of the time interval</Title>
-                      <Abstract>Parameter begin specifies the begin of time interval in ISO-format (for example 2012-02-27T00:00:00Z).</Abstract>
-                </Parameter>
-                <Parameter name="origintime" type="dateTime">
-                      <Title>Analysis time</Title>
-                      <Abstract>Analysis time specifies the time of analysis in ISO-format (for example 2012-02-27T00:00:00Z).</Abstract>
-                </Parameter>
-                <Parameter name="endtime" type="dateTime">
-                      <Title>End of time interval</Title>
-                      <Abstract>End of time interval in ISO-format (for example 2012-02-27T00:00:00Z).</Abstract>
-                </Parameter>
-                <Parameter name="timestep" type="int">
-                      <Title>The time step of data in minutes</Title>
-                      <Abstract>The time step of data in minutes. Notice that timestep is calculated from start of the ongoing hour or day. </Abstract>
-                </Parameter>
-                <Parameter name="timesteps" type="int">
-                      <Title>Number of timesteps</Title>
-                      <Abstract>Number of timesteps in result set.</Abstract>
-                </Parameter>
-                <Parameter name="crs" type="xsi:string">
-                      <Title>Coordinate projection to use in results</Title>
-                      <Abstract> Coordinate projection to use in results. For example EPSG::3067</Abstract>
-                </Parameter>
-                <Parameter name="bbox" type="xsi:string">
-                      <Title>Bounding box of area for which to return data.</Title>
-                      <Abstract>Bounding box of area for which to return data (lon,lat,lon,lat). For example 21,61,22,62</Abstract>
-                </Parameter>
-                <Parameter name="timezone" type="xsi:string">
-                      <Title>Time zone</Title>
-                     <Abstract>Time zone of the time instant of the data point in the form Area/Location (for example America/Costa_Rica). Default value is UTC.
-                </Abstract>
-                </Parameter>
-
-                <QueryExpressionText xmlns:wfs_001="http://inspire.ec.europa.eu/schemas/omso/3.0"
-                            xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd"
-                             returnFeatureTypes="wfs_001:GridSeriesObservation"
-                             language="urn:ogc:def:queryLanguage:OGC-WFS::WFS_QueryExpression"
-                             isPrivate="true"/>
-
-        </StoredQueryDescription>
-
-    </DescribeStoredQueriesResponse>
-````
+<DescribeStoredQueriesResponse xmlns="http://www.opengis.net/wfs/2.0
+http://www.opengis.net/gml/3.2 http://schemas.opengis.net/gml/3.2.1/gml.xsd">
+<StoredQueryDescription id="fmi::forecast::ecmwf::surface::coverage::temperature">
+  <Title>Weather parameter coverage as GML-contours</Title>
+  <Abstract>
+    Weather parameter forecast for an area returned in GML-contours. Contours are polygons. Area can be specified as bbox parameter.
+  </Abstract>
+  <Parameter name="starttime" type="dateTime">
+    <Title>Begin of the time interval</Title>
+    <Abstract>Parameter begin specifies the begin of time interval in ISO-format (for example 2012-02-27T00:00:00Z).</Abstract>
+  </Parameter>
+  <Parameter name="origintime" type="dateTime">
+    <Title>Analysis time</Title>
+    <Abstract>Analysis time specifies the time of analysis in ISO-format (for example 2012-02-27T00:00:00Z).</Abstract>
+  </Parameter>
+  <Parameter name="endtime" type="dateTime">
+    <Title>End of time interval</Title>
+    <Abstract>End of time interval in ISO-format (for example 2012-02-27T00:00:00Z).</Abstract>
+  </Parameter>
+  <Parameter name="timestep" type="int">
+    <Title>The time step of data in minutes</Title>
+    <Abstract>The time step of data in minutes. Notice that timestep is calculated from start of the ongoing hour or day. </Abstract>
+  </Parameter>
+  <Parameter name="timesteps" type="int">
+    <Title>Number of timesteps</Title>
+    <Abstract>Number of timesteps in result set.</Abstract>
+  </Parameter>
+  <Parameter name="crs" type="xsi:string">
+    <Title>Coordinate projection to use in results</Title>
+    <Abstract> Coordinate projection to use in results. For example EPSG::3067</Abstract>
+  </Parameter>
+  <Parameter name="bbox" type="xsi:string">
+    <Title>Bounding box of area for which to return data.</Title>
+    <Abstract>Bounding box of area for which to return data (lon,lat,lon,lat). For example 21,61,22,62</Abstract>
+  </Parameter>
+  <Parameter name="timezone" type="xsi:string">
+    <Title>Time zone</Title>
+    <Abstract>Time zone of the time instant of the data point in the form Area/Location (for example America/Costa_Rica). Default value is UTC.
+  </Abstract>
+  </Parameter>
+  <QueryExpressionText xmlns:wfs_001="http://inspire.ec.europa.eu/schemas/omso/3.0"
+  xsi:schemaLocation="http://inspire.ec.europa.eu/schemas/omso/3.0 http://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd"
+  returnFeatureTypes="wfs_001:GridSeriesObservation"
+  language="urn:ogc:def:queryLanguage:OGC-WFS::WFS_QueryExpression"
+  isPrivate="true"/>
+</StoredQueryDescription>
+</DescribeStoredQueriesResponse>
+```
 
 ### Making a HTTP Request
 
 At this point we should know which stored queries are available and which parameters they support. Now we can fetch the actual query data by using the "GetFeature" request:
-<pre><code>
+
+```bash
 http://data.fmi.fi/wfs?request=GetFeature&storedquery_id=fmi::forecast::ecmwf::surface::coverage::temperature	&bbox=21,66,22,6&starttime=2016-05-09T09:00:00Z&endtime=2016-05-09T09:00:00Z
-</code></pre>
+```
 
 The response could look like this:
-````
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <wfs:FeatureCollection timeStamp="2016-05-12T06:50:57Z" numberMatched="2" numberReturned="2" xmlns:wfs="http://www.opengis.net/wfs/2.0" ... >
-        <!-- One member per time and parameter type -->
-            <wfs:member>
-                  <omso:GridSeriesObservation gml:id="wfs-member-1">
-                <om:phenomenonTime>	<gml:TimeInstant gml:id="phenomenon-time-wfs-member-1">
-                    <gml:timePosition>2016-05-09T09:00:00Z</gml:timePosition> <!-- Data time stamp -->
-                </gml:TimeInstant></om:phenomenonTime>
-                      <om:resultTime> <!-- Model analysis time -->
-                    <gml:TimeInstant gml:id="result-time-wfs-member-1"><gml:timePosition>2016-05-12T06:50:57Z</gml:timePosition></gml:TimeInstant>
-                    </om:resultTime>
-                    <om:procedure xlink:href="http://xml.fmi.fi/inspire/process/hirlam_pressurelevels"/>
-                    <om:parameter>
-                          <om:NamedValue>
-                                <om:name xlink:href="http://inspire.ec.europa.eu/codeList/ProcessParameterValue/value/numericalModel/analysisTime"/>
-                                <om:value><gml:TimeInstant gml:id="analysis-time-wfs-member-1">
-                            <gml:timePosition>2016-05-11T12:00:00Z</gml:timePosition>
-                        </gml:TimeInstant></om:value>
-                          </om:NamedValue>
-                    </om:parameter>
-                    <om:observedProperty xlink:href="http://127.0.0.1:8080/meta?observableProperty=forecast&amp;param=temperature"/>
-                    <om:featureOfInterest>
-                          <sams:SF_SpatialSamplingFeature gml:id="spatial-sampling-feature-wfs-member-1">
-                              <sam:sampledFeature/> <!-- Sampling feature is actually a requested bbox -->
-                              <sams:shape>
-                            <gml:Polygon gml:id="spatial-sampling-feature-requested-bounding-box-wfs-member-1">
-                                        <gml:exterior><gml:LinearRing><gml:coordinates>
-                                    61.000000,21.000000 62.000000,21.000000 62.000000,22.000000 61.000000,22.000000 61.000000,21.000000
-                                </gml:coordinates></gml:LinearRing></gml:exterior>
-                                  </gml:Polygon>
-                            </sams:shape>
-                      </sams:SF_SpatialSamplingFeature>
-                </om:featureOfInterest>
-                  <om:result>
-                          <fmicov:phenomenonArea dateTime="2016-05-09T09:00:00Z" parameter="Temperature" unit="C" low="1" high="9" srsDimension="2"
-                              gml:id="fmicov-phenomenon-area-wfs-member-1-Temperature" srsName="http://www.opengis.net/def/crs/EPSG/0/4326">
-                        <gml:surfaceMember>
-                              <gml:Surface gml:id="fmicov-phenomenon-area-Temperature-wfs-member-1-surface-member-1">
-                                    <gml:patches><gml:PolygonPatch> <!-- exterior ring -->
-                                    <gml:exterior><gml:LinearRing><gml:coordinates>
-                                        61.000000 21.000000,62.000000 21.000000,62.000000 21.224317,62.000000
-                                        21.224317,61.982857 21.238757,61.968421 21.255904,61.927957 21.283869,61.900000
-                                        21.332396,61.885965 21.341893,61.866667 21.355932,61.818391 21.374328,61.800000
-                                        21.413091,61.565714 21.421665,61.500000 21.455960,61.479775 21.376163,61.467857
-                                        21.355932,61.439175 21.316746,61.400000 21.298340,61.363158 21.292757,61.325000
-                                        21.191181,61.146154 21.155877,61.129268 21.126600,61.100000 21.109710,61.000000
-                                        21.110864,61.000000 21.000000
-                                    </gml:coordinates></gml:LinearRing></gml:exterior>
-                                      </gml:PolygonPatch></gml:patches>
-                              </gml:Surface>
-                        </gml:surfaceMember>
-                        </fmicov:phenomenonArea>
-                </om:result>
-            </omso:GridSeriesObservation>
-        </wfs:member>
-    </wfs:FeatureCollection>
-
-````
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<wfs:FeatureCollection timeStamp="2016-05-12T06:50:57Z" numberMatched="2" numberReturned="2" xmlns:wfs="http://www.opengis.net/wfs/2.0" >
+  <!-- One member per time and parameter type -->
+  <wfs:member>
+    <omso:GridSeriesObservation gml:id="wfs-member-1">
+      <om:phenomenonTime>	<gml:TimeInstant gml:id="phenomenon-time-wfs-member-1">
+        <gml:timePosition>2016-05-09T09:00:00Z</gml:timePosition> <!-- Data time stamp -->
+      </gml:TimeInstant></om:phenomenonTime>
+      <om:resultTime> <!-- Model analysis time -->
+        <gml:TimeInstant gml:id="result-time-wfs-member-1"><gml:timePosition>2016-05-12T06:50:57Z</gml:timePosition></gml:TimeInstant>
+      </om:resultTime>
+      <om:procedure xlink:href="http://xml.fmi.fi/inspire/process/hirlam_pressurelevels"/>
+      <om:parameter>
+        <om:NamedValue>
+          <om:name xlink:href="http://inspire.ec.europa.eu/codeList/ProcessParameterValue/value/numericalModel/analysisTime"/>
+          <om:value><gml:TimeInstant gml:id="analysis-time-wfs-member-1">
+            <gml:timePosition>2016-05-11T12:00:00Z</gml:timePosition>
+          </gml:TimeInstant></om:value>
+        </om:NamedValue>
+      </om:parameter>
+      <om:observedProperty xlink:href="http://127.0.0.1:8080/meta?observableProperty=forecast&amp;param=temperature"/>
+      <om:featureOfInterest>
+        <sams:SF_SpatialSamplingFeature gml:id="spatial-sampling-feature-wfs-member-1">
+          <sam:sampledFeature/> <!-- Sampling feature is actually a requested bbox -->
+          <sams:shape>
+            <gml:Polygon gml:id="spatial-sampling-feature-requested-bounding-box-wfs-member-1">
+              <gml:exterior><gml:LinearRing><gml:coordinates>
+              61.000000,21.000000 62.000000,21.000000 62.000000,22.000000 61.000000,22.000000 61.000000,21.000000
+              </gml:coordinates></gml:LinearRing></gml:exterior>
+            </gml:Polygon>
+          </sams:shape>
+        </sams:SF_SpatialSamplingFeature>
+      </om:featureOfInterest>
+      <om:result>
+        <fmicov:phenomenonArea dateTime="2016-05-09T09:00:00Z" parameter="Temperature" unit="C" low="1" high="9" srsDimension="2"
+        gml:id="fmicov-phenomenon-area-wfs-member-1-Temperature" srsName="http://www.opengis.net/def/crs/EPSG/0/4326">
+          <gml:surfaceMember>
+            <gml:Surface gml:id="fmicov-phenomenon-area-Temperature-wfs-member-1-surface-member-1">
+              <gml:patches><gml:PolygonPatch> <!-- exterior ring -->
+                <gml:exterior><gml:LinearRing><gml:coordinates>
+                61.000000 21.000000,62.000000 21.000000,62.000000 21.224317,62.000000
+                21.224317,61.982857 21.238757,61.968421 21.255904,61.927957 21.283869,61.900000
+                21.332396,61.885965 21.341893,61.866667 21.355932,61.818391 21.374328,61.800000
+                21.413091,61.565714 21.421665,61.500000 21.455960,61.479775 21.376163,61.467857
+                21.355932,61.439175 21.316746,61.400000 21.298340,61.363158 21.292757,61.325000
+                21.191181,61.146154 21.155877,61.129268 21.126600,61.100000 21.109710,61.000000
+                21.110864,61.000000 21.000000
+                </gml:coordinates></gml:LinearRing></gml:exterior>
+              </gml:PolygonPatch></gml:patches>
+            </gml:Surface>
+          </gml:surfaceMember>
+        </fmicov:phenomenonArea>
+      </om:result>
+    </omso:GridSeriesObservation>
+  </wfs:member>
+</wfs:FeatureCollection>
+```
 
 ## Configuring Stored Queries
 
@@ -284,134 +269,135 @@ constructor_name = "wfs_coverage_query_handler_factory";
 template = "coverage_countours.c2t";
 expiresSeconds = 21600;
 
-    title :
-     {
-        eng = "Weather parameter coverage as GML-contours";
-        fin = "Sääparametrin peittoalue esitettynä GML-kontuureina";
-    };
+title :
+{
+  eng = "Weather parameter coverage as GML-contours";
+  fin = "Sääparametrin peittoalue esitettynä GML-kontuureina";
+};
 
-    abstract :
-    {
-        eng = "Weather parameter forecast for an area returned in GML-contours. Contours are polygons. Area can be specified as bbox parameter.";
-        fin = "Sääparametrin ennuste alueelle palautettuna GML-konttuureina. Haluttu alue voidaan määrittää bounding boxina (bbox). Tuloksena saatavat
-         kontuurit ovat polygoneja."
-    };
+abstract :
+{
+  eng = "Weather parameter forecast for an area returned in GML-contours. Contours are polygons. Area can be specified as bbox parameter.";
+  fin = "Sääparametrin ennuste alueelle palautettuna GML-konttuureina. Haluttu alue voidaan määrittää bounding boxina (bbox). Tuloksena saatavat
+  kontuurit ovat polygoneja."
+};
 
-    parameters : (
-    {
-        name = "starttime";
-        title : { eng = "Begin of the time interval"; fin = "Alkuaika"; };
-        abstract : {
-            eng = "Parameter begin specifies the begin of time interval in ISO-format (for example 2012-02-27T00:00:00Z).";
-            fin = "Aikajakson alkuaika ISO-muodossa (esim. 2012-02-27T00:00:00Z).";
-        };
-        xmlType = "dateTime";
-        type = "time";
-    },
-    {
-        name = "origintime";
-        title : { eng = "Analysis time"; fin = "Analyysiaika"; };
-        abstract : {
-            eng = "Analysis time specifies the time of analysis in ISO-format (for example 2012-02-27T00:00:00Z).";
-            fin = "Analyysiaika ISO-muodossa (esim. 2012-02-27T00:00:00Z).";
-        };
-        xmlType = "dateTime";
-        type = "time";
-    },
-    {
-        name = "endtime";
-        title : { eng = "End of time interval"; fin = "Loppuaika"; };
-        abstract : {
-            eng = "End of time interval in ISO-format (for example 2012-02-27T00:00:00Z).";
-            fin = "Aikajakson loppuaika ISO-muodossa (esim. 2012-02-27T00:00:00Z).";
-        };
-        xmlType = "dateTime";
-        type = "time";
-    },
-    {
-        name = "timestep";
-        title : { eng = "The time step of data in minutes";  fin = "Aika-askel minuutteina"; };
-        abstract : {
-            eng = "The time step of data in minutes. Notice that timestep is calculated from start of the ongoing hour or day. ";
-            fin = "Aika-askel minuutteina. Huomaa, että aika-askel lasketaan tasaminuuteille edellisestä tasatunnista tai vuorokaudesta.";
-        };
-        xmlType = "int";
-        type = "uint";
-    },
-    {
-        name = "timesteps";
-        title : { eng = "Number of timesteps"; fin = "Aika-askelten lukumäärä"; };
-        abstract : {
-            eng = "Number of timesteps in result set.";
-            fin = "Tulosjoukossa palautettavien aika-askelten lukumäärä.";
-        };
-        xmlType = "int";
-        type = "uint";
-    },
-    {
-                name = "crs";
-            title : { eng = "Coordinate projection to use in results"; fin = "Projektio"; };
-                abstract : {
-            eng = "Coordinate projection to use in results. For example EPSG::3067";
-            fin = "Projektiotieto. Esimerkiksi EPSG::3067";
-        };
-            xmlType = "xsi:string";
-            type = "string";
-    },
-    {
-        name = "bbox";
-        title : { eng = "Bounding box of area for which to return data."; fin = "Aluerajaus"; };
-        abstract : {
-            eng = "Bounding box of area for which to return data (lon,lat,lon,lat). For example 21,61,22,62";
-            fin = "Aluerajaus (lon,lat,lon,lat). Esimerkiksi 21,61,22,62";
-        };
-        xmlType = "xsi:string";
-        type = "bbox";
-        minOccurs = 0;
-        maxOccurs = 1;
-    },
-    {
-            name  = "timezone";
-            title : { eng = "Time zone"; fin = "Aikavyöhyke"; };
-            abstract = {
-            eng = "Time zone of the time instant of the data point in the form Area/Location (for example America/Costa_Rica). Default value is UTC.";
-                 fin = "Datapisteen aika-arvon aikavyöhyke muodossa Alue/Paikka (esim. Europe/Stockholm). Oletusvyöhyke on UTC.";
-        };
-            xmlType  = "xsi:string";
-                type  = "string";
-    });
+parameters : (
+{
+  name = "starttime";
+  title : { eng = "Begin of the time interval"; fin = "Alkuaika"; };
+  abstract : {
+    eng = "Parameter begin specifies the begin of time interval in ISO-format (for example 2012-02-27T00:00:00Z).";
+    fin = "Aikajakson alkuaika ISO-muodossa (esim. 2012-02-27T00:00:00Z).";
+  };
+  xmlType = "dateTime";
+  type = "time";
+},
+{
+  name = "origintime";
+  title : { eng = "Analysis time"; fin = "Analyysiaika"; };
+  abstract : {
+    eng = "Analysis time specifies the time of analysis in ISO-format (for example 2012-02-27T00:00:00Z).";
+    fin = "Analyysiaika ISO-muodossa (esim. 2012-02-27T00:00:00Z).";
+  };
+  xmlType = "dateTime";
+  type = "time";
+},
+{
+  name = "endtime";
+  title : { eng = "End of time interval"; fin = "Loppuaika"; };
+  abstract : {
+    eng = "End of time interval in ISO-format (for example 2012-02-27T00:00:00Z).";
+    fin = "Aikajakson loppuaika ISO-muodossa (esim. 2012-02-27T00:00:00Z).";
+  };
+  xmlType = "dateTime";
+  type = "time";
+},
+{
+  name = "timestep";
+  title : { eng = "The time step of data in minutes";  fin = "Aika-askel minuutteina"; };
+  abstract : {
+    eng = "The time step of data in minutes. Notice that timestep is calculated from start of the ongoing hour or day. ";
+    fin = "Aika-askel minuutteina. Huomaa, että aika-askel lasketaan tasaminuuteille edellisestä tasatunnista tai vuorokaudesta.";
+  };
+  xmlType = "int";
+  type = "uint";
+},
+{
+  name = "timesteps";
+  title : { eng = "Number of timesteps"; fin = "Aika-askelten lukumäärä"; };
+  abstract : {
+    eng = "Number of timesteps in result set.";
+    fin = "Tulosjoukossa palautettavien aika-askelten lukumäärä.";
+  };
+  xmlType = "int";
+  type = "uint";
+},
+{
+  name = "crs";
+  title : { eng = "Coordinate projection to use in results"; fin = "Projektio"; };
+  abstract : {
+    eng = "Coordinate projection to use in results. For example EPSG::3067";
+    fin = "Projektiotieto. Esimerkiksi EPSG::3067";
+  };
+  xmlType = "xsi:string";
+  type = "string";
+},
+{
+  name = "bbox";
+  title : { eng = "Bounding box of area for which to return data."; fin = "Aluerajaus"; };
+  abstract : {
+    eng = "Bounding box of area for which to return data (lon,lat,lon,lat). For example 21,61,22,62";
+    fin = "Aluerajaus (lon,lat,lon,lat). Esimerkiksi 21,61,22,62";
+  };
+  xmlType = "xsi:string";
+  type = "bbox";
+  minOccurs = 0;
+  maxOccurs = 1;
+},
+{
+  name  = "timezone";
+  title : { eng = "Time zone"; fin = "Aikavyöhyke"; };
+  abstract = {
+  eng = "Time zone of the time instant of the data point in the form Area/Location (for example America/Costa_Rica). Default value is UTC.";
+  fin = "Datapisteen aika-arvon aikavyöhyke muodossa Alue/Paikka (esim. Europe/Stockholm). Oletusvyöhyke on UTC.";
+  };
+  xmlType  = "xsi:string";
+  type  = "string";
+}
+);
 
-    returnTypeNames = [ "omso:GridSeriesObservation" ];
+returnTypeNames = [ "omso:GridSeriesObservation" ];
 
-    handler_params :
-    {
-            hours = [];
-            times = [];
-            timeSteps = "${timesteps}";
-            beginTime = "${starttime: now}";
-            endTime = "${endtime: after 3 hours}";
-            timeStep = "${timestep:180}";
-                producer = "ecmwf_maailma_pinta";
-                maxDistance = 50000.0;
-                places = [];
-            latlons = [];
-            geoids = [];
-                keyword_overwritable = false;
-            keyword = "";
-            boundingBox = "${bbox:-180,-90,180,90}";
-            originTime = "${origintime}";
-            startStep="${}";
-            crs = "${crs:EPSG::4326}";
-            timeZone = "${timezone:UTC}";
-        };
+handler_params :
+{
+  hours = [];
+  times = [];
+  timeSteps = "${timesteps}";
+  beginTime = "${starttime: now}";
+  endTime = "${endtime: after 3 hours}";
+  timeStep = "${timestep:180}";
+  producer = "ecmwf_maailma_pinta";
+  maxDistance = 50000.0;
+  places = [];
+  latlons = [];
+  geoids = [];
+  keyword_overwritable = false;
+  keyword = "";
+  boundingBox = "${bbox:-180,-90,180,90}";
+  originTime = "${origintime}";
+  startStep="${}";
+  crs = "${crs:EPSG::4326}";
+  timeZone = "${timezone:UTC}";
+};
 
-        contour_param :
-        {
-        name = "Temperature";
-        unit = "C";
-        id = 4;
-        limits = [1.0,9.0,9.1,16.0];
-        };
+contour_param :
+{
+  name = "Temperature";
+  unit = "C";
+  id = 4;
+  limits = [1.0,9.0,9.1,16.0];
+};
 ```
 
 ### Configuration File Attributes
@@ -520,78 +506,81 @@ The value of a query parameter can be defined as 1) a constant value 2) a value 
 ##### Query parameters with constant values
 
 The simplest way to define the parameters for the query handler is to use constant values. The example below demonstrates how to define query parameters with constant values.
-<pre><code>
-    handler_params:
-    {
-        beginValue = 100;				// Integer constant (scalar)
-        title = "My string title";		// String constant (scalar)
-        sum = 123.45;				    // Float constant (scalar)
-        myIntArray = [1,2,3,4];			// Array of integers
-        myStringArray = ["Mon","Tue","Wed"];	// Array of strings
-        myFloatArray = [1.00,1.25,2.00,2.13];	// Array of floats
-    };
-</code></pre>
+
+```json
+handler_params:
+{
+  beginValue = 100;
+  title = "My string title";
+  sum = 123.45;
+  myIntArray = [1, 2, 3, 4];
+  myStringArray = ["Mon", "Tue", "Wed"];
+  myFloatArray = [1.00, 1.25, 2.00, 2.13];
+};
+```
 
 ##### Query parameters mapped from the WFS request parameters
 
-Technically it is possible to define queries which do not need any parameters delivered in the WFS request. For example, we could have a query that returns all the city names in Finland. In this kind of query we can define all required query parameters in the configuration file and no parameters need to be delivered in the request.
+It is possible to define queries which do not need any parameters delivered in the WFS request. For example, we could have a query that returns all the city names in Finland. In this kind of query we can define all required query parameters in the configuration file and no parameters need to be delivered in the request.
 
 The query parameters can be added to the stored query request. For example, we could have a query that returns all the city names in a given country. In this case, the country name / identifier needs to be delivered as a request parameter. In practice, the request parameters are mapped to the query parameters, which are delivered to the correct query handler. The query handler uses these query parameters for executing the query.
 
 The example below demonstrates how the WFS request parameters are mapped to the query parameters by the query handler.
 
 ```json
-    handler_params:
-    {
-        // The request parameter ("begin") is mapped to the query parameter ("myBegin").
-        myBegin = "${begin }";
+handler_params:
+{
+  myBegin = "${begin}";
+  myEnd = "${end:now}";
+  myWidth = "${width:100}";
+  myHeight = "${height}";
+  myVal = "${val[2]:222}";
+  myArray = "[${val[2]}, ${val [4]}, ${val[7]}]";
+  myDebug = "%{debug}";
+};
+```
 
-        // The request parameter ("end") is mapped to the query parameter ("myEnd") and its default value is "now".
-        myEnd = "${end:now }";
+The value from WFS request parameter `begin` is set as the value for the query parameter `myBegin`.
 
-        // The request parameter ("width") is mapped to the query parameter ("myWidth") and its default value "100".
-        myWidth = "${width:100}";
+If available the value from WFS request parameter `end` is mapped to the query parameter `myEnd`, default value being string `now`.
 
-        // The request parameter ("height") is mapped to the query parameter ("myHeight")
-        myHeight = "${height}";
+If available the value from WFS request parameter `width` is mapped to the query parameter `myWidth`, default value being integer`100`.
 
-        // The array element (index = 2) in the request parameter ("val") is mapped to the query parameter ("myVal") and its default value is "222".
-        myVal = "${val[2]:222}";
+The value from WFS request parameter `height` is mapped to the query parameter `myHeight`.
 
-        //The array elements (indexes = 2, 4, 7) in the request parameter ("val") is mapped to the query parameter ("myArray") as a value array.
-        myArray = "[${val[2]}, ${val [4]}, ${val[7]}]";
+The third element (index origin = 0) of the WFS request array parameter `val` is mapped to the query parameter `myVal` and its default value is `222`.
 
-        //The request parameter ("debug") is mapped to the query parameter ("myDebug") without the request parameter name checking.
-        myDebug = "%{debug}";
-    };
-````
+The array elements (indexes = 2, 4, 7) in the WFS request parameter `val` are mapped as values for the query parameter `myArray` array.
+
+The value from WFS request parameter `debug` is mapped to the query parameter `myDebug` without the request parameter name checking.
 
 It is also possible to define a default value for the query parameter. This value is  used if the request does not contain the parameter that was used in the mapping.
 
-Notice that the last parameter mapping uses '%' character instead of '$' character. This means that the name of the mapped request parameter does not need to be defined as a request parameter in the configuration file (See parameter's "attribute"). This makes it possible to use undefined parameters in the WFS request, which might be useful  when the stored queries are developed or debugged.
+When using `$` character, the request parameter _must_ be defined in the configuration file as a request parameter. If the parameter cannot be found then the situation is seen as a fatal configuration error.
 
-On the other hand, when using '$' character then the request parameter must be defined in the configuration file as a request parameter. If the parameter cannot be found then the situation is seen as a fatal configuration error.
+Notice that the last parameter mapping uses `%` character instead of `$` character. This means that the _name of the mapped request parameter does not need to be defined as a request parameter in the configuration file_ (See parameter's "attribute"). This makes it possible to use undefined parameters in the WFS request, which might be useful when the stored queries are developed or debugged.
 
 ##### Query parameters mapped from the named parameters
 
-The parameter definitions in the _HandlerParam_ structure can also contain references to the named parameters that are defined in the _NamedParam_ structures. This is demonstrated in the example below.
+The parameter definitions in the _HandlerParam_ structure in the `handler_params` section can also contain references to the _named parameters_ that are defined in the _NamedParam_ structures in the `named_params` section in the configuration file.
 
 ```json
-    named_params :
-    (
-           { name = "n_name"; def ="My name"; },
-        { name = "n_origBoundary"; def = ["%{origEnvelope}"]; },
-        { name = "n_width"; def = "200"; },
-        { name = "n_height"; def = "%{height:300}"; },
-        { name = "n_defaultBoundingBox"; def = "20.0, 60.0, 30.0, 70.0, EPSG::4326"; }
-    );
+named_params :
+(
+{
+  name = "defaultBoundingBox";
+  def = "20.0, 60.0, 30.0, 70.0, EPSG::4326";
+}
+);
 
-    handler_params :
-    {
-            myBBox = "${bbox > n_defaultBoundingBox}";	// The request parameter ("bbox") is mapped to the query parameter ("myBBox").
-                                                        // If the request parameter is missing then the value of the named parameter "n_defaultBoundingBox" is used.
-    };
+handler_params :
+{
+  myBBox = "${bbox > defaultBoundingBox}";
+};
 ```
+
+The value of WFS request parameter `bbox` is mapped to the query parameter `myBBox`.
+If the request parameter is missing the value of the named parameter `defaultBoundingBox` is used.
 
 #### constructor_name
 
@@ -1387,94 +1376,108 @@ In order to use the WFS plugin we need to edit two configuration files. These fi
 
 ### SmartMet Server's main configuration file
 
-The main configuration file is named as "smartmet.conf". The main purpose of this configuration file is to define which plugins and engines need to be loaded when the server is started. In addition, it defines which configuration files these plugins and engines are using.
+This documentation describes the usage of WFS-plugin and further details of the main configuration file is out of its scope. The main configuration file is by default named as `smartmet.conf`. In this configuration file is defined which plugins and engines are in use and which configuration files these plugins and engines are using.
 
-So, in order to use the WFS plugin we  need to do the following steps:
+In order to use the WFS plugin edit SmartMet Servvers main configuration file as follows.
 
-1. Check that there is the "wfs" entry listed in the "plugins" attribute. If not, add it.
-<pre><code>
-plugins = ["wfs"]
-</code> </pre>
+Add `wfs` entry `plugins` attribute
 
-2.  Check that the "engines" attribute contains all the required engines (QEngine, GeoEngine, ObsEngine, GIS,Contour"). Notice that the "geoengine" entry must be before the "obsengine" entry because of some linking reasons such as  ObsEngine uses GeoEngine's functions.
-<pre><code>
-engines = ["qengine","geoengine","obsengine","gis","contour"]
-</code> </pre>
+```json
+plugins = [
+  "wfs"
+]
+```
 
-3. Check that there is a dedicated configuration entry for the WFS plugin. In this entry we can disable or enable the usage of the WFS plugin. In addition, we can define the name and path of the configuration file for the WFS plugin.
-<pre><code>
+Add required engines QEngine, GeoEngine, ObsEngine, GIS and Contour in the `engines` attribute. Notice that the `geoengine` entry must be before the `obsengine` entry because of some linking reasons such as ObsEngine uses GeoEngine's functions. These engines must also be installed on the system.
+
+```json
+engines = [
+  "qengine",
+  "geoengine",
+  "obsengine",
+  "gis",
+  "contour"
+]
+````
+
+Add a dedicated configuration entry for the WFS plugin in the main configuration file `smartmet.conf` and define file path of the WFS plugin configuration file.
+
+```json
 wfs
-      {
-        disabled = false;
-        configfile = "/etc/smartmet/plugins/wfs.conf"
-    }
-</code> </pre>
+{
+  configfile = "/etc/smartmet/plugins/wfs.conf"
+}
+````
 
 ### WFS plugin's configuration file
 
-As described in the previous section, the filename and the location of the WFS configuration file was defined in the main configuration file.
+The filename and the location of the WFS configuration file is defined in the [main configuration file](#smartmet-server's-main-configuration-file).
 
 A typical WFS configuration file looks like this:
 
-<pre><code>
-    url = "/wfs";
-    languages = [ "eng", "fin" ];
-    debugLevel = 0;
-    storedQueryRestrictions = true;
-    storedQueryConfigDirs = ["/etc/smartmet/plugins/wfs/opendata_stored_queries","/etc/smartmet/plugins/wfs/commercial_stored_queries"];
-    storedQueryTemplateDir = "/etc/smartmet/plugins/wfs/templates";
-    xmlGrammarPoolDump = "/etc/smartmet/plugins/wfs/XMLGrammarPool.dump";
-    cacheSize = 1000;
-    cacheTimeConstant = 60;
-    validateXmlOutput = false;
-    enableDemoQueries = false;
-    featuresDir = "/etc/smartmet/plugins/wfs/features";
-    crsDefinitionDir = "/etc/smartmet/plugins/wfs/crs";
-    geoserverConnStr = "dbname=xxxxxx  user=xxxx password=xxxxxxxxxx host=demohost.fmi.fi";
+```json
+url = "/wfs";
+languages = [ "eng", "fin" ];
+debugLevel = 0;
+storedQueryRestrictions = true;
+storedQueryConfigDirs = [
+  "/etc/smartmet/plugins/wfs/opendata_stored_queries",
+  "/etc/smartmet/plugins/wfs/commercial_stored_queries"
+];
+storedQueryTemplateDir = "/etc/smartmet/plugins/wfs/templates";
+xmlGrammarPoolDump = "/etc/smartmet/plugins/wfs/XMLGrammarPool.dump";
+cacheSize = 1000;
+cacheTimeConstant = 60;
+validateXmlOutput = false;
+enableDemoQueries = false;
+featuresDir = "/etc/smartmet/plugins/wfs/features";
+crsDefinitionDir = "/etc/smartmet/plugins/wfs/crs";
+geoserverConnStr = "dbname=xxxxxx  user=xxxx password=xxxxxxxxxx host=demohost.fmi.fi";
+getCapabilitiesTemplate = "capabilities.c2t";
+listStoredQueriesTemplate = "list_stored_queries.c2t";
+describeStoredQueriesTemplate = "describe_stored_queries.c2t";
+featureTypeTemplate = "feature_type.c2t";
+exceptionTemplate = "exception.c2t";
+ctppDumpTemplate = "hash_dump_html.c2t";
 
-    getCapabilitiesTemplate = "capabilities.c2t";
-    listStoredQueriesTemplate = "list_stored_queries.c2t";
-    describeStoredQueriesTemplate = "describe_stored_queries.c2t";
-    featureTypeTemplate = "feature_type.c2t";
-    exceptionTemplate = "exception.c2t";
-    ctppDumpTemplate = "hash_dump_html.c2t";
+CRS : (
+{
+  name  = "WGS84";
+  epsg = 4326;
+  swapCoord = true;
+  projEpochUri = "http://xml.fmi.fi/gml/crs/compoundCRS.php?crs=4326&amp;time=unixtime";
+  projUri = "http://www.opengis.net/def/crs/EPSG/0/4326";
+},
+{
+  name = "WGS 84 / Pseudo-Mercator";
+  epsg = 3857;
+  projEpochUri = "http://xml.fmi.fi/gml/crs/compoundCRS.php?crs=3857&amp;time=unixtime";
+  projUri = "http://www.opengis.net/def/crs/EPSG/0/3857";
+}
+);
 
-    CRS : (
-            {
-             name  = "WGS84";
-             epsg = 4326;
-              swapCoord = true;
-              projEpochUri = "http://xml.fmi.fi/gml/crs/compoundCRS.php?crs=4326&amp;time=unixtime";
-               projUri = "http://www.opengis.net/def/crs/EPSG/0/4326";
-            },
-            {
-              name = "WGS 84 / Pseudo-Mercator";
-                epsg = 3857;
-             projEpochUri = "http://xml.fmi.fi/gml/crs/compoundCRS.php?crs=3857&amp;time=unixtime";
-              projUri = "http://www.opengis.net/def/crs/EPSG/0/3857";
-        } );
-
-    typename-storedquery-mapping : (
-        {
-                type_name = "wp:DrizzlePrecipitation";
-                stored_queries = "fmi::forecast::ecmwf::winterweather::drizzleprecipitation";
-        },
-        {
-                type_name = "wp:RainPrecipitation";
-                stored_queries = "fmi::forecast::ecmwf::winterweather::rainprecipitation";
-        },
-        {
-                stored_queries = "fmi::forecast::ecmwf::winterweather::sleetprecipitation";
-        },
-        {
-                type_name = "wp:SnowPrecipitation";
-                stored_queries = "fmi::forecast::ecmwf::winterweather::snowprecipitation";
-        },
-        {
-                type_name = "wp:WinterWeatherGeneralContours";
-                stored_queries = "fmi::forecast::ecmwf::winterweather::general::contours";
-        });
-</code> </pre>
+typename-storedquery-mapping : (
+{
+  type_name = "wp:DrizzlePrecipitation";
+  stored_queries = "fmi::forecast::ecmwf::winterweather::drizzleprecipitation";
+},
+{
+  type_name = "wp:RainPrecipitation";
+  stored_queries = "fmi::forecast::ecmwf::winterweather::rainprecipitation";
+},
+{
+  stored_queries = "fmi::forecast::ecmwf::winterweather::sleetprecipitation";
+},
+{
+  type_name = "wp:SnowPrecipitation";
+  stored_queries = "fmi::forecast::ecmwf::winterweather::snowprecipitation";
+},
+{
+  type_name = "wp:WinterWeatherGeneralContours";
+  stored_queries = "fmi::forecast::ecmwf::winterweather::general::contours";
+}
+);
+````
 
 The table below describes the configuration attributes that can be  used in the configuration file.
 
@@ -1533,33 +1536,31 @@ The WFS plugin features are described in the feature descriptions files. The dir
 
 A typical feature description file looks like this:
 
-<pre><code>
+```json
 name = "wp:RainPrecipitation";
+xmlType = "RainPrecipitation";
+xmlNamespace = "http://xml.fmi.fi/namespace/aviation-weather/special-products/2015/09/29";
+xmlNamespaceLoc = "http://xml.fmi.fi/schema/aviation-weather/special-products/2015/09/29/WinterPrecipitation.xsd";
 
-    xmlType = "RainPrecipitation";
-    xmlNamespace = "http://xml.fmi.fi/namespace/aviation-weather/special-products/2015/09/29";
-    xmlNamespaceLoc = "http://xml.fmi.fi/schema/aviation-weather/special-products/2015/09/29/WinterPrecipitation.xsd";
+title:
+{
+  eng = "Winter weather index probabilities";
+  fin = "Talvisäändeksin todennäisyydet";
+};
 
-    title:
-    {
-        eng = "Winter weather index probabilities";
-        fin = "Talvisäändeksin todennäisyydet";
-    };
+abstract:
+{
+  eng = "Winter weather index probabilities.";
+  fin = "Talvisääindeksin todennäkösyydet.";
+};
 
-    abstract:
-    {
-        eng = "Winter weather index probabilities.";
-        fin = "Talvisääindeksin todennäkösyydet.";
-    };
-
-    defaultCRS =  "EPSG:4326";
-    otherCRS = [];
-
-</code></pre>
+defaultCRS =  "EPSG:4326";
+otherCRS = [];
+````
 
 The feature description file can contain the following attributes:
 
-<b>Feature description file</b>
+Feature description file
 
 |Attribute | Type | use |Description |
 |----------|------|-----|-------------|
