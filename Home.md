@@ -262,7 +262,7 @@ Each stored query requires its own configuration file that contains all the nece
 
 ### Example of a Stored Query File
 
-```json
+```javascript
 disabled = false;
 id = "fmi::forecast::ecmwf::surface::coverage::temperature";
 constructor_name = "wfs_coverage_query_handler_factory";
@@ -506,7 +506,7 @@ The value of a query parameter can be defined as 1) a constant value 2) a value 
 
 The simplest way to define the parameters for the query handler is to use constant values. The example below demonstrates how to define query parameters with constant values.
 
-```json
+```javascript
 handler_params:
 {
   beginValue = 100;
@@ -526,7 +526,7 @@ The query parameters can be added to the stored query request. For example, we c
 
 The example below demonstrates how the WFS request parameters are mapped to the query parameters by the query handler.
 
-```json
+```javascript
 handler_params:
 {
   myBegin = "${begin}";
@@ -563,7 +563,7 @@ Notice that the last parameter mapping uses `%` character instead of `$` charact
 
 The parameter definitions in the _HandlerParam_ structure in the `handler_params` section can also contain references to the _named parameters_ that are defined in the _NamedParam_ structures in the `named_params` section in the configuration file.
 
-```json
+```javascript
 named_params :
 (
 {
@@ -1381,7 +1381,7 @@ In order to use the WFS plugin edit SmartMet Servvers main configuration file as
 
 Add `wfs` entry `plugins` attribute
 
-```json
+```javascript
 plugins = [
   "wfs"
 ]
@@ -1389,7 +1389,7 @@ plugins = [
 
 Add required engines QEngine, GeoEngine, ObsEngine, GIS and Contour in the `engines` attribute. Notice that the `geoengine` entry must be before the `obsengine` entry because of some linking reasons such as ObsEngine uses GeoEngine's functions. These engines must also be installed on the system.
 
-```json
+```javascript
 engines = [
   "qengine",
   "geoengine",
@@ -1401,7 +1401,7 @@ engines = [
 
 Add a dedicated configuration entry for the WFS plugin in the main configuration file `smartmet.conf` and define file path of the WFS plugin configuration file.
 
-```json
+```javascript
 wfs
 {
   configfile = "/etc/smartmet/plugins/wfs.conf"
@@ -1414,7 +1414,7 @@ The filename and the location of the WFS configuration file is defined in the [m
 
 A typical WFS configuration file looks like this:
 
-```json
+```javascript
 url = "/wfs";
 languages = [ "eng", "fin" ];
 debugLevel = 0;
@@ -1535,7 +1535,7 @@ The WFS plugin features are described in the feature descriptions files. The dir
 
 A typical feature description file looks like this:
 
-```json
+```javascript
 name = "wp:RainPrecipitation";
 xmlType = "RainPrecipitation";
 xmlNamespace = "http://xml.fmi.fi/namespace/aviation-weather/special-products/2015/09/29";
