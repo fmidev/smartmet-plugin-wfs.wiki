@@ -404,24 +404,24 @@ contour_param :
 
 The table shown below contains a list of  common attributes that can be used on the top level in the stored query configuration file. Notice that  different query handlers can define their own top level attributes.
 
-|**Name**|**Type**|**Description**|
-|------ |-----|--------------|
-|disabled |boolean|This attribute can be used for enabling or disabling the current stored query configuration. The default value is "false".|
-|hidden| boolean| This attribute defines whether the stored query is shown in the responses of the "ListStoredQueries" and "DescribeStoredQueries" requests. The default value is "false".|
-|demo|boolean|This attribute can be used for specifying that the query is used for demo purposes. The default value is "false".|
-|test|boolean|This attribute can be used for specifying that the query is used for testing purposes. The default value is "false".|
-|debugLevel|integer|This attribute specifies how much debug information is printed into the output. A bigger value means more. The default value is "0".|
-|id|string|The unique identifier (id) of the stored query.|
-|constructor_name|string|The symbolic name of the object factory that is used for creating the query handler object.|
-|title|string with translations| The title of the stored query. The title can be expressed in several languages.|
-|abstract|string with translations|A more detailed description of the stored query. The description can be written in several languages|
-|template |string |A <a href="http://ctpp.havoc.ru/en/">CTPP</a>  template used by the stored query handler. |
-|defaultLanguage|string| The default language to be used in descriptions. Notice that this attribute is mandatory if string translations are required. The default value is "eng".|
-|expiresSeconds |integer| The query expiration time in seconds. The query should return a response within this time. If there are multiple stored queries in the request then the smallest value is used. The default value is "60".|
-|[parameters](#parameters)|_Param[]_|An array of the Param structures. These structures are used  to define the WFS request parameters. |
-|[named_params](#named_params)|_NamedParam[]_|An array of the NamedParam structures.|
-|[handler_params](#handler_params)|_HandlerParam_|The HandlerParam structure. This structure is used for mapping the WFS request parameters and named parameters to the stored query parameters.|
-|returnTypeNames|string[]|An array of XML types that stored query may return.|
+| Name | Type | Description  |
+|------|-----|--------------|
+| `disabled`                          | boolean        | This attribute can be used for enabling or disabling the current stored query configuration. The default value is "false".|
+| `hidden`                            | boolean        | This attribute defines whether the stored query is shown in the responses of the "ListStoredQueries" and "DescribeStoredQueries" requests. The default value is "false".|
+| `demo`                              | boolean        | This attribute can be used for specifying that the query is used for demo purposes. The default value is "false".|
+| `test`                              | boolean        | This attribute can be used for specifying that the query is used for testing purposes. The default value is "false".|
+| `debugLevel`                        | integer        | This attribute specifies how much debug information is printed into the output. A bigger value means more. The default value is "0".|
+| `id`                                | string         | The unique identifier (id) of the stored query.|
+| `constructor_name`                  | string         | The symbolic name of the object factory that is used for creating the query handler object.|
+| `title`                             | object         | The title of the stored query. The title can be expressed in several languages.|
+| `abstract`                          | object         | A more detailed description of the stored query. The description can be written in several languages|
+| `template`                          | string         | A <a href="http://ctpp.havoc.ru/en/">CTPP</a>  template used by the stored query handler. |
+| `defaultLanguage`                   | string         | The default language to be used in descriptions. Notice that this attribute is mandatory if string translations are required. The default value is "eng".|
+| `expiresSeconds`                    | integer        | The query expiration time in seconds. The query should return a response within this time. If there are multiple stored queries in the request then the smallest value is used. The default value is "60".|
+| [`parameters`](#parameters)         | _Param[]_      | An array of the Param structures. These structures are used  to define the WFS request parameters. |
+| [`named_params`](#named_params)     | _NamedParam[]_ | An array of the NamedParam structures.|
+| [`handler_params`](#handler_params) | _HandlerParam_ | The HandlerParam structure. This structure is used for mapping the WFS request parameters and named parameters to the stored query parameters.|
+| `returnTypeNames`                   | string[]       | An array of XML types that stored query may return.|
 
 #### parameters
 
@@ -430,49 +430,48 @@ The following table contains a list of attributes that are supported by the _Par
 
 Param structure
 
-<table>
-<tr>
-<th> Name </th>
-<th> Type </th>
-<th colspan="2"> Description </th>
-</tr>
-<tr><td>name</td><td> string</td> <td colspan="2"> The name of the parameter. The name comparison is case insensitive.</td> </tr>
-<tr><td>title</td> <td>string with translations </td> <td colspan="2"> The title of the parameter.</td> </tr>
-<tr><td>abstract</td> <td> string with translations</td><td colspan="2"> A more detailed description of the parameter.</td> </tr>
-<tr><td rowspan="27">xmlType</td><td rowspan="27"> string</td><td colspan="2">The XML type of the parameter used when the request is in the XML format. The "xmlType" attribute can have one of the following values. </td> </tr>
-<tr><td><b>Value</b></td><td><b>Description</b></td></tr>
-<tr><td>xsi:byte</td><td>-128 .. 127</td></tr>
-<tr><td>xsi:short</td><td>-32768 ..32767</td></tr>
-<tr><td>xsi:int</td><td> -2147483648 .. 2147483647</td></tr>
-<tr><td>xsi:long</td><td>-9223372036854775808 .. 9223372036854775807</td></tr>
-<tr><td>xsi:integer</td><td>-9223372036854775808 .. 9223372036854775807</td></tr>
-<tr><td>xsi:unsignedByte</td><td>o.. 255</td></tr>
-<tr><td>xsi:unsignedShort</td><td> 0 .. 65535</td></tr>
-<tr><td>xsi:unsignedInt</td><td>0 .. 4294967295 </td></tr>
-<tr><td>xsi:unsignedLong</td><td>0 .. 18446744073709551615 </td></tr>
-<tr><td>xsi:unsignedInteger</td><td>0 .. 18446744073709551615</td></tr>
-<tr><td>xsi:negativeInteger</td><td>-9223372036854775808 .. -1</td></tr>
-<tr><td>xsi:nonNegativeInteger</td><td>0 .. 18446744073709551615</td></tr>
-<tr><td>xsi:nonPositiveInteger</td><td>-9223372036854775808 .. 0</td></tr>
-<tr><td>xsi:positiveInteger</td><td>0 .. 18446744073709551615</td></tr>
-<tr><td>xsi:float</td><td></td></tr>
-<tr><td>xsi:double</td><td></td></tr>
-<tr><td>xsi:dateTime</td><td>ISO time format</td></tr>
-<tr><td>gml:NameList</td><td>A space separated list of names</td></tr>
-<tr><td>gml:doubleList</td><td>A space separated list of of floating point values</td></tr>
-<tr><td>gml:integerList</td><td>A space separated list of integer values</td></tr>
-<tr><td>gml:pos</td><td>gml:DirectPositionType</td></tr>
-<tr><td>gml:integerList</td><td>A space separated list of integer values</td></tr>
-<tr><td>gml:pos</td><td>gml:DirectPositionType</td></tr>
-<tr><td>gml:Envelope</td><td>gml:EnvelopeType</td></tr>
-<tr><td>xsi:language</td><td>A language code</td></tr>
-<tr><td>type</td><td>string </td> <td colspan="2">The parameter type description. </td> </tr>
-<tr><td>minOccurs</td><td>unsigned integer</td> <td colspan="2">The minimum number of the occurrences that are required for the parameter. The default value is "0". </td></tr>
-<tr><td>maxOccurs</td><td>unsigned integer</td> <td colspan="2">The maximum number of the occurrences that are required for the parameter. The default value is "1". </td></tr>
-<tr><td>lowerLimit</td><td>as specified by type </td> <td colspan="2">The lowest value allowed for the parameter. If the value in the request is lower than the specified value then the parameter value is rejected. </td> </tr>
-<tr><td>upperLimit</td><td>as specified by type </td> <td colspan="2">The highest value allowed for the parameter. If the value in the request is higher than the specified value then the parameter value is rejected. </td> </tr>
-<tr><td>conflictsWith</td><td>string[]</td> <td colspan="2">The minimum number of the occurrences that are required for the parameter. The default value is "0". </td></tr>
-</table>
+Name            | Type                 |  Description
+----------------|----------------------|-------------------
+`name`          | string               | Field in the WFS query string eg. the parameter. The name comparison is case insensitive
+`title`         | object               | Translated, human readable names for the parameter
+`abstract`      | object               | Translated, detailed descriptions of the parameter
+`xmlType`       | string               | Namespaced data type of the parameter used when the request is in the XML format. _See table below for allowed values_
+`type`          | string               | The parameter type description
+`minOccurs`     | unsigned integer     | The minimum number of the occurrences that are required for the parameter. The default value is "0"
+`maxOccurs`     | unsigned integer     | The maximum number of the occurrences that are required for the parameter. The default value is "1"
+`lowerLimit`    | as specified by type | The lowest value allowed for the parameter. If the value in the request is lower than the specified value then the parameter value is rejected
+`upperLimit`    | as specified by type | The highest value allowed for the parameter. If the value in the request is higher than the specified value then the parameter value is rejected
+`conflictsWith` | string[]             | ~~The minimum number of the occurrences that are required for the parameter. The default value is "0"~~ [ed. This can't be right]
+
+Possible values for `xmlType`
+
+Value                    | Description
+-------------------------|------------
+`xsi:byte`               | -128 .. 127
+`xsi:short`              | -32768 ..32767
+`xsi:int`                |  -2147483648 .. 2147483647
+`xsi:long`               | -9223372036854775808 .. 9223372036854775807
+`xsi:integer`            | -9223372036854775808 .. 9223372036854775807
+`xsi:unsignedByte`       | 0 .. 255
+`xsi:unsignedShort`      |  0 .. 65535
+`xsi:unsignedInt`        | 0 .. 4294967295
+`xsi:unsignedLong`       | 0 .. 18446744073709551615
+`xsi:unsignedInteger`    | 0 .. 18446744073709551615
+`xsi:negativeInteger`    | -9223372036854775808 .. -1
+`xsi:nonNegativeInteger` | 0 .. 18446744073709551615
+`xsi:nonPositiveInteger` | -9223372036854775808 .. 0
+`xsi:positiveInteger`    | 0 .. 18446744073709551615
+`xsi:float`              | ???
+`xsi:double`             | ???
+`xsi:dateTime`           | ISO time format
+`gml:NameList`           | A space separated list of names
+`gml:doubleList`         | A space separated list of of floating point values
+`gml:integerList`        | A space separated list of integer values
+`gml:pos`                | gml:DirectPositionType
+`gml:integerList`        | A space separated list of integer values
+`gml:pos`                | gml:DirectPositionType
+`gml:Envelope`           | gml:EnvelopeType
+`xsi:language`           | A language code
 
 Notice that the query handlers do not usually use the WFS request parameters directly when executing  a query. The WFS request parameters must be first mapped to the stored query parameters defined in the _HandlerParam_ structure. So, instead of using the WFS request parameters directly the stored query handler uses the parameters defined in the _HandlerParam_ structure.
 
@@ -484,14 +483,14 @@ The _NamedParam_ structure contains the following attributes:
 
 NamedParam structure
 
-|Name | Type | Description |
-|-----|------|-------------|
-|name |string |The name of the parameter.|
-|def |scalar config value  or an array of such values |The definition of the value of scalar parameter or of array parameter items. |
-|min_size |integer |The lower permitted size of the array. The default value is "0".|
-|max_size |integer |The upper permitted size of the array.|
-|allow_optional |boolean |This attribute specifies whether the parameter is optional.|
-|register |boolean |This attribute specifies whether the parameter is registered as a query handler parameter that  are usually defined in the _HandlerParam_ structure). Current implementation registers it as a string parameter and it is required to map to query string parameters if such mapping is being used. No other types are currently supported. The default value is "false".|
+Name             | Type             | Description
+-----------------|------------------|-------------
+`name`           | string           | The name of the parameter
+`def`            | scalar\|scalar[] | The definition of the value of scalar parameter or of array parameter items
+`min_size`       | integer          | The lower permitted size of the array. The default value is "0"
+`max_size`       | integer          | The upper permitted size of the array
+`allow_optional` | boolean          | This attribute specifies whether the parameter is optional
+`register`       | boolean          | This attribute specifies whether the parameter is registered as a query handler parameter that  are usually defined in the _HandlerParam_ structure). Current implementation registers it as a string parameter and it is required to map to query string parameters if such mapping is being used. No other types are currently supported. The default value is `false`
 
 #### handler_params
 
