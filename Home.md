@@ -114,7 +114,7 @@ Using the request _DescribeStoredQueries_, the details of a stored query can be 
 http://data.fmi.fi/wfs?request=DescribeStoredQueries&storedquery_id=fmi::forecast::ecmwf::surface::coverage::temperature
 ```
 
-The response contains a list of parameters that can be used with the above query when retrieving the actual data. For each parameter there is a `<Parameter>` block that contains the name and data type for the parameter. In this example there is a parameter named `starttime` and it is of type `dateTime`. There _should_ be a description in blocks `<Title>` andhow this parameter affects the results of the query when it's done.
+The response contains a list of parameters that can be used with the above query when retrieving the actual data. For each parameter there is a `<Parameter>` block that contains the name and data type for the parameter. In this example there is a parameter named `starttime` and it is of type `dateTime`. There _should_ be a description in `<Title>` and `<Abstract>` blocks how this parameter affects the results of the query when it's done.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
