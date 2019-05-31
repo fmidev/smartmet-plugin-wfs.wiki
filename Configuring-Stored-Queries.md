@@ -180,7 +180,7 @@ The table shown below contains a list of  common attributes that can be used on 
 | `constructor_name`                  | string         | The symbolic name of the object factory that is used for creating the query handler object.|
 | `title`                             | object         | The title of the stored query. The title can be expressed in several languages.|
 | `abstract`                          | object         | A more detailed description of the stored query. The description can be written in several languages|
-| `template`                          | string         | A <a href="http://ctpp.havoc.ru/en/">CTPP</a>  template used by the stored query handler. |
+| `template`                          | string         | A [CTPP](http://ctpp.havoc.ru/en/)  template used by the stored query handler. |
 | `defaultLanguage`                   | string         | The default language to be used in descriptions. Notice that this attribute is mandatory if string translations are required. The default value is "eng".|
 | `expiresSeconds`                    | integer        | The query expiration time in seconds. The query should return a response within this time. If there are multiple stored queries in the request then the smallest value is used. The default value is "60".|
 | [`parameters`](#parameters)         | _Param[]_      | An array of the Param structures. These structures are used  to define the WFS request parameters. |
