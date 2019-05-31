@@ -1,1 +1,1 @@
-#Configuring the WFS Plugin
+# Configuring the WFS Plugin for SmartMet Server
