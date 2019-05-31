@@ -1,4 +1,4 @@
-# WSF interface for SmartMet Server
+# WFS interface for SmartMet Server
 
 ## Table of Contents
 
