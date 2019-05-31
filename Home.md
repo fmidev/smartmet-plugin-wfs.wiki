@@ -258,6 +258,8 @@ The response could look like this:
 
 ## Configuring Stored Queries
 
+Content to be moved to [separate page](Configuring-Stored-Queries)
+
 Each stored query requires its own configuration file that contains all the necessary information needed to call and execute the stored query.
 
 ### Example of a Stored Query File
