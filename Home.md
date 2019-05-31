@@ -51,7 +51,7 @@ The WFS interface can support the following requests:
 FMI implementation of WFS plugin does not support all these requests.
 Using the GetCapabilities request we can find out the requests that are supported by the current WFS implementation.
 
-```bash
+```text
 http://data.fmi.fi/wfs?request=GetCapabilities
 ```
 
@@ -69,7 +69,7 @@ The basic steps needed to use the WFS interface are 1) to find out the available
 
 Using the "ListStoredQueries" request, we can  find out the available stored queries in the current WFS interface.
 
-```bash
+```text
 http://data.fmi.fi/wfs?request=ListStoredQueries
 ```
 
@@ -112,7 +112,7 @@ The response contains a list of available queries and links to the XML schemas r
 
 Now we know which stored queries are available and for invoking  these queries we need to find out the parameters that these queries are supporting. Using the request "DescribeStoredQueries", the details of a stored query can be obtained. The example below shows how to find out more information about a specific stored query, fmi::forecast::ecmwf::surface::coverage::temperature.
 
-```bash
+```text
 http://data.fmi.fi/wfs?request=DescribeStoredQueriesstoredquery_id=fmi::forecast::ecmwf::surface::coverage::temperature
 ```
 
@@ -173,7 +173,7 @@ http://www.opengis.net/gml/3.2 http://schemas.opengis.net/gml/3.2.1/gml.xsd">
 
 At this point we should know which stored queries are available and which parameters they support. Now we can fetch the actual query data by using the "GetFeature" request:
 
-```bash
+```text
 http://data.fmi.fi/wfs?request=GetFeature&storedquery_id=fmi::forecast::ecmwf::surface::coverage::temperature	&bbox=21,66,22,6&starttime=2016-05-09T09:00:00Z&endtime=2016-05-09T09:00:00Z
 ```
 
