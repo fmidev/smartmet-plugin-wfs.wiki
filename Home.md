@@ -5,8 +5,9 @@
 * [Introduction](#introduction)
   * [WFS Requests](#wfs-requests)
 * [Using the WFS Interface](#using-the-wfs-interface)
-  * [Showing Available Stored Queries](#showing-available-stored-queries)
-  * [Showing Parameters for a Stored Query](#showing-parameters-for-a-stored-query)
+  * [WFS Request Types](#wfs-request-types)
+  * [Show Available Stored Queries](#show-available-stored-queries)
+  * [Show Details for a Stored Query](#show-details-for-a-stored-query)
   * [Making a HTTP Request](#making-a-http-request)
 * [Configuring Stored Queries](#configuring-stored-queries)
 * [Configuring the WFS plugin](#configuring-the-wfs-plugin)
@@ -47,7 +48,7 @@ To make a WFS request through the interface define the _request type_ in the que
 
 The WFS interface standard defines the various request types. Not all of them are implemented in the SmartMet Server plugin. Use the _GetCapabilities_ request to list all of the request types supported by the interface.
 
-Mos notable request are:
+Most notable request are:
 
 * _GetCapabilities_ (show what can be done with the interface)
 * _ListStoredQueries_ (what queries can be performed with GetFeature)
@@ -61,7 +62,7 @@ http://data.fmi.fi/wfs?request=GetCapabilities
 The _GetCapabilities_ request returns a lot of information about the capabilities of the current WFS implementation.
 The [Web Feature Service interface standard](http://www.opengeospatial.org/standards/wfs) provides more information about the response to this request.
 
-### Showing Available Stored Queries
+### Show Available Stored Queries
 
 Using the _ListStoredQueries_ request, we can find out the available stored queries in the current WFS interface. The SmartMet Server WFS plugin is specially designed for the _stored queries_ so that large data sets can be treated effectively. 
 
@@ -106,7 +107,7 @@ In the response a `<StoredQuery>` block is returned for each available stored qu
 </ListStoredQueriesResponse>
 ```
 
-### Showing Parameters for a Stored Query
+### Show Details for a Stored Query
 
 Using the request _DescribeStoredQueries_, the details of a stored query can be obtained. The example below shows how to find out more information about a stored query with the id `fmi::forecast::ecmwf::surface::coverage::temperature` found in the previous step.
 
