@@ -29,29 +29,30 @@ The WFS plugin implements the  [Web Feature Service (WFS) interface](http://docs
 
 In this document we describe the basic usage and the configuration of the WFS service with SmartMet Server.
 
-## WFS Request Types
+## Using the WFS Interface
 
-The WFS interface standard defines the various request types. Not all of them are implemented in the SmartMet Server plugin.
+The WFS interface is located at url `/wfs` (or as defined in the configuration). The requests can be sent to the WFS interface in different ways. The simplest way to send a WFS request is to use an _HTTP GET_ message so that all necessary parameters can be given in the URL. In the WFS standard this type of request is known as a _keyword-value pair (KVP) request_.
 
-The requests can be sent to the WFS interface in different ways. The simplest way to send a WFS request is to use an HTTP GET message so that all necessary parameters can be given in the URL. In the WFS standard this type of request is known as a _keyword-value pair (KVP) request_.
+Another way to send a request is to use an HTTP POST message so that the actual WFS request is delivered in XML format in the content part of the HTTP message. In this document we use only _KVP_ requests.
 
-Another way to send a request is to use an HTTP POST message so that the actual WFS request is delivered in XML format in the content part of the HTTP message. In this document we use only KVP requests.
+The basic steps needed to use the WFS interface are:
 
-The WFS interface defines the following requests (note that the SmartMet Server's WFS plugin may not support all of them):
+* List stored queries provided by the WFS interface
+* List which parameters (eg. query string fileds) the stored query supports
+* Fetch data using the stored query and parameters
 
-* GetCapabilities (discovery operation)
-* ListStoredQueries (stored query operation)
-* DescribeStoredQueries (stored query operation)
-* DescribeFeatureType (discovery operation)
-* GetPropertyValue (query operation)
-* GetFeature (query operation)
-* GetFeatureWithLock (query & locking operation)
-* LockFeature (locking operation)
-* Transaction (transaction operation)
-* CreateStoredQuery (stored query operation)
-* DropStoredQuery (stored query operation)
+To make a WFS request through the interface define the _request type_ in the query string field `request`.
 
-Use the _GetCapabilities_ request to list all of the request types supported by the interface.
+### WFS Request Types
+
+The WFS interface standard defines the various request types. Not all of them are implemented in the SmartMet Server plugin. Use the _GetCapabilities_ request to list all of the request types supported by the interface.
+
+Mos notable request are:
+
+* _GetCapabilities_ (show what can be done with the interface)
+* _ListStoredQueries_ (what queries can be performed with GetFeature)
+* _DescribeStoredQueries_ (what parameters are availble in a stored query/queries)
+* _GetFeature_ (to perform the selected stored query)
 
 ```text
 http://data.fmi.fi/wfs?request=GetCapabilities
@@ -60,23 +61,9 @@ http://data.fmi.fi/wfs?request=GetCapabilities
 The _GetCapabilities_ request returns a lot of information about the capabilities of the current WFS implementation.
 The [Web Feature Service interface standard](http://www.opengeospatial.org/standards/wfs) provides more information about the response to this request.
 
-## Using the WFS Interface
-
-The WFS interface is located at url `/wfs` (or as defined in the configuration).
-
-To make a WFS request through the interface define the request in the query string field `request`. For _GetCapabilities_ request the query string would be `?request=GetCapabilities`
-
-The SmartMet Server WFS plugin is specially designed for the _stored queries_ so that large data sets can be treated effectively.
-
-The basic steps needed to use the WFS interface are:
-
-* List stored queries provided by the WFS interface
-* List which parameters (eg. query string fileds) the stored query supports
-* Fetch data using the stored query and parameters
-
 ### Showing Available Stored Queries
 
-Using the _ListStoredQueries_ request, we can find out the available stored queries in the current WFS interface.
+Using the _ListStoredQueries_ request, we can find out the available stored queries in the current WFS interface. The SmartMet Server WFS plugin is specially designed for the _stored queries_ so that large data sets can be treated effectively. 
 
 ```text
 http://data.fmi.fi/wfs?request=ListStoredQueries
