@@ -111,7 +111,11 @@ Using the request _DescribeStoredQueries_, the details of a stored query can be 
 http://data.fmi.fi/wfs?request=DescribeStoredQueries&storedquery_id=fmi::forecast::ecmwf::surface::coverage::temperature
 ```
 
-The response contains a list of parameters that can be used with the above query when retrieving the actual data. For each parameter there is a `<Parameter>` block that contains the name and data type for the parameter. In this example there is a parameter named `starttime` and it is of type `dateTime`. There _should_ be a description in `<Title>` and `<Abstract>` blocks how this parameter affects the results of the query when it's done.
+The response contains a list of configurable fields that can be used in the query when retrieving the actual data.
+
+Each `<Parameter>` block contains the `name` and the `type` for a setting that can be used to define what data should be returned. There _should_ be a description in `<Title>` and `<Abstract>` blocks how this parameter affects the results of the query when it's done. If the parameter has some default value defined, it _should_ be in the description (but usually is not). Please update the stored query's configuration file accordingly (see [Configuring Stored Queries](Configuring-Stored-Queries)).
+
+In this example there is a parameter named `starttime` and it is of type `dateTime`. For example, if the beginning of the requested data would be limited to 1. January 2018, one would add in the query string `/wfs?starttime=2018-01-01T00:00:00Z`. The returning data from WFS then shouldn't contain any timesteps prior to that.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -168,17 +172,17 @@ http://www.opengis.net/gml/3.2 http://schemas.opengis.net/gml/3.2.1/gml.xsd">
 
 To get data with a stored query use the _GetFeature_ request with a field `storedquery_id` that has the same value as attribute `id` in the _ListStoredQueries_ response. Set rest of the query string fields as necessary with parameters defined in previous step.
 
-Some of the parameters are mandatory, some are not. It should be included in the description if the parameter has some default value, but usually it is not. To fix this, the stored query's configuration file (see [Configuring Stored Queries](Configuring-Stored-Queries)) needs to be updated.
+Some of the parameters are mandatory, some are not. Some have a default value, some don't. These are defined in the stored query settings. Please update the title and abstract in the stored query's configuration file accordingly (see [Configuring Stored Queries](Configuring-Stored-Queries)).
 
 The example here has
 
-* `request` set to `GetFeature` to fetch a certain stored query
+* `request` set to `GetFeature` to tell WFS to fetch data
 * `storedquery_id` defines stored query to use as `fmi::forecast::ecmwf::surface::coverage::temperature`
 * `bbox` defines area limited by coordinates `21,66` and `22,6`
-* `starttime` set to date and time `2016-05-09T09:00:00Z`
-* `endtime` set to date and time `2016-05-09T09:00:00Z`
+* `starttime` set to 9th of May 2012 at 09:00 UTC
+* `endtime` also set to 9th of May 2012 at 09:00 UTC
 
-The endtime here is the same as starttime, so only a single moment in time (timestep) is requested.
+The endtime here is the same as starttime, so only one exact moment in time (timestep) is expected in the returning data.
 
 ```text
 http://data.fmi.fi/wfs?request=GetFeature&storedquery_id=fmi::forecast::ecmwf::surface::coverage::temperature	&bbox=21,66,22,6&starttime=2016-05-09T09:00:00Z&endtime=2016-05-09T09:00:00Z
