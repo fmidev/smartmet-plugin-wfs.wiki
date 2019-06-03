@@ -27,6 +27,8 @@ Each stored query requires its own configuration file that contains all the nece
 
 ## Example of a Stored Query File
 
+The file syntax is Json-ish and allows line comments with `//`
+
 ```javascript
 disabled = false;
 id = "fmi::forecast::ecmwf::surface::coverage::temperature";
@@ -43,8 +45,7 @@ title :
 abstract :
 {
   eng = "Weather parameter forecast for an area returned in GML-contours. Contours are polygons. Area can be specified as bbox parameter.";
-  fin = "Sääparametrin ennuste alueelle palautettuna GML-konttuureina. Haluttu alue voidaan määrittää bounding boxina (bbox). Tuloksena saatavat
-  kontuurit ovat polygoneja."
+  fin = "Sääparametrin ennuste alueelle palautettuna GML-konttuureina. Haluttu alue voidaan määrittää bounding boxina (bbox). Tuloksena saatavat kontuurit ovat polygoneja."
 };
 
 parameters : (
@@ -167,26 +168,28 @@ contour_param :
 
 ## Configuration File Attributes
 
-The table shown below contains a list of  common attributes that can be used on the top level in the stored query configuration file. Notice that  different query handlers can define their own top level attributes.
+List of common attributes that can be used on the top level in the stored query configuration file.
 
-| Name | Type | Description  |
-|------|-----|--------------|
-| `disabled`                          | boolean        | This attribute can be used for enabling or disabling the current stored query configuration. The default value is "false".|
-| `hidden`                            | boolean        | This attribute defines whether the stored query is shown in the responses of the "ListStoredQueries" and "DescribeStoredQueries" requests. The default value is "false".|
-| `demo`                              | boolean        | This attribute can be used for specifying that the query is used for demo purposes. The default value is "false".|
-| `test`                              | boolean        | This attribute can be used for specifying that the query is used for testing purposes. The default value is "false".|
-| `debugLevel`                        | integer        | This attribute specifies how much debug information is printed into the output. A bigger value means more. The default value is "0".|
-| `id`                                | string         | The unique identifier (id) of the stored query.|
-| `constructor_name`                  | string         | The symbolic name of the object factory that is used for creating the query handler object.|
-| `title`                             | object         | The title of the stored query. The title can be expressed in several languages.|
-| `abstract`                          | object         | A more detailed description of the stored query. The description can be written in several languages|
-| `template`                          | string         | A [CTPP](http://ctpp.havoc.ru/en/)  template used by the stored query handler. |
-| `defaultLanguage`                   | string         | The default language to be used in descriptions. Notice that this attribute is mandatory if string translations are required. The default value is "eng".|
-| `expiresSeconds`                    | integer        | The query expiration time in seconds. The query should return a response within this time. If there are multiple stored queries in the request then the smallest value is used. The default value is "60".|
-| [`parameters`](#parameters)         | _Param[]_      | An array of the Param structures. These structures are used  to define the WFS request parameters. |
-| [`named_params`](#named_params)     | _NamedParam[]_ | An array of the NamedParam structures.|
-| [`handler_params`](#handler_params) | _HandlerParam_ | The HandlerParam structure. This structure is used for mapping the WFS request parameters and named parameters to the stored query parameters.|
-| `returnTypeNames`                   | string[]       | An array of XML types that stored query may return.|
+_Notice that different query handlers (defined with `constructor_name`) can define their own top level attributes._
+
+Name                                    | Type           | Description
+------------------------------------    |----------------|--------------
+`disabled`                              | boolean        | Do not load this stored query in use when SmartMet Server is started. The default value is `false`
+`hidden`                                | boolean        | Exclude this stored query from the responses of _ListStoredQueries_ and _DescribeStoredQueries_ requests. The default is `false`
+`demo`                                  | boolean        | Stored query is used for demo purposes. The default value is "false"
+`test`                                  | boolean        | This attribute can be used for specifying that the query is used for testing purposes. The default value is "false"
+`debugLevel`                            | integer        | This attribute specifies how much debug information is printed into the output. A bigger value means more. The default value is "0"
+`id`                                    | string         | The unique identifier (id) of the stored query
+[`constructor_name`](#constructor_name) | string         | The symbolic name of the object factory that is used for creating the query handler object
+`title`                                 | object         | The title of the stored query. The title can be expressed in several languages
+`abstract`                              | object         | A more detailed description of the stored query. The description can be written in several languages
+`template`                              | string         | A [CTPP](http://ctpp.havoc.ru/en/)  template used by the stored query handler
+`defaultLanguage`                       | string         | The default language to be used in descriptions. Notice that this attribute is mandatory if string translations are required. The default value is "eng"
+`expiresSeconds`                        | integer        | The query expiration time in seconds. The query should return a response within this time. If there are multiple stored queries in the request then the smallest value is used. The default value is "60"
+[`parameters`](#parameters)             | _Param[]_      | An array of the Param structures. These structures are used  to define the WFS request parameters
+[`named_params`](#named_params)         | _NamedParam[]_ | An array of the NamedParam structures
+[`handler_params`](#handler_params)     | _HandlerParam_ | The HandlerParam structure. This structure is used for mapping the WFS request parameters and named parameters to the stored query parameters
+`returnTypeNames`                       | string[]       | An array of XML types this stored query may return
 
 ### parameters
 
