@@ -1,4 +1,4 @@
-# WSF plugin for SmartMet Server
+# WFS interface for SmartMet Server
 
 ## Table of Contents
 
@@ -14,7 +14,7 @@
 
 ## Introduction
 
-The WFS plugin offers a convenient way to fetch the meteorological, climatological and geographical data  over the Web using the HTTP protocol. The WFS plugin fetches this data from the SmartMet Server engines such as  QEngine, ObsEngine, GeoEngine, etc. The data is delivered in the XML format.
+The WFS plugin offers a convenient way to fetch the meteorological, climatological and geographical data  over the Web using the HTTP protocol. The WFS plugin fetches this data from the SmartMet Server engines such as QEngine, ObsEngine, GeoEngine, etc. The data is delivered in the XML format.
 
 The WFS plugin meets the requirements of the [INSPIRE (Infrastructure for spatial information in the European Community)](http://inspire.ec.europa.eu/) compliant interfaces. The following links give the details of the INSPIRE workprogramme, the technical guidance and data specification of INSPIRE.
 
