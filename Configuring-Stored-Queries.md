@@ -213,7 +213,9 @@ The unique identifier (id) of the stored query
 
 ### constructor_name
 
-This attribute defines what data source the SmartMet Server should use, how the data is accessed, how it is processed and how is it formatted in the response and also what 'handler_params' are available.
+This attribute defines what data source the SmartMet Server should use, how the data is accessed, how it is processed and how is it formatted in the response.
+Also what for each consturctor_name there can be additional top level attributes and unique 'handler_params' attributes.
+See details for each `constructor_name` on page [Configuring Query Handler for a Stored Query](Configuring-Query-Handler-for-a-Stored-Query).
 
 _Setting's name refers to things in the program's source code.
 It may have a meaning for C++ developers, but it is lacking when viewed as the end user creating new stored queries._
@@ -242,9 +244,7 @@ wfs_coverage_query_handler_factory                     | Forecast parameter valu
 wfs_winterweather_coverage_query_handler_factory       | Forecast for winter weather conditions of the given geographical area returned as GML isobars
 wfs_stored_geoserver_handler_factory                   | Geographical data downloading
 wfs_get_data_set_by_id_handler_factory                 | Predefined data sets
-[wfs_get_feature_by_id_handler_factory](Configuring-Query-Handler-for-a-Stored-Query#wfs_get_feature_by_id_handler_factory)                  | The mandatory implementation of the "GetFeatureById" stored query defined in the WFS 2.0 standard
-
-See page [Configuring Query Handler for a Stored Query](Configuring-Query-Handler-for-a-Stored-Query) for details for each value.
+wfs_get_feature_by_id_handler_factory                  | The mandatory implementation of the "GetFeatureById" stored query defined in the WFS 2.0 standard
 
 ### title
 
