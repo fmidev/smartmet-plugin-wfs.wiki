@@ -549,59 +549,52 @@ ContourParam structure
 
 ## wfs_coverage_query_handler_factory
 
-Query handler: Forecast coverage data
+Query handler for forecast coverage data.
+This query handler is used for fetching forecast parameter values of the given area returned as GML contours (isobars).
+The information can then be used for example to draw weather forecast maps.
 
-This query handler is used for fetching forecast parameter values of the given area returned as GML contours (isobars). This information can be used in order to draw weather forecast maps.
-
-The following table contains the attributes used on the top level of the query configuration file.
+The query handler adds requirements to stored query configuration in top level attributes and in handler_params.
 
 Top level configuration parameters
 
-|Name  | Type | Description |
-|------|------|--------------|
-|constructor_name|string|The name of the stored query factory that is used in order to create the stored query handler  object. The expected value is "wfs_coverage_query_handler_factory".|
-|contour_param| ContourParam|The ContourParam structure used for defining the contour attributes|
+Attribute name  | Type           | Description
+----------------|----------------|--------------
+`contour_param` | _ContourParam_ | What data is to be formed as isobars (see below table for details)
 
-The following table contains the attributes used inside the _HandlerParam_ structure of this query handler.
+The _ContourParam_ structure for this query handler
 
-HandlerParam structure
+Name     | Type     | Description
+---------|----------|--------------
+`name`   | string   | The name of the data field used for the contours (e.g. `Pressure`)
+`unit`   | string   | The unit of the contour (e.g. `hPa`)
+`id`     | integer  | The identification number of the data field in the source data files
+`limits` | double[] | An array of comma separated value ranges which are used in the contours. The value ranges are expressed as comma separated value pairs. For example, two ranges `1.05` to `3` and `4` to `7.85` are expressed with the array `[1.05,3,4,7.85]`.
 
-|Name  | Type | Description |
-|------|------|--------------|
-|**Requested time period** |||
-|beginTime|time|The start time of the requested time period (YYYY-MM-DDTHHMIZ).|
-|endTime|time|The end time of the requested time period  (YYYY-MM-DDTHHMIZ).|
-|timeStep|integer|The time interval between the requested records expressed in minutes.|
-|timeSteps|integer|The number of the requested time steps (= number of data records).|
-|startStep|integer|The index number of the first selected time step since the start time.|
-|hours|integer[]|The requested times expressed in the list of hours HH (for example “12,13,18,19”).|
-|times|integer[]|The requested times expressed in the list of hours and minutes HHMM (for example “1200,1230,1300,1330”).|
-|**Requested geographical location / area**|||
-|places|string[]|The geographical location(s) expressed by an array of location names.|
-|latlons|double[]|The geographical location(s) expressed by an array of latitude-longitude pairs.|
-|geoids|integer[]|The geographical location(s) expressed by an array of geoids.|
-|keyword|string[]|The geographical location(s) expressed by an array of keywords.|
-|keyword_overwritable|boolean|The default values listed in the "keyword" parameter can be overwritten by using the location related input parameters only if the value of this parameter is "true".|
-|wmos| integer[]|An array of observation station WMO identifiers.|
-|fmisids| integer[]|An array of observation station FMISID identifiers.|
-|boundingBox| double[]|The geographical location / area expressed by the bounding box coordinates.|
-|maxDistance|double|The maximum data search distance from the given geographical location(s).|
-|**Requested data** |||
-|producer|string[]|An array of the data producer names.|
-|originTime|time|The origin time of the weather models that should be used. This might be omitted in the query. |
-|crs|string|The coordinate projection used in the response.|
-|timeZone|string|The time zone used in the response.|
+The attributes for the _HandlerParam_ structure (for `handler_params` settings) for this query handler.
+Some of the attributes are mutually exclusive and not all of them can of should be defined at the same time.
 
-The following table contains the attributes used inside the  _ContourParam_ structure.
-
-ContourParam structure
-
-|Name  | Type | Description |
-|------|------|--------------|
-|name|string|The name of the data field used for the contours (e.g. "Pressure").|
-|unit|string|The unit of the contour (e.g. "hPa")|
-|id|integer|The id of the data field used for the contours.|
-|limits|double[]|An array of value ranges which are used in the contours. The value ranges are expressed as value pairs (for example, ranges [1..3] and [4..7] are expressed with the value array "[1,3,4,7]").|
+Name                   | Type      | Description
+-----------------------|-----------|------------------
+`beginTime`            | string    | Start of the requested time period in ISO format timestamp (`YYYY-MM-DDThh:mmZ`)
+`endTime`              | string    | The end time of the requested time period  (`YYYY-MM-DDThh:mmZ`)
+`timeStep`             | integer   | The time interval between the requested records expressed in minutes
+`timeSteps`            | integer   | The number of the requested time steps (= number of data records)
+`startStep`            | integer   | The index number of the first selected time step since the start time
+`hours`                | integer[] | Request data only for exact hours of day (_HH_) (for example `12,13,18,19`)
+`times`                | integer[] | Request data only for exact times of day (_HHMM_) (for example `1200,1230,1300,1330`)
+`places`               | string[]  | Array of names for geographical location(s)
+`latlons`              | double[]  | The geographical location(s) expressed by an array of latitude-longitude pairs
+`geoids`               | integer[] | The geographical location(s) expressed by an array of geoids
+`keyword`              | string[]  | The geographical location(s) expressed by an array of keywords
+`keyword_overwritable` | boolean   | The default values listed in the "keyword" parameter can be overwritten by using the location related input parameters only if the value of this parameter is "true"
+`wmos`                 | integer[] | An array of observation station WMO identifiers
+`fmisids`              | integer[] | An array of observation station FMISID identifiers
+`boundingBox`          | double[]  | The geographical location / area expressed by the bounding box coordinates
+`maxDistance`          | double    | The maximum data search distance from the given geographical location(s)
+`producer`             | string[]  | An array of the data producer names
+`originTime`           | time      | The origin time of the weather models that should be used. This might be omitted in the query
+`crs`                  | string    | The coordinate projection used in the response
+`timeZone`             | string    | The time zone used in the response
 
 ## wfs_winterweather_coverage_query_handler_factory
 
