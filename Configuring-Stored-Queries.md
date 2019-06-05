@@ -4,26 +4,26 @@ Each stored query requires its own configuration file that contains all the nece
 
 * [Example of a Stored Query File](#example-of-a-stored-query-file)
 * [Configuration File Attributes](#configuration-file-attributes)
-* [parameters](#parameters)
-* [named_params](#named_params)
-* [handler_params](#handler_params)
-* [constructor_name](#constructor_name)
-  * [wfs_obs_handler_factory](#wfs_obs_handler_factory)
-  * [wfs_flash_handler_factory](#wfs_flash_handler_factory)
-  * [wfs_stored_aviation_observation_handler_factory](#wfs_stored_aviation_observation_handler_factory)
-  * [wfs_stored_mast_handler_factory](#wfs_stored_mast_handler_factory)
-  * [wfs_stored_air_nuclide_handler_factory](#wfs_stored_air_nuclide_handler_factory)
-  * [wfs_forecast_handler_factory](#wfs_forecast_handler_factory)
-  * [wfs_stored_qe_download_handler_factory](#wfs_stored_qe_download_handler_factory)
-  * [wfs_stored_file_handler_factory](#wfs_stored_file_handler_factory)
-  * [wfs_stored_grid_handler_factory](#wfs_stored_grid_handler_factory)
-  * [wfs_winterweather_probabilities_query_handler_factory](#wfs_winterweather_probabilities_query_handler_factory)
-  * [wfs_isoline_query_handler_factory](#wfs_isoline_query_handler_factory)
-  * [wfs_coverage_query_handler_factory](#wfs_coverage_query_handler_factory)
-  * [wfs_winterweather_coverage_query_handler_factory](#wfs_winterweather_coverage_query_handler_factory)
-  * [wfs_stored_geoserver_handler_factory](#wfs_stored_geoserver_handler_factory)
-  * [wfs_get_data_set_by_id_handler_factory](#wfs_get_data_set_by_id_handler_factory)
-  * [wfs_get_feature_by_id_handler_factory](#wfs_get_feature_by_id_handler_factory)
+  * [parameters](#parameters)
+  * [named_params](#named_params)
+  * [handler_params](#handler_params)
+  * [constructor_name](#constructor_name)
+    * [wfs_obs_handler_factory](#wfs_obs_handler_factory)
+    * [wfs_flash_handler_factory](#wfs_flash_handler_factory)
+    * [wfs_stored_aviation_observation_handler_factory](#wfs_stored_aviation_observation_handler_factory)
+    * [wfs_stored_mast_handler_factory](#wfs_stored_mast_handler_factory)
+    * [wfs_stored_air_nuclide_handler_factory](#wfs_stored_air_nuclide_handler_factory)
+    * [wfs_forecast_handler_factory](#wfs_forecast_handler_factory)
+    * [wfs_stored_qe_download_handler_factory](#wfs_stored_qe_download_handler_factory)
+    * [wfs_stored_file_handler_factory](#wfs_stored_file_handler_factory)
+    * [wfs_stored_grid_handler_factory](#wfs_stored_grid_handler_factory)
+    * [wfs_winterweather_probabilities_query_handler_factory](#wfs_winterweather_probabilities_query_handler_factory)
+    * [wfs_isoline_query_handler_factory](#wfs_isoline_query_handler_factory)
+    * [wfs_coverage_query_handler_factory](#wfs_coverage_query_handler_factory)
+    * [wfs_winterweather_coverage_query_handler_factory](#wfs_winterweather_coverage_query_handler_factory)
+    * [wfs_stored_geoserver_handler_factory](#wfs_stored_geoserver_handler_factory)
+    * [wfs_get_data_set_by_id_handler_factory](#wfs_get_data_set_by_id_handler_factory)
+    * [wfs_get_feature_by_id_handler_factory](#wfs_get_feature_by_id_handler_factory)
 
 ## Example of a Stored Query File
 
@@ -180,255 +180,129 @@ Name                                    | Type           | Description
 `test`                                  | boolean        | This attribute can be used for specifying that the query is used for testing purposes. The default value is "false"
 `debugLevel`                            | integer        | This attribute specifies how much debug information is printed into the output. A bigger value means more. The default value is "0"
 `id`                                    | string         | The unique identifier (id) of the stored query
-[`constructor_name`](#constructor_name) | string         | The symbolic name of the object factory that is used for creating the query handler object
+[constructor_name](#constructor_name)   | string         | The symbolic name of the object factory that is used for creating the query handler object
 `title`                                 | object         | The title of the stored query. The title can be expressed in several languages
 `abstract`                              | object         | A more detailed description of the stored query. The description can be written in several languages
 `template`                              | string         | A [CTPP](http://ctpp.havoc.ru/en/)  template used by the stored query handler
 `defaultLanguage`                       | string         | The default language to be used in descriptions. Notice that this attribute is mandatory if string translations are required. The default value is "eng"
 `expiresSeconds`                        | integer        | The query expiration time in seconds. The query should return a response within this time. If there are multiple stored queries in the request then the smallest value is used. The default value is "60"
-[`parameters`](#parameters)             | _Param[]_      | An array of the Param structures. These structures are used  to define the WFS request parameters
-[`named_params`](#named_params)         | _NamedParam[]_ | An array of the NamedParam structures
-[`handler_params`](#handler_params)     | _HandlerParam_ | The HandlerParam structure. This structure is used for mapping the WFS request parameters and named parameters to the stored query parameters
+[parameters](#parameters)               | _Param[]_      | Allow which fields and values are valid in the WFS query string.
+[named_params](#named_params)           | _NamedParam[]_ | ???
+[handler_params](#handler_params)       | _HandlerParam_ | Defines how to map the WFS request parameters and named parameters to the stored query parameters. The content depends on and is documented for each `constructor_name` setting separately
 `returnTypeNames`                       | string[]       | An array of XML types this stored query may return
 
-### parameters
+### disabled
 
-The WFS request's query string fields are defined with the _parameters_ attribute that contains an array of the _Param_ structure definitions. There should be a _Param_ structure defined for every parameter that can be  given in the WFS request when the stored query is requested.
-The following table contains a list of attributes that are supported by the _Param_ structure.
+Do not load this stored query in use when SmartMet Server is started. The default value is `false`
 
-Param structure
+### hidden
 
-Name            | Type                 |  Description
-----------------|----------------------|-------------------
-`name`          | string               | Field in the WFS query string eg. the parameter. The name comparison is case insensitive
-`title`         | object               | Translated, human readable names for the parameter
-`abstract`      | object               | Translated, detailed descriptions of the parameter
-`xmlType`       | string               | Namespaced data type of the parameter used when the request is in the XML format. _See table below for allowed values_
-`type`          | string               | The parameter type description
-`minOccurs`     | unsigned integer     | The minimum number of the occurrences that are required for the parameter. The default value is "0"
-`maxOccurs`     | unsigned integer     | The maximum number of the occurrences that are required for the parameter. The default value is "1"
-`lowerLimit`    | as specified by type | The lowest value allowed for the parameter. If the value in the request is lower than the specified value then the parameter value is rejected
-`upperLimit`    | as specified by type | The highest value allowed for the parameter. If the value in the request is higher than the specified value then the parameter value is rejected
-`conflictsWith` | string[]             | ~~The minimum number of the occurrences that are required for the parameter. The default value is "0"~~ [ed. This can't be right]
+Exclude this stored query from the responses of _ListStoredQueries_ and _DescribeStoredQueries_ requests. The default is `false`
 
-Possible values for `xmlType`
+### demo
 
-Value                    | Description
--------------------------|------------
-`xsi:byte`               | -128 .. 127
-`xsi:short`              | -32768 ..32767
-`xsi:int`                |  -2147483648 .. 2147483647
-`xsi:long`               | -9223372036854775808 .. 9223372036854775807
-`xsi:integer`            | -9223372036854775808 .. 9223372036854775807
-`xsi:unsignedByte`       | 0 .. 255
-`xsi:unsignedShort`      |  0 .. 65535
-`xsi:unsignedInt`        | 0 .. 4294967295
-`xsi:unsignedLong`       | 0 .. 18446744073709551615
-`xsi:unsignedInteger`    | 0 .. 18446744073709551615
-`xsi:negativeInteger`    | -9223372036854775808 .. -1
-`xsi:nonNegativeInteger` | 0 .. 18446744073709551615
-`xsi:nonPositiveInteger` | -9223372036854775808 .. 0
-`xsi:positiveInteger`    | 0 .. 18446744073709551615
-`xsi:float`              | ???
-`xsi:double`             | ???
-`xsi:dateTime`           | ISO time format
-`gml:NameList`           | A space separated list of names
-`gml:doubleList`         | A space separated list of of floating point values
-`gml:integerList`        | A space separated list of integer values
-`gml:pos`                | gml:DirectPositionType
-`gml:integerList`        | A space separated list of integer values
-`gml:pos`                | gml:DirectPositionType
-`gml:Envelope`           | gml:EnvelopeType
-`xsi:language`           | A language code
+Stored query is used for demo purposes. The default value is `false`
 
-Notice that the query handlers do not usually use the WFS request parameters directly when executing  a query. The WFS request parameters must be first mapped to the stored query parameters defined in the _HandlerParam_ structure. So, instead of using the WFS request parameters directly the stored query handler uses the parameters defined in the _HandlerParam_ structure.
+### test
 
-### named_params
+This attribute can be used for specifying that the query is used for testing purposes. The default value is "false"
 
-The named parameters can be seen as internal parameters that can be used in the same way in the configuration file as the WFS request parameters  when the parameters are mapped to the actual stored query parameters. The named parameters are defined with the "named_params"  attribute which contains an array of the _NamedParam_ structures. A typical named parameter definition contains just the name of the parameter and its value definition.
+### debugLevel
 
-The _NamedParam_ structure contains the following attributes:
+This attribute specifies how much debug information is printed into the output. A bigger value means more. The default value is `0`
 
-NamedParam structure
+### id
 
-Name             | Type             | Description
------------------|------------------|-------------
-`name`           | string           | The name of the parameter
-`def`            | scalar\|scalar[] | The definition of the value of scalar parameter or of array parameter items
-`min_size`       | integer          | The lower permitted size of the array. The default value is "0"
-`max_size`       | integer          | The upper permitted size of the array
-`allow_optional` | boolean          | This attribute specifies whether the parameter is optional
-`register`       | boolean          | This attribute specifies whether the parameter is registered as a query handler parameter that  are usually defined in the _HandlerParam_ structure). Current implementation registers it as a string parameter and it is required to map to query string parameters if such mapping is being used. No other types are currently supported. The default value is `false`
-
-### handler_params
-
-As mentioned earlier, usually the query handlers do not directly use the query string values coming in the WFS requests. In practice, the request parameters and the named parameters are mapped to the stored query parameters defined by the "handler_params" attribute, which is defined as the _HandlerParam_ structure. This structure defines all the parameters needed by the query handler in order to execute the requested query.
-
-The main idea of the _HandlerParam_ structure is that it  can contain information that was received in the WFS request as well as some additional information. This additional information can be delivered to the query handler in the same way as the other query parameters. The parameters defined in the _HandlerParam_ structure depends on the query handler used  as  different query handlers use different parameters.
-
-The _HandlerParam_ structure supports two basic parameter types: 1) scalar and 2) array. If the parameter type is "scalar" then the parameter has only one value. If the parameter type is "array" then the parameter value is actually an array of values. Notice that the length of this array might be zero i.e. in this case there are no values in the array. The array index starts from 0. So, the second value has index 1, the third value has index 2, and so on.
-
-The value of a query parameter can be defined as 1) a constant value 2) a value mapped from a WFS request parameter or 3) a value mapped from a named parameter
-
-#### Query parameters with constant values
-
-The simplest way to define the parameters for the query handler is to use constant values. The example below demonstrates how to define query parameters with constant values.
-
-```javascript
-handler_params:
-{
-  beginValue = 100;
-  title = "My string title";
-  sum = 123.45;
-  myIntArray = [1, 2, 3, 4];
-  myStringArray = ["Mon", "Tue", "Wed"];
-  myFloatArray = [1.00, 1.25, 2.00, 2.13];
-};
-```
-
-#### Query parameters mapped from the WFS request parameters
-
-It is possible to define queries which do not need any parameters delivered in the WFS request. For example, we could have a query that returns all the city names in Finland. In this kind of query we can define all required query parameters in the configuration file and no parameters need to be delivered in the request.
-
-The query parameters can be added to the stored query request. For example, we could have a query that returns all the city names in a given country. In this case, the country name / identifier needs to be delivered as a request parameter. In practice, the request parameters are mapped to the query parameters, which are delivered to the correct query handler. The query handler uses these query parameters for executing the query.
-
-The example below demonstrates how the WFS request parameters are mapped to the query parameters by the query handler.
-
-```javascript
-handler_params:
-{
-  myBegin = "${begin}";
-  myEnd = "${end:now}";
-  myWidth = "${width:100}";
-  myHeight = "${height}";
-  myVal = "${val[2]:222}";
-  myArray = "[${val[2]}, ${val [4]}, ${val[7]}]";
-  myDebug = "%{debug}";
-};
-```
-
-The value from WFS request parameter `begin` is set as the value for the query parameter `myBegin`.
-
-If available the value from WFS request parameter `end` is mapped to the query parameter `myEnd`, default value being string `now`.
-
-If available the value from WFS request parameter `width` is mapped to the query parameter `myWidth`, default value being integer`100`.
-
-The value from WFS request parameter `height` is mapped to the query parameter `myHeight`.
-
-The third element (index origin = 0) of the WFS request array parameter `val` is mapped to the query parameter `myVal` and its default value is `222`.
-
-The array elements (indexes = 2, 4, 7) in the WFS request parameter `val` are mapped as values for the query parameter `myArray` array.
-
-The value from WFS request parameter `debug` is mapped to the query parameter `myDebug` without the request parameter name checking.
-
-It is also possible to define a default value for the query parameter. This value is  used if the request does not contain the parameter that was used in the mapping.
-
-When using `$` character, the request parameter _must_ be defined in the configuration file as a request parameter. If the parameter cannot be found then the situation is seen as a fatal configuration error.
-
-Notice that the last parameter mapping uses `%` character instead of `$` character. This means that the _name of the mapped request parameter does not need to be defined as a request parameter in the configuration file_ (See parameter's "attribute"). This makes it possible to use undefined parameters in the WFS request, which might be useful when the stored queries are developed or debugged.
-
-#### Query parameters mapped from the named parameters
-
-The parameter definitions in the _HandlerParam_ structure in the `handler_params` section can also contain references to the _named parameters_ that are defined in the _NamedParam_ structures in the `named_params` section in the configuration file.
-
-```javascript
-named_params :
-(
-{
-  name = "defaultBoundingBox";
-  def = "20.0, 60.0, 30.0, 70.0, EPSG::4326";
-}
-);
-
-handler_params :
-{
-  myBBox = "${bbox > defaultBoundingBox}";
-};
-```
-
-The value of WFS request parameter `bbox` is mapped to the query parameter `myBBox`.
-If the request parameter is missing the value of the named parameter `defaultBoundingBox` is used.
+The unique identifier (id) of the stored query
 
 ### constructor_name
 
-The WFS plugin contains several query handlers that are used to fetch data. Use the appropriate query handler based on the data to be fetched. For example, the query handler that is used for _observation data_ cannot be used for querying _forecast data_. Query handlers are used for different purposes and each query handlers can use different query parameters.
+This attribute defines what data source the SmartMet Server should use, how the data is accessed, how it is processed and how is it formatted in the response.
 
-The **constructor_name** attribute is used to define the query handler object used.
+_This setting's name refers to things in the program's source code.
+It may have a meaning for C++ developers, but it is lacking when viewed as the end user creating new stored queries._ 
+Other terms used describing this setting are _query handler_, _query handler factory_, _factory name_, _factory constructor_, etc. but these cannot be used in the config files.
+
+Select the appropriate value based on the data to be fetched.
+For example, the query handler that is used for weather _observations_ may not be used for weather _forecasts_.
+See each _query handler_'s documentation for some help.
 
 The WFS plugin contains the following query handler factories.
 
-|Factory name | Query data |
-|-------------|------------|
-|[wfs_obs_handler_factory](#wfs_obs_handler_factory)|Observation data.|
-|[wfs_flash_handler_factory](#wfs_flash_handler_factory)|Lightning observation data.|
-|[wfs_stored_aviation_observation_handler_factory](#wfs_stored_aviation_observation_handler_factory)|Aviation observation data.|
-|[wfs_stored_mast_handler_factory](#wfs_stored_mast_handler_factory) |Multi-sensor observation data.|
-|[wfs_stored_air_nuclide_handler_factory](#wfs_stored_air_nuclide_handler_factory)|Air radionuclide activity concentration data.|
-|[wfs_forecast_handler_factory](#wfs_forecast_handler_factory)|Forecast data.|
-|[wfs_stored_qe_download_handler_factory](#wfs_stored_qe_download_handler_factory)|Forecast data downloading (the data source is QEngine).|
-|[wfs_stored_file_handler_factory](#wfs_stored_file_handler_factory)|Forecast data downloading (the data source is query files).|
-|[wfs_stored_grid_handler_factory](#wfs_stored_grid_handler_factory)|Forecast data in grid format.|
-|[wfs_winterweather_probabilities_query_handler_factory](#wfs_winterweather_probabilities_query_handler_factory)|Forecast data for different winter weather conditions.|
-|[wfs_isoline_query_handler_factory](#wfs_isoline_query_handler_factory)|Forecast parameter values of the given geographical area returned as GML isolines.|
-|[wfs_coverage_query_handler_factory](#wfs_coverage_query_handler_factory)|Forecast parameter values of the given geographical area returned as GML isobars.|
-|[wfs_winterweather_coverage_query_handler_factory](#wfs_winterweather_coverage_query_handler_factory)|Forecast for winter weather conditions of the given geographical area returned as GML isobars.|
-|[wfs_stored_geoserver_handler_factory](#wfs_stored_geoserver_handler_factory)|Geographical data downloading.|
-|[wfs_get_data_set_by_id_handler_factory](#wfs_get_data_set_by_id_handler_factory)|Predefined data sets.|
-|[wfs_get_feature_by_id_handler_factory](#wfs_get_feature_by_id_handler_factory)|The mandatory implementation of the "GetFeatureById" stored query defined in the WFS 2.0 standard.|
+Value                                                                                                           | Description
+----------------------------------------------------------------------------------------------------------------|------------------
+[wfs_obs_handler_factory](#wfs_obs_handler_factory)                                                             | Observation data (no lightning, aviation or multi-sensor)
+[wfs_flash_handler_factory](#wfs_flash_handler_factory)                                                         | Lightning observation data
+[wfs_stored_aviation_observation_handler_factory](#wfs_stored_aviation_observation_handler_factory)             | Aviation observation data
+[wfs_stored_mast_handler_factory](#wfs_stored_mast_handler_factory)                                             | Multi-sensor observation data
+[wfs_stored_air_nuclide_handler_factory](#wfs_stored_air_nuclide_handler_factory)                               | Air radionuclide activity concentration data
+[wfs_forecast_handler_factory](#wfs_forecast_handler_factory)                                                   | Forecast data
+[wfs_stored_qe_download_handler_factory](#wfs_stored_qe_download_handler_factory)                               | Forecast data downloading (the data source is QEngine)
+[wfs_stored_file_handler_factory](#wfs_stored_file_handler_factory)                                             | Forecast data downloading (the data source is query files)
+[wfs_stored_grid_handler_factory](#wfs_stored_grid_handler_factory)                                             | Forecast data in grid format
+[wfs_winterweather_probabilities_query_handler_factory](#wfs_winterweather_probabilities_query_handler_factory) | Forecast data for different winter weather conditions
+[wfs_isoline_query_handler_factory](#wfs_isoline_query_handler_factory)                                         | Forecast parameter values of the given geographical area returned as GML isolines
+[wfs_coverage_query_handler_factory](#wfs_coverage_query_handler_factory)                                       | Forecast parameter values of the given geographical area returned as GML isobars
+[wfs_winterweather_coverage_query_handler_factory](#wfs_winterweather_coverage_query_handler_factory)           | Forecast for winter weather conditions of the given geographical area returned as GML isobars
+[wfs_stored_geoserver_handler_factory](#wfs_stored_geoserver_handler_factory)                                   | Geographical data downloading
+[wfs_get_data_set_by_id_handler_factory](#wfs_get_data_set_by_id_handler_factory)                               | Predefined data sets
+[wfs_get_feature_by_id_handler_factory](#wfs_get_feature_by_id_handler_factory)                                 | The mandatory implementation of the "GetFeatureById" stored query defined in the WFS 2.0 standard
 
 #### wfs_obs_handler_factory
 
-Query handler: Observation data
+This query handler is responsible for queries that are used to fetch the meteorological observation data from SmartMet Server's ObsEngine module.
 
-This query handler is responsible for queries that are used to fetch the meteorological observation data from the ObsEngine module. The observation data is usually fetched over the given time interval from the given geographical area or from the given observation stations.
+The observation data is _usually_ fetched over the given time interval from the given geographical area or from the given observation stations.
 
-The following table contains the attributes used on the top level of the query configuration file.
+Following new top level attributes need to be (or can be?) defined on the top level of the query configuration file.
 
-Top level configuration parameters
+Attribute name      | Type    | Description
+--------------------|---------|--------------
+maxHours            | double  | Limit total length of requested time interval to this many hours. The default value is `168` (7 days). This parameter is only valid, if the `storedQueryRestrictions` parameter is set to `true` in the WFS Plugin configuration file (see [Configuring the WFS Pugin](Configuring-the-WFS-Plugin))
+maxStationCount     | integer | Limit the number of requested observation stations. The default value "0" means unlimited. This parameter is only valid, if the `storedQueryRestrictions` parameter is set to `true` in the WFS Plugin configuration file (see [Configuring the WFS Pugin](Configuring-the-WFS-Plugin)). Also this parameter is only valid, if the request contains `bbox` (bounding box) setting. _A `ProcessingError` exception is returned if the actual count exceeds the given limit_
+separateGroups      | boolean | Group results by observation station (in the XML response). The default value is `false` [How are these grouped then???]
+supportQCParameters | boolean | Allow `qc_` prefixed names in the `meteoParameters` array (see below table). [Please explain, in what situation does it make sense for this to be denied or allowed? Why are some parameters prefixed like that? Are there other prefixes?]
 
-|Name  | Type | Description |
-|------|------|--------------|
-|constructor_name|string|The value of this attribute must be "wfs_obs_handler_factory".|
-|maxHours|double|The maximum allowed length of the requested time interval expressed in hours. The default value is "168" (7 days). This parameter is not valid, if the "storedQueryRestrictions" parameter is set to "false" in the WFS Plugin configuration file.|
-|maxStationCount|integer|The maximum allowed number of the requested observation stations. This number is currently checked for bounding boxes only. The "ProcessingError" exception report is returned if the actual count exceeds the given limit. The default value "0" means unlimited. The default value is also used, if the "storedQueryRestrictions" parameter is set to "false" in the WFS Plugin configuration file.|
-|separateGroups|boolean|The parameter defines whether the returned observation records should be grouped (in the XML response) by the observation stations. The default value is "false".|
-|supportQCParameters|boolean|The parameters defines whether the query handler should allow "qc_" prefixed name in the "meteoParameters" array.|
+`handler_params` attributes regarding the requested time period.
 
-The following table contains the attributes used inside the  _HandlerParam_ structure.
+Name      | Type      | Description
+----------|-----------|-------------
+beginTime | time      | start time of the requested time period
+endTime   | time      | end time of the requested time period
+timeStep  | integer   | Interval length between the requested observations in minutes
+hours     | integer[] | requested times expressed in the list of hours (for example “12,13,18,19”)
+weekDays  | integer[] | requested times expressed in the list of weekdays
 
-HandlerParam structure
+`handler_params` attributes regarding the requested geographical location/area
 
-|Name  | Type | Description |
-|------|------|--------------|
-|**Requested time period** |||
-|beginTime| time|The start time of the requested time period.|
-|endTime| time|The end time of the requested time period.|
-|timeStep| integer|The time interval between the requested observations expressed in minutes.|
-|hours| integer[]|The requested times expressed in the list of hours (for example “12,13,18,19”).|
-|weekDays| integer[]|The requested times expressed in the list of weekdays.|
-|**Requested geographical location / area**|||
-|places| string[]|The geographical location(s) expressed by an array of location names.|
-|latlons| double[]|The geographical location(s) expressed by an array of latitude-longitude pairs.|
-|geoids| integer[]|The geographical location(s) expressed by an array of geoids. |
-|wmos| integer[]|An array of observation station WMO identifiers.|
-|fmisids| integer[]|An array of observation station FMISID identifiers.|
-|keyword| string[]|The geographical location(s) expressed by an array of keywords.|
-|keyword_overwritable| boolean|The default values listed in the "keyword" parameter can be overwritten by using the location related input parameters only if the value of this parameter is "true".|
-|boundingBox| double[]|The geographical location / area expressed by the bounding box coordinates. |
-|maxDistance| double|The maximum search distance of the observation stations from the given geographical  location(s).|
-|lpnns| integer[]|An array of observation station LPNN identifiers.|
-|stationType| string|The type of the observation station (defined in the ObsEngine configuration).|
-|numOfStations| integer|The maximum number of the observation stations returned around the given geographical location (inside the radius of "maxDistance"). |
-|**Requested data**|||
-|meteoParameters| string[]|An array of fields whose values should be returned in the response.|
-|crs| string|The coordinate projection used in the response.|
-|timeZone| string|The time zone used in the response.|
-|locale| string|The value of the "Locale" (for example fi_FI.utf8). |
-|precision| integer|The precision (= number of decimals) of the requested numeric fields.|
-|missingValue| double|The value that is returned when the value of the requested numeric field is missing.|
-|missingText| string|The value that is returned when the value of the requested field is missing.|
-|maxEpochs| integer|The maximum number of time epochs that can be returned. If the estimated number before query is larger than the specified one then the query is aborted. This parameter is not valid if the "storedQueryRestrictions" parameter is set to "false" in the WFS Plugin configuration file.|
-|qualityInfo| string|The quality code information of the measured values will be included in the response if the parameter value is "on".|
+Name                 | Type      | Description
+---------------------|-----------|--------------
+places               | string[]  | Array of names for location of observations
+latlons              | double[]  | Array of latitude-longitude pairs for location of observations
+geoids               | integer[] | Array of geoids for location of observations
+wmos                 | integer[] | An array of observation station WMO identifiers
+fmisids              | integer[] | An array of observation station FMISID identifiers
+keyword              | string[]  | The geographical location(s) expressed by an array of keywords
+keyword_overwritable | boolean   | The default values listed in the "keyword" parameter can be overwritten by using the location related input parameters only if the value of this parameter is true"
+boundingBox          | double[]  | The geographical location / area expressed by the bounding box coordinates
+maxDistance          | double    | The maximum search distance of the observation stations from the given geographical location(s)
+lpnns                | integer[] | An array of observation station LPNN identifiers
+stationType          | string    | The type of the observation station (defined in the ObsEngine configuration)
+numOfStations        | integer   | The maximum number of the observation stations returned around the given geographical location (inside the radius of "maxDistance")
+
+`handler_params` attributes regarding the requested data
+
+Name  | Type | Description |
+------|------|--------------|
+meteoParameters | string[] | array of fields whose values should be returned in the response.|
+crs             | string   | coordinate projection used in the response.|
+timeZone        | string   | time zone used in the response.|
+locale          | string   | value of the "Locale" (for example fi_FI.utf8). |
+precision       | integer  | precision (= number of decimals) of the requested numeric fields.|
+missingValue    | double   | value that is returned when the value of the requested numeric field is missing.|
+missingText     | string   | value that is returned when the value of the requested field is missing.|
+maxEpochs       | integer  | maximum number of time epochs that can be returned. If the estimated number before query is larger than the specified one then the query is aborted. This parameter is not alid if the "storedQueryRestrictions" parameter is set to "false" in the WFS Plugin configuration file.|
+qualityInfo     | string   | quality code information of the measured values will be included in the response if the parameter value is "on".|
 
 #### wfs_flash_handler_factory
 
@@ -1136,3 +1010,185 @@ HandlerParam structure
 |------|------|--------------|
 |**Requested data** |||
 |feature_id|string|The feature identifier of the requested feature.|
+
+
+### title
+
+The title of the stored query. The title can be expressed in several languages
+
+### abstract
+
+A more detailed description of the stored query. The description can be written in several languages
+
+### template
+
+A [CTPP](http://ctpp.havoc.ru/en/)  template used by the stored query handler
+
+### defaultLanguage
+
+The default language to be used in descriptions. Notice that this attribute is mandatory if string translations are required. The default value is "eng"
+
+### expiresSeconds
+
+The query expiration time in seconds. The default value is `60`
+
+The query should return a response within this time. If there are multiple stored queries in the request then the smallest value is used.
+
+### parameters
+
+The WFS request's _query string fields_ are defined with the `parameters` attribute. It contains an array of the _Param_ structure definitions. 
+
+Include a _Param_ structure for every parameter (query string field) that can be given in the WFS request for a stored query.
+
+The following table contains a list of attributes that are supported by the _Param_ structure.
+
+Name            | Type                 |  Description
+----------------|----------------------|-------------------
+`name`          | string               | Field in the WFS query string eg. the parameter. The name comparison is case insensitive
+`title`         | object               | Translated, human readable names for the parameter
+`abstract`      | object               | Translated, detailed descriptions of the parameter, including default value and/or limits.
+`xmlType`       | string               | Namespaced data type of the parameter used when the request is in the XML format. _See table below for allowed values_
+`type`          | string               | The parameter type description [The what now?]
+`minOccurs`     | unsigned integer     | The minimum number of the occurrences that are required for the parameter _[What occurrences and where?]_. The default value is `0`
+`maxOccurs`     | unsigned integer     | The maximum number of the occurrences that are required for the parameter [Again, what and where?]. The default value is `1`
+`lowerLimit`    | as specified by type | The lowest value allowed for the parameter. If the value in the request is lower than the specified value then the parameter value is rejected
+`upperLimit`    | as specified by type | The highest value allowed for the parameter. If the value in the request is higher than the specified value then the parameter value is rejected
+`conflictsWith` | string[]             | ~~The minimum number of the occurrences that are required for the parameter. The default value is "0"~~ [ed. This can't be right]
+
+Possible values for `xmlType`
+
+Value                    | Description
+-------------------------|------------
+`xsi:byte`               | -128 .. 127
+`xsi:short`              | -32768 ..32767
+`xsi:int`                |  -2147483648 .. 2147483647
+`xsi:long`               | -9223372036854775808 .. 9223372036854775807
+`xsi:integer`            | -9223372036854775808 .. 9223372036854775807
+`xsi:unsignedByte`       | 0 .. 255
+`xsi:unsignedShort`      |  0 .. 65535
+`xsi:unsignedInt`        | 0 .. 4294967295
+`xsi:unsignedLong`       | 0 .. 18446744073709551615
+`xsi:unsignedInteger`    | 0 .. 18446744073709551615
+`xsi:negativeInteger`    | -9223372036854775808 .. -1
+`xsi:nonNegativeInteger` | 0 .. 18446744073709551615
+`xsi:nonPositiveInteger` | -9223372036854775808 .. 0
+`xsi:positiveInteger`    | 0 .. 18446744073709551615
+`xsi:float`              | ???
+`xsi:double`             | ???
+`xsi:dateTime`           | ISO time format
+`gml:NameList`           | A space separated list of names
+`gml:doubleList`         | A space separated list of of floating point values
+`gml:integerList`        | A space separated list of integer values
+`gml:pos`                | gml:DirectPositionType
+`gml:integerList`        | A space separated list of integer values
+`gml:pos`                | gml:DirectPositionType
+`gml:Envelope`           | gml:EnvelopeType
+`xsi:language`           | A language code
+
+Notice that the query handlers do not usually use the WFS request parameters directly when executing  a query. The WFS request parameters must be first mapped to the stored query parameters defined in the _HandlerParam_ structure. So, instead of using the WFS request parameters directly the stored query handler uses the parameters defined in the _HandlerParam_ structure.
+
+### named_params
+
+The named parameters can be seen as internal parameters that can be used in the same way in the configuration file as the WFS request parameters  when the parameters are mapped to the actual stored query parameters. The named parameters are defined with the "named_params"  attribute which contains an array of the _NamedParam_ structures. A typical named parameter definition contains just the name of the parameter and its value definition.
+
+The _NamedParam_ structure contains the following attributes:
+
+NamedParam structure
+
+Name             | Type             | Description
+-----------------|------------------|-------------
+`name`           | string           | The name of the parameter
+`def`            | scalar\|scalar[] | The definition of the value of scalar parameter or of array parameter items
+`min_size`       | integer          | The lower permitted size of the array. The default value is "0"
+`max_size`       | integer          | The upper permitted size of the array
+`allow_optional` | boolean          | This attribute specifies whether the parameter is optional
+`register`       | boolean          | This attribute specifies whether the parameter is registered as a query handler parameter that  are usually defined in the _HandlerParam_ structure). Current implementation registers it as a string parameter and it is required to map to query string parameters if such mapping is being used. No other types are currently supported. The default value is `false`
+
+### handler_params
+
+Usually the query handlers (defined in [constructor_name](#constructor_name)) do not directly use the query string values coming in the WFS requests. The parameters from WFS request and the named parameters are mapped to the stored query parameters defined by the `handler_params` attribute, which is defined as the _HandlerParam_ structure. This structure defines all the parameters needed by the query handler in order to execute the requested query.
+
+The main idea of the _HandlerParam_ structure is that it  can contain information that was received in the WFS request as well as some additional information. This additional information can be delivered to the query handler in the same way as the other query parameters. The parameters defined in the _HandlerParam_ structure depends on the query handler used  as  different query handlers use different parameters.
+
+The _HandlerParam_ structure supports two basic parameter types: 1) scalar and 2) array. If the parameter type is "scalar" then the parameter has only one value. If the parameter type is "array" then the parameter value is actually an array of values. Notice that the length of this array might be zero i.e. in this case there are no values in the array. The array index starts from 0. So, the second value has index 1, the third value has index 2, and so on.
+
+The value of a query parameter can be defined as 1) a constant value 2) a value mapped from a WFS request parameter or 3) a value mapped from a named parameter
+
+#### Query parameters with constant values
+
+The simplest way to define the parameters for the query handler is to use constant values. The example below demonstrates how to define query parameters with constant values.
+
+```javascript
+handler_params:
+{
+  beginValue = 100;
+  title = "My string title";
+  sum = 123.45;
+  myIntArray = [1, 2, 3, 4];
+  myStringArray = ["Mon", "Tue", "Wed"];
+  myFloatArray = [1.00, 1.25, 2.00, 2.13];
+};
+```
+
+#### Query parameters mapped from the WFS request parameters
+
+It is possible to define queries which do not need any parameters delivered in the WFS request. For example, we could have a query that returns all the city names in Finland. In this kind of query we can define all required query parameters in the configuration file and no parameters need to be delivered in the request.
+
+The query parameters can be added to the stored query request. For example, we could have a query that returns all the city names in a given country. In this case, the country name / identifier needs to be delivered as a request parameter. In practice, the request parameters are mapped to the query parameters, which are delivered to the correct query handler. The query handler uses these query parameters for executing the query.
+
+The example below demonstrates how the WFS request parameters are mapped to the query parameters by the query handler.
+
+```javascript
+handler_params:
+{
+  myBegin = "${begin}";
+  myEnd = "${end:now}";
+  myWidth = "${width:100}";
+  myHeight = "${height}";
+  myVal = "${val[2]:222}";
+  myArray = "[${val[2]}, ${val [4]}, ${val[7]}]";
+  myDebug = "%{debug}";
+};
+```
+
+The value from WFS request parameter `begin` is set as the value for the query parameter `myBegin`.
+
+If available the value from WFS request parameter `end` is mapped to the query parameter `myEnd`, default value being string `now`.
+
+If available the value from WFS request parameter `width` is mapped to the query parameter `myWidth`, default value being integer`100`.
+
+The value from WFS request parameter `height` is mapped to the query parameter `myHeight`.
+
+The third element (index origin = 0) of the WFS request array parameter `val` is mapped to the query parameter `myVal` and its default value is `222`.
+
+The array elements (indexes = 2, 4, 7) in the WFS request parameter `val` are mapped as values for the query parameter `myArray` array.
+
+The value from WFS request parameter `debug` is mapped to the query parameter `myDebug` without the request parameter name checking.
+
+It is also possible to define a default value for the query parameter. This value is  used if the request does not contain the parameter that was used in the mapping.
+
+When using `$` character, the request parameter _must_ be defined in the configuration file as a request parameter. If the parameter cannot be found then the situation is seen as a fatal configuration error.
+
+Notice that the last parameter mapping uses `%` character instead of `$` character. This means that the _name of the mapped request parameter does not need to be defined as a request parameter in the configuration file_ (See parameter's "attribute"). This makes it possible to use undefined parameters in the WFS request, which might be useful when the stored queries are developed or debugged.
+
+#### Query parameters mapped from the named_params
+
+The parameter definitions in the _HandlerParam_ structure in the `handler_params` section can also contain references to the _named parameters_ that are defined in the _NamedParam_ structures in the `named_params` section in the configuration file.
+
+```javascript
+named_params :
+(
+{
+  name = "defaultBoundingBox";
+  def = "20.0, 60.0, 30.0, 70.0, EPSG::4326";
+}
+);
+
+handler_params :
+{
+  myBBox = "${bbox > defaultBoundingBox}";
+};
+```
+
+The value of WFS request parameter `bbox` is mapped to the query parameter `myBBox`.
+If the request parameter is missing the value of the named parameter `defaultBoundingBox` is used.
