@@ -568,7 +568,7 @@ Name     | Type     | Description
 `name`   | string   | The name of the data field used for the contours (e.g. `Pressure`)
 `unit`   | string   | The unit of the contour (e.g. `hPa`)
 `id`     | integer  | The identification number of the data field in the source data files
-`limits` | double[] | An array of comma separated value ranges which are used in the contours. The value ranges are expressed as comma separated value pairs. For example, two ranges `1.05` to `3` and `4` to `7.85` are expressed with the array `[1.05,3,4,7.85]`.
+`limits` | double[] | An array of comma separated value ranges which are used in the contours. The value ranges are expressed as comma separated value pairs. For example, two ranges: from `1.05` to `3` and from `4` to `7.85` would be expressed with an array `[1.05,3,4,7.85]`.
 
 The attributes for the _HandlerParam_ structure (for `handler_params` settings) for this query handler.
 Some of the attributes are mutually exclusive and not all of them can of should be defined at the same time.
