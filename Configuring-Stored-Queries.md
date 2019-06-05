@@ -4,9 +4,12 @@ Each stored query requires its own configuration file that contains all the nece
 
 * [Example of a Stored Query File](#example-of-a-stored-query-file)
 * [Configuration File Attributes](#configuration-file-attributes)
-  * [parameters](#parameters)
-  * [named_params](#named_params)
-  * [handler_params](#handler_params)
+  * [disabled](#disabled)
+  * [hidden](#hidden)
+  * [demo](#demo)
+  * [test](#test)
+  * [debugLevel](#debugLevel)
+  * [id](#id)
   * [constructor_name](#constructor_name)
     * [wfs_obs_handler_factory](#wfs_obs_handler_factory)
     * [wfs_flash_handler_factory](#wfs_flash_handler_factory)
@@ -24,6 +27,14 @@ Each stored query requires its own configuration file that contains all the nece
     * [wfs_stored_geoserver_handler_factory](#wfs_stored_geoserver_handler_factory)
     * [wfs_get_data_set_by_id_handler_factory](#wfs_get_data_set_by_id_handler_factory)
     * [wfs_get_feature_by_id_handler_factory](#wfs_get_feature_by_id_handler_factory)
+  * [title](#title)
+  * [abstract](#abstract)
+  * [template](#template)
+  * [defaultLanguage](#defaultLanguage)
+  * [expiresSeconds](#expiresSeconds)
+  * [parameters](#parameters)
+  * [named_params](#named_params)
+  * [handler_params](#handler_params)
 
 ## Example of a Stored Query File
 
