@@ -258,9 +258,9 @@ wfs_coverage_query_handler_factory                     | Forecast parameter valu
 wfs_winterweather_coverage_query_handler_factory       | Forecast for winter weather conditions of the given geographical area returned as GML isobars
 wfs_stored_geoserver_handler_factory                   | Geographical data downloading
 wfs_get_data_set_by_id_handler_factory                 | Predefined data sets
-[wfs_get_feature_by_id_handler_factory](Configuring-Query-Handler-for-a-Stored-Queries#wfs_get_feature_by_id_handler_factory)                  | The mandatory implementation of the "GetFeatureById" stored query defined in the WFS 2.0 standard
+[wfs_get_feature_by_id_handler_factory](Configuring-Query-Handler-for-a-Stored-Query#wfs_get_feature_by_id_handler_factory)                  | The mandatory implementation of the "GetFeatureById" stored query defined in the WFS 2.0 standard
 
-See page [Configuring Query Handler for a Stored Query](Configuring-Query-Handler-for-a-Stored-Queries) for details for each value.
+See page [Configuring Query Handler for a Stored Query](Configuring-Query-Handler-for-a-Stored-Query) for details for each value.
 
 ### title
 
