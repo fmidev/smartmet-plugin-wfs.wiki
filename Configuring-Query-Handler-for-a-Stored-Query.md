@@ -582,15 +582,7 @@ Name                   | Type      | Description
 `startStep`            | integer   | The index number of the first selected time step since the start time
 `hours`                | integer[] | Request data only for exact hours of day (_HH_) (for example `12,13,18,19`)
 `times`                | integer[] | Request data only for exact times of day (_HHMM_) (for example `1200,1230,1300,1330`)
-`places`               | string[]  | Array of names for geographical location(s)
-`latlons`              | double[]  | The geographical location(s) expressed by an array of latitude-longitude pairs
-`geoids`               | integer[] | The geographical location(s) expressed by an array of geoids
-`keyword`              | string[]  | The geographical location(s) expressed by an array of keywords
-`keyword_overwritable` | boolean   | The default values listed in the "keyword" parameter can be overwritten by using the location related input parameters only if the value of this parameter is "true"
-`wmos`                 | integer[] | An array of observation station WMO identifiers
-`fmisids`              | integer[] | An array of observation station FMISID identifiers
 `boundingBox`          | double[]  | The geographical location / area expressed by the bounding box coordinates
-`maxDistance`          | double    | The maximum data search distance from the given geographical location(s)
 `producer`             | string[]  | An array of the data producer names
 `originTime`           | time      | The origin time of the weather models that should be used. This might be omitted in the query
 `crs`                  | string    | The coordinate projection used in the response
