@@ -272,7 +272,7 @@ The query should return a response within this time. If there are multiple store
 
 The WFS request's _query string fields_ are defined with the `parameters` attribute. It contains an array of the _Param_ structure definitions. 
 
-Include a _Param_ structure for every parameter (query string field) that can be given in the WFS request for a stored query.
+Include a _Param_ structure for every parameter (query string field) that can be given in the WFS request for a stored query. Notice that the query handlers do not usually use the WFS request parameters directly when executing  a query. The WFS request parameters must be first mapped to the stored query parameters defined in [handler_params](#handler_params).
 
 The following table contains a list of attributes that are supported by the _Param_ structure.
 
@@ -319,15 +319,38 @@ Value                    | Description
 `gml:Envelope`           | gml:EnvelopeType
 `xsi:language`           | A language code
 
-Notice that the query handlers do not usually use the WFS request parameters directly when executing  a query. The WFS request parameters must be first mapped to the stored query parameters defined in the _HandlerParam_ structure. So, instead of using the WFS request parameters directly the stored query handler uses the parameters defined in the _HandlerParam_ structure.
-
 ### named_params
 
-The named parameters can be seen as internal parameters that can be used in the same way in the configuration file as the WFS request parameters  when the parameters are mapped to the actual stored query parameters. The named parameters are defined with the "named_params"  attribute which contains an array of the _NamedParam_ structures. A typical named parameter definition contains just the name of the parameter and its value definition.
+The `named_params` can be used to define items that can be used in `handler_params` as default values.
+
+In the following example Temperature, WindDirection and WindSpeedMS are defined. Should the WFS request contain no value for `parameters` the default values from `named_params` would be used in the `handler_params`.
+
+```text
+named_params = (
+  {
+    name = "defaultThings";
+    def = ["Temperature","WindDirection","WindSpeedMS"];
+  }
+);
+
+parameters:
+(
+{
+  name = "thingsFromURL";
+  xmlType = "NameList";
+  type = "string[1..99]";
+}
+);
+
+handler_params:
+{
+  param = ["${thingsFromURL > defaultThings}"]
+}
+```
+
+When `parameters` attribute defines items available in WFS request and `handler_params` attribute defines what is passed on to the Query Handler, the `named_params` stands in between those two. The `named_params` can be used in the same way in the configuration file as `parameters` when mapped to the actual Query Handler in `handler_params`. The named parameters are defined with the `named_params` attribute which contains an array of the _NamedParam_ structures. A typical named parameter definition contains just the name of the parameter and its value definition.
 
 The _NamedParam_ structure contains the following attributes:
-
-NamedParam structure
 
 Name             | Type             | Description
 -----------------|------------------|-------------
@@ -413,6 +436,8 @@ Notice that the last parameter mapping uses `%` character instead of `$` charact
 
 The parameter definitions in the _HandlerParam_ structure in the `handler_params` section can also contain references to the _named parameters_ that are defined in the _NamedParam_ structures in the `named_params` section in the configuration file.
 
+Use character `>` for referring to a `named_params` item.
+
 ```javascript
 named_params :
 (
@@ -429,4 +454,4 @@ handler_params :
 ```
 
 The value of WFS request parameter `bbox` is mapped to the query parameter `myBBox`.
-If the request parameter is missing the value of the named parameter `defaultBoundingBox` is used.
+If the `bbox`is not defined in the WFS request the value of `defaultBoundingBox` is used.
