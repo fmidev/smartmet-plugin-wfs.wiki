@@ -13,34 +13,31 @@ Note: this documentation describes the configuration of WFS plugin and further d
 
 The main configuration file is by default named as `smartmet.conf` (configuration may vary depending on installation). In this configuration file is defined which plugins and engines are in use and which configuration files these plugins and engines are using.
 
-In order to use the WFS plugin edit SmartMet Servvers main configuration file as follows.
+In order to use the WFS plugin edit SmartMet Server's main configuration file as follows.
 
-Add `wfs` entry `plugins` attribute
+Add required engines in the `engines` attribute. 
 
-```javascript
-plugins = [
-  "wfs"
-]
-```
+Notice that the `geonames` entry must be before the `observation` entry because of some linking reasons such as ObsEngine uses GeoEngine's functions.
 
-Add required engines QEngine, GeoEngine, ObsEngine, GIS and Contour in the `engines` attribute. Notice that the `geoengine` entry must be before the `obsengine` entry because of some linking reasons such as ObsEngine uses GeoEngine's functions. These engines must also be installed on the system.
+These engines must also be installed on the system.
 
 ```javascript
-engines = [
-  "qengine",
-  "geoengine",
-  "obsengine",
-  "gis",
-  "contour"
-]
+engines = {
+    querydata: {configfile = "engines/querydata.conf";};
+    geoengine: {geonames = "engines/geonames.conf";};
+    observation: {configfile = "engines/observation.conf";};
+    gis: {configfile = "engines/gis.conf";};
+    contour: {configfile = "engines/contour.conf";};
+};
 ```
 
 Add a dedicated configuration entry for the WFS plugin in the main configuration file `smartmet.conf` and define file path of the WFS plugin configuration file.
 
 ```javascript
-wfs
-{
-  configfile = "/etc/smartmet/plugins/wfs.conf"
+plugins: {
+    wfs: {
+        configfile = "plugins/wfs.conf";
+    };
 }
 ```
 
