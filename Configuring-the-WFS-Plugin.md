@@ -17,7 +17,7 @@ In order to use the WFS plugin edit SmartMet Server's main configuration file as
 
 Add required engines in the `engines` attribute. 
 
-Notice that the `geonames` entry must be before the `observation` entry because of some linking reasons such as ObsEngine uses GeoEngine's functions.
+Notice that the `geoengine` entry must be before the `observation` entry because of some linking reasons such as `observation` uses `geoengine`'s functions.
 
 These engines must also be installed on the system.
 
