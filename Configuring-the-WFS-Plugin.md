@@ -15,7 +15,7 @@ The main configuration file is by default named as `smartmet.conf` (configuratio
 
 In order to use the WFS plugin edit SmartMet Server's main configuration file as follows.
 
-Add required engines in the `engines` attribute. 
+Add required engines in the `engines` attribute. Required engines can be checked from the `.spec` file in source-code.
 
 Notice that the `geoengine` entry must be before the `observation` entry because of some linking reasons such as `observation` uses `geoengine`'s functions.
 
