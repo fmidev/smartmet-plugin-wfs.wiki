@@ -259,14 +259,17 @@ A more detailed description of the stored query. The description can be written 
 
 TODO: Explain _why_ is this required and _how_ does it affect when using the stored query.
 
-A [CTPP](http://ctpp.havoc.ru/en/)  template used by the stored query handler
+A [CTPP](http://ctpp.havoc.ru/en/)  template used by the stored query handler.
 
-TODO: Available values and their description:
+Possible values are filenames in `/etc/smartmet/plugins/wfs/templates`
+
+Available values and their description:
 
 Value                            | Description
 ---------------------------------|-------------------------------------------------
-`something`                      | How does this affect the stored query's behavior? Why would somebody use it?
-`something_else`                 | How does this affect the stored query's behavior? Why would somebody use it?
+`something`                      | TODO: How does this affect the stored query's behavior? Why would somebody use it?
+`something_else`                 | TODO: How does this affect the stored query's behavior? Why would somebody use it?
+`etc`                            | ...
 
 ### defaultLanguage
 
