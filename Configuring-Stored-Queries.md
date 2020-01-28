@@ -259,6 +259,15 @@ A more detailed description of the stored query. The description can be written 
 
 A [CTPP](http://ctpp.havoc.ru/en/)  template used by the stored query handler
 
+This one, again, has something to do with the source code. Maybe.
+
+Available values and their description TBA:
+
+Value                            | Description
+---------------------------------|-------------------------------------------------
+`something`                      | How does this affect the stored query's behavior? Why would somebody use it?
+`something_else`                 | How does this affect the stored query's behavior? Why would somebody use it?
+
 ### defaultLanguage
 
 The default language to be used in descriptions. Notice that this attribute is mandatory if string translations are required. The default value is "eng"
