@@ -175,7 +175,7 @@ Name                                    | Type           | Description
 [demo](#demo)                           | boolean        | Stored query is used for demo purposes. The default value is "false"
 [test](#test)                           | boolean        | This attribute can be used for specifying that the query is used for testing purposes. The default value is "false"
 [debugLevel](#debugLevel)               | integer        | This attribute specifies how much debug information is printed into the output. A bigger value means more. The default value is "0"
-[id](#id)                               | string         | The unique identifier (id) of the stored query
+[id](#id)                               | string         | The unique identifier (id) of the stored query. The identifier must match the configuration filename (without the suffix)
 [constructor_name](#constructor_name)   | string         | The symbolic name of the object factory that is used for creating the query handler object
 [title](#title)                         | object         | The title of the stored query. The title can be expressed in several languages
 [abstract](#abstract)                   | object         | A more detailed description of the stored query. The description can be written in several languages
