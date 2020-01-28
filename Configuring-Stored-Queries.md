@@ -257,11 +257,11 @@ A more detailed description of the stored query. The description can be written 
 
 ### template
 
+TODO: Explain _why_ is this required and _how_ does it affect when using the stored query.
+
 A [CTPP](http://ctpp.havoc.ru/en/)  template used by the stored query handler
 
-This one, again, has something to do with the source code. Maybe.
-
-Available values and their description TBA:
+TODO: Available values and their description:
 
 Value                            | Description
 ---------------------------------|-------------------------------------------------
