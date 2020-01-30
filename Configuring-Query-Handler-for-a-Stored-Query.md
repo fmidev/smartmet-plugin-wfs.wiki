@@ -259,8 +259,6 @@ HandlerParam structure
 |places| string[]|The geographical location(s) expressed by an array of location names.|
 |latlons| double[]|The geographical location(s) expressed by an array of latitude-longitude pairs.|
 |geoids| integer[]|The geographical location(s) expressed by an array of geoids.|
-|wmos| integer[]|An array of observation station WMO identifiers.|
-|fmisids| integer[]|An array of observation station FMISID identifiers.|
 |keyword | string[]|The geographical location(s) expressed by an array of keywords.|
 |keyword_overwritable| boolean|The default values listed in the "keyword" parameter can be overwritten by using the location related input parameters only if the value of this parameter is "true".|
 |maxDistance| double|The maximum data search distance from the given geographical location(s).|
