@@ -118,7 +118,7 @@ Plugin's configuration file
 | Attribute                       | Type     | Description  |
 |---------------------------------|----------|--------------|
 | `url`                           | string   | The URL (or actually the URL path) of the plugin (for example `/wfs`).|
-| `languages`                     | string[] | An array of the supported languages ("eng", "fin", "swe", etc.). The first language in the array is used as the default language. At least 1 language must be specified.|
+| `languages`                     | string[] | An array of the supported languages ("eng", "fin", "swe", etc.). The first language in the array is used as the default language. At least 1 language must be specified. Language can be changed by adding its name to URL after the plugin name so that `http://smartmet/wfs?` becomes for example `http://smartmet/wfs/swe?` |
 | `storedQueryConfigDirs`         | string[] | An array of directories where the stored query configuration files are searched. All "*.conf" files in these directories are read and interpreted as a stored query configuration. If these configuration files contains errors (parsing fails, mandatory parameters are missing, etc.) then the SmartMet server does not start.|
 | `storedQueryTemplateDir`        | string   | The directory where the [CTPP](http://ctpp.havoc.ru/en/) templates are searched. This directory is used for looking up the CTPP template files when the relative path of the template files is specified.|
 | `storedQueryRestrictions`       | boolean  | This attribute defines whether the stored query restrictions (e.g. check time interval, max stations in result) should be used. The default is true.|
