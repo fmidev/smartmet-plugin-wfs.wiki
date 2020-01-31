@@ -295,7 +295,7 @@ Name            | Type                 |  Description
 `title`         | object               | Translated, human readable names for the parameter
 `abstract`      | object               | Translated, detailed descriptions of the parameter, including default value and/or limits.
 `xmlType`       | string               | Namespaced data type of the parameter used when the request is in the XML format. _See table below for allowed values_
-`type`          | string               | The parameter type description [The what now?]
+`type`          | string               | Defines how the parameter in handled by the plugin. Can be defined as an array or a single values.
 `minOccurs`     | unsigned integer     | The minimum number of the occurrences that are required for the parameter _[What occurrences and where?]_. The default value is `0`
 `maxOccurs`     | unsigned integer     | The maximum number of the occurrences that are required for the parameter [Again, what and where?]. The default value is `1`
 `lowerLimit`    | as specified by type | The lowest value allowed for the parameter. If the value in the request is lower than the specified value then the parameter value is rejected
@@ -306,31 +306,71 @@ Possible values for `xmlType`
 
 Value                    | Description
 -------------------------|------------
+`gml:doubleList`         | A space separated list of of floating point values
+`gml:Envelope`           | gml:EnvelopeType
+`gml:NameList`           | A space separated list of names
+`gml:integerList`        | A space separated list of integer values
+`gml:pos`                | gml:DirectPositionType
 `xsi:byte`               | -128 .. 127
-`xsi:short`              | -32768 ..32767
-`xsi:int`                |  -2147483648 .. 2147483647
-`xsi:long`               | -9223372036854775808 .. 9223372036854775807
+`xsi:dateTime`           | ISO time format
+`xsi:double`             | ???
+`xsi:float`              | ???
+`xsi:int`                | -2147483648 .. 2147483647
 `xsi:integer`            | -9223372036854775808 .. 9223372036854775807
-`xsi:unsignedByte`       | 0 .. 255
-`xsi:unsignedShort`      |  0 .. 65535
-`xsi:unsignedInt`        | 0 .. 4294967295
-`xsi:unsignedLong`       | 0 .. 18446744073709551615
-`xsi:unsignedInteger`    | 0 .. 18446744073709551615
+`xsi:language`           | A language code
+`xsi:long`               | -9223372036854775808 .. 9223372036854775807
 `xsi:negativeInteger`    | -9223372036854775808 .. -1
 `xsi:nonNegativeInteger` | 0 .. 18446744073709551615
 `xsi:nonPositiveInteger` | -9223372036854775808 .. 0
 `xsi:positiveInteger`    | 0 .. 18446744073709551615
-`xsi:float`              | ???
-`xsi:double`             | ???
-`xsi:dateTime`           | ISO time format
-`gml:NameList`           | A space separated list of names
-`gml:doubleList`         | A space separated list of of floating point values
-`gml:integerList`        | A space separated list of integer values
-`gml:pos`                | gml:DirectPositionType
-`gml:integerList`        | A space separated list of integer values
-`gml:pos`                | gml:DirectPositionType
-`gml:Envelope`           | gml:EnvelopeType
-`xsi:language`           | A language code
+`xsi:short`              | -32768 ..32767
+`xsi:string`             | ???
+`xsi:unsignedByte`       | 0 .. 255
+`xsi:unsignedInt`        | 0 .. 4294967295
+`xsi:unsignedInteger`    | 0 .. 18446744073709551615
+`xsi:unsignedLong`       | 0 .. 18446744073709551615
+`xsi:unsignedShort`      | 0 .. 65535
+
+Possible values for `type`
+
+Value     | Description
+----------|------------
+`bbox`    | ???
+`bool`    | ???
+`double`  | ???
+`int`     | ???
+`point`   | ???
+`string`  | ???
+`time`    | ???
+`uint`    | ???
+
+As a fixed size array
+
+Value          | Description
+---------------|------------
+`bbox[size]`   | ???
+`bool[size]`   | ???
+`double[size]` | ???
+`int[size]`    | ???
+`point[size]`  | ???
+`string[size]` | ???
+`time[size]`   | ???
+`uint[size]`   | ???
+
+As variable sized array
+
+Value                      | Description
+---------------------------|------------
+`bbox[minsize..maxsize]`   | ???
+`bool[minsize..maxsize]`   | ???
+`double[minsize..maxsize]` | ???
+`int[minsize..maxsize]`    | ???
+`point[minsize..maxsize]`  | ???
+`string[minsize..maxsize]` | ???
+`time[minsize..maxsize]`   | ???
+`uint[minsize..maxsize]`   | ???
+
+
 
 ### named_params
 
