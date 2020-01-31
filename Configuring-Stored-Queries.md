@@ -302,6 +302,30 @@ Name            | Type                 |  Description
 `upperLimit`    | as specified by type | The highest value allowed for the parameter. If the value in the request is higher than the specified value then the parameter value is rejected
 `conflictsWith` | string[]             | ~~The minimum number of the occurrences that are required for the parameter. The default value is "0"~~ [ed. This can't be right]
 
+#### xmlType
+
+The value of this entry is used:
+
+* to describe the type of parameter in response to DescribeStoredQueries request
+* to extract parameter value or values when reading XML format query
+
+The latter case is a bit rare, since requests are usually done with HTTP querystrings.
+
+From source code comments: Currently namespace specification is ignored and only the name is matched.
+
+But also:
+
+Parameter XML data type must be specified in mandatory configuration entry
+xmlType.
+
+Fully qualified name must be specified (namespace prefix must be provided according to ones used
+DescribeStoredQueries CTTP2 tempalte
+
+Following XML namespaces correspond to namespace prefixes
+
+* xsi http://www.w3.org/2001/XMLSchema-instance
+* gml http://www.opengis.net/gml/3.2
+
 Possible values for `xmlType`
 
 Value                    | Description
@@ -331,20 +355,24 @@ Value                    | Description
 `xsi:unsignedLong`       | 0 .. 18446744073709551615
 `xsi:unsignedShort`      | 0 .. 65535
 
+#### type
+
+The internal definition of what kind of parameter is in use.
+
 Possible values for `type`
 
 Value     | Description
 ----------|------------
-`bbox`    | ???
-`bool`    | ???
-`double`  | ???
-`int`     | ???
-`point`   | ???
-`string`  | ???
-`time`    | ???
-`uint`    | ???
+`bbox`    | Bounding box area
+`bool`    | Boolean
+`double`  | Double
+`int`     | Integer
+`point`   | Location as (x, y, crs)
+`string`  | String
+`time`    | Date and time related things
+`uint`    | Unsigned integer
 
-As a fixed size array
+Same as previous, but as a fixed size array
 
 Value          | Description
 ---------------|------------
@@ -357,7 +385,7 @@ Value          | Description
 `time[size]`   | ???
 `uint[size]`   | ???
 
-As variable sized array
+Same as previous, but as a variable sized array
 
 Value                      | Description
 ---------------------------|------------
@@ -369,8 +397,6 @@ Value                      | Description
 `string[minsize..maxsize]` | ???
 `time[minsize..maxsize]`   | ???
 `uint[minsize..maxsize]`   | ???
-
-
 
 ### named_params
 
